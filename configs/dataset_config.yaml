@@ -90,13 +90,23 @@ schema_verified:
     "Web Attack – Sql Injection": 21
     Heartbleed: 11
 
-verified_quirks:                 # input to cleaning rules (Task 3)
+verified_quirks:                 # input to cleaning rules (Task 3) — từ Task 2 profiling 2026-10-06
   - "Thursday-Morning file contains 288,602 all-empty rows (artifact) -> drop fully-empty rows."
   - "1,696 flows have Protocol=0 (invalid; valid: 6=TCP 1,829,554 / 17=UDP 999,493) -> handle by rule."
-  - "Timestamps use TWO formats: Monday 'DD/MM/YYYY HH:MM:SS'; other 7 files 'M/D/YYYY H:MM' (no seconds)."
-  - "Infilteration file timestamps look unreliable (shows ~1:00 AM; documented attacks 14:19-15:45) -> verify at profiling."
+  - "RESOLVED by profiling: ALL files write timestamps as 12-hour clock WITHOUT AM/PM.
+     Evidence vs UNB schedule: SSH-Patator recorded 02:00-03:00 (actual 14:00-15:00),
+     Infiltration recorded 02:00-03:00 (actual 14:19-15:45), DDoS recorded 03:00-05:00
+     (actual 15:56-16:16). Rule: recorded hour 1-6 = PM (+12h); hour 7-12 = AM.
+     Monday file additionally includes seconds ('%d/%m/%Y %H:%M:%S'); others '%d/%m/%Y %H:%M'."
+  - "Flow Bytes/s: 1,509 +Inf values, 85 negative, 1,363 missing. Flow Packets/s: 2,867 +Inf, 115 negative."
+  - "Invalid negatives (keep + flag, do NOT drop rows): Flow Duration 115 (min -13), Flow IAT Min 2,891,
+     Init_Win_bytes_forward 1,001,189 (min -1), Init_Win_bytes_backward 1,441,552 (min -1),
+     Fwd/Bwd Header Length contain garbage (min -3.2e10), min_seg_size_forward 35 (min -5.4e8)."
+  - "8 constant all-zero columns: Bwd PSH Flags, Bwd URG Flags, Fwd/Bwd Avg Bytes/Bulk,
+     Fwd/Bwd Avg Packets/Bulk, Fwd/Bwd Avg Bulk Rate -> keep in schema + flag for ML."
+  - "203 exact duplicate rows (all 85 cols identical) -> drop with log."
   - "Flow ID is NOT unique: 1,085,071 unique IDs for 2,830,743 flows -> do NOT use as DB primary key."
-  - "Label 'Web Attack – X' contains en-dash -> normalization mapping in config."
+  - "Label 'Web Attack – X' contains en-dash -> normalization mapping in config. No whitespace variants found."
 
 # ----------------------------------------------------------------------------
 # Reference copy (kept for comparison / ML quick-start - NOT the deliverable)

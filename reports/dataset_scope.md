@@ -124,20 +124,24 @@ Multi-class: không cam kết đánh giá standalone cho các lớp cực hiếm
 - [x] Tổng dòng thật 2,830,743 = khớp chính xác bản ML (cùng flows, thêm metadata)
 - [x] Label distribution khớp 100% bản ML (mục 4.1)
 
-### 7.1. Quirks đã xác nhận — input cho cleaning rules
+### 7.1. Quirks đã xác nhận — input cho cleaning rules (cập nhật sau Task 2)
+
+Kết quả đầy đủ: `reports/dataset_profile_report.md` + `configs/dataset_config.yaml` → `verified_quirks`.
 
 1. **288,602 dòng rỗng** trong Thursday-Morning (artifact) → drop fully-empty rows.
-2. **1,696 flow `Protocol = 0`** (invalid) → xử lý theo rule, log số lượng.
-3. **Timestamp 2 format**: Monday `DD/MM/YYYY HH:MM:SS`; 7 file còn lại `M/D/YYYY H:MM`
-   (không giây) → chuẩn hóa về một datetime format khi cleaning.
-4. **File Infilteration: timestamp đáng ngờ** (hiện ~1:00 AM, trong khi attack được ghi
-   nhận 14:19–15:45) → kiểm tra kỹ ở Task 2 profiling trước khi dùng cho time-series.
-5. **`Flow ID` không unique** (1,085,071 ID / 2,830,743 flows) → không dùng làm DB
-   primary key (lưu ý bắt buộc cho Hoàn).
-6. Cột `Fwd Header Length` **trùng tên 2 lần** → rename có kiểm soát khi cleaning.
-7. Thursday-Morning chứa **byte cp1252** (en-dash trong label Web Attack) → đọc file
-   với encoding fallback (cp1252/latin-1).
-8. Tên cột có **khoảng trắng đầu dòng** → strip + snake_case khi cleaning.
+2. **1,696 flow `Protocol = 0`** (invalid; TCP 1,829,554 / UDP 999,493) → xử lý theo rule, log số lượng.
+3. **Timestamp: ĐÃ GIẢI MÃ — mọi file dùng giờ 12h không AM/PM.** Bằng chứng đối chiếu
+   UNB schedule: SSH-Patator ghi 02:00–03:00 (thực 14:00–15:00), Infiltration ghi
+   02:00–03:00 (thực 14:19–15:45), DDoS ghi 03:00–05:00 (thực 15:56–16:16).
+   **Rule: giờ ghi 1–6 = PM (+12h); giờ 7–12 = AM.** Monday có giây, 7 file còn lại phút.
+4. **`Flow ID` không unique** (1,085,071 ID / 2,830,743 flows) → không dùng làm DB primary key (lưu ý bắt buộc cho Hoàn).
+5. Cột `Fwd Header Length` **trùng tên 2 lần** (vị trí 40, 61) → rename có kiểm soát.
+6. Thursday-Morning chứa **byte cp1252** (en-dash trong label Web Attack) → đọc file với encoding fallback.
+7. Tên cột có **khoảng trắng đầu dòng** (70/85 cột) → strip + snake_case khi cleaning.
+8. **Infinity**: Flow Bytes/s 1,509 (+Inf) / 1,363 missing; Flow Packets/s 2,867 → NaN theo rule.
+9. **Giá trị âm bất hợp lý** (keep + flag, không drop hàng loạt): Flow Duration 115, Init_Win_bytes fwd/bwd ~2.4M ô (min -1), Header Length có garbage (min -3.2e10).
+10. **8 cột constant all-zero** (Bwd PSH Flags, Bwd URG Flags, các Avg Bulk) → giữ + flag cho ML.
+11. **203 exact duplicate rows** → drop có log.
 
 ### 7.2. Quyết định đã chốt (data scope)
 
@@ -169,3 +173,4 @@ Characterization," *ICISSP*, 2018.
 | 2026-10-06 | DRAFT v2 | Verify bản ML: 2,830,743 rows; phát hiện thiếu timestamp/protocol/IP | Thu |
 | 2026-10-06 | DRAFT v3 | Thử nghiệm thành công biến thể TrafficLabelling; khuyến nghị Option A | Thu |
 | 2026-10-06 | **v4 ACTIVE** | Chuyển nguồn sang TrafficLabelling (85 cột); cập nhật toàn bộ scope, quirks cho cleaning; bản ML chuyển thành reference | Thu |
+| 2026-10-06 | v4.1 | Task 2 profiling xong: giải mã clock 12h (timestamp), định lượng Inf/âm/duplicates/constant; update quirks mục 7.1 | Thu |
