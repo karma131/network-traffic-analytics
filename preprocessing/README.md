@@ -10,6 +10,7 @@ Data Preparation module (TV1 — Thu): profiling, cleaning, tạo processed data
 | `verify_raw_files.py` | Xác minh file raw: đủ 8 file, size, header, delimiter, schema consistency, key fields (hỗ trợ 2 variant: `trafficlabelling` = ACTIVE, `machinelearning` = reference) | Ready |
 | `profile_dataset.py` | Profiling chất lượng raw: rows/cols, types, missing, NaN/Inf, duplicates, label distribution, timestamp, top talkers | ✅ Done |
 | `clean_cicids2017.py` | Cleaning theo rule R1–R10 (xem docstring): drop empty/dup, snake_case, Inf→NaN, timestamp 12h→24h, label_raw/attack_type/label_binary, xuất Parquet + sample + `cleaning_log.json` | ✅ Done |
+| `build_reports.py` | Sinh `reports/data_dictionary.md` (89 cột) + `reports/data_quality_report.md` (before/after + handover PostgreSQL) từ profile.json + cleaning_log.json + schema parquet | ✅ Done |
 | `data_cleaning.ipynb` | Notebook khám phá (không dùng để tạo deliverable chính) | Optional |
 
 ## Nguồn dữ liệu đang dùng
@@ -43,6 +44,9 @@ Output: bảng tóm tắt ra terminal + `reports/raw_file_verification_<variant>
 # 2. Cleaning → clean dataset + sample + log
 .venv/bin/python preprocessing/clean_cicids2017.py \
   --input data/raw/cicids2017_trafficlabelling_v1
+
+# 3. Sinh data dictionary + quality report
+.venv/bin/python preprocessing/build_reports.py
 ```
 
 Output cleaning:
