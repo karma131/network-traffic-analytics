@@ -134,11 +134,30 @@ project_scope:
 
 clean_output:
   path: data/processed/clean_cicids2017.parquet
+  sample_path: data/sample/cicids2017_sample.csv
+  log_path: reports/cleaning_log.json
   role: single source of truth for Database / Analysis / ML / Dashboard
   label_columns:
     - label_raw       # original label after whitespace normalization
     - label_binary    # BENIGN=0, all attacks=1
     - attack_type     # normalized multi-class attack label
+
+label_mapping:            # label_raw (trimmed) -> attack_type; used by clean_cicids2017.py
+  BENIGN: BENIGN
+  DoS Hulk: DOS_HULK
+  DoS GoldenEye: DOS_GOLDENEYE
+  DoS slowloris: DOS_SLOWLORIS
+  DoS Slowhttptest: DOS_SLOWHTTPTEST
+  FTP-Patator: FTP_PATATOR
+  SSH-Patator: SSH_PATATOR
+  Bot: BOT
+  PortScan: PORTSCAN
+  DDoS: DDOS
+  Infiltration: INFILTRATION
+  Heartbleed: HEARTBLEED
+  "Web Attack – Brute Force": WEB_ATTACK_BRUTE_FORCE
+  "Web Attack – XSS": WEB_ATTACK_XSS
+  "Web Attack – Sql Injection": WEB_ATTACK_SQL_INJECTION
 
 known_constraints:
   - "CIC-IDS2017 was collected in a controlled testbed environment, not the public Internet."

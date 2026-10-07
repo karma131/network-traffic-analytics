@@ -174,3 +174,4 @@ Characterization," *ICISSP*, 2018.
 | 2026-10-06 | DRAFT v3 | Thử nghiệm thành công biến thể TrafficLabelling; khuyến nghị Option A | Thu |
 | 2026-10-06 | **v4 ACTIVE** | Chuyển nguồn sang TrafficLabelling (85 cột); cập nhật toàn bộ scope, quirks cho cleaning; bản ML chuyển thành reference | Thu |
 | 2026-10-06 | v4.1 | Task 2 profiling xong: giải mã clock 12h (timestamp), định lượng Inf/âm/duplicates/constant; update quirks mục 7.1 | Thu |
+| 2026-10-06 | v4.2 | Task 3 cleaning xong: `clean_cicids2017.parquet` (2,830,540 × 89) + sample + `cleaning_log.json`; dataset bàn giao chính thức cho Database/Analysis/ML/Dashboard | Thu |

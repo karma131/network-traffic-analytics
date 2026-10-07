@@ -101,10 +101,18 @@ python preprocessing/clean_cicids2017.py \
 
 (Hai script trên được xây ở Task 2/3 — xem README preprocessing.)
 
-## 6. Sample dataset
+## 6. Processed & sample dataset (đã có sẵn sau khi chạy pipeline)
 
-Sau khi có clean dataset, một sample CSV nhỏ sẽ được tạo tại `data/sample/`
-để các thành viên không có raw data vẫn chạy thử được code.
+Sau khi chạy Task 2+3 (xem `preprocessing/README.md`):
+
+```text
+data/processed/clean_cicids2017.parquet   # 2,830,540 rows × 89 cols — SOURCE OF TRUTH
+data/sample/cicids2017_sample.csv         # 31,193 rows, 15 nhãn — dùng thử code, commit được
+```
+
+**Quy tắc downstream:** Database / Analysis / ML / Dashboard chỉ đọc
+`clean_cicids2017.parquet` (hoặc DB/sample). Không đọc raw CSV. Mọi rule
+cleaning + số liệu before/after: `reports/cleaning_log.json`.
 
 ## 7. License / Citation
 
