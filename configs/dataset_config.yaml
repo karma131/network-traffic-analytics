@@ -1,0 +1,175 @@
+# =============================================================================
+# Dataset contract — CIC-IDS2017 (single source of truth for data scope)
+# Any change to data scope MUST be updated here first, then in
+# reports/dataset_scope.md, and announced to the team.
+#
+# ACTIVE SOURCE (2026-10-06): TrafficLabelling variant from UNB official server.
+# The MachineLearningCVE copy is KEPT ONLY as a reference/ML quick-start copy.
+# =============================================================================
+
+dataset:
+  id: cicids2017
+  title: CIC-IDS2017 Network Intrusion Detection Dataset
+  unit_of_analysis: network_flow
+  collected_by: Canadian Institute for Cybersecurity, University of New Brunswick (UNB)
+
+sources:
+  official_documentation:
+    url: https://www.unb.ca/cic/datasets/ids-2017.html
+    role: citation, attack schedule, dataset description
+  official_download:
+    url: http://cicresearch.ca/CICDataset/CIC-IDS-2017/
+    form_required: true          # name / email / organization / job title / country
+    zip_used: GeneratedLabelledFlows.zip
+    role: ACTIVE raw source (TrafficLabelling variant, 85 cols)
+  reference_copy:
+    provider: Kaggle
+    dataset_ref: chethuhn/network-intrusion-dataset
+    url: https://www.kaggle.com/datasets/chethuhn/network-intrusion-dataset
+    role: "REFERENCE ONLY - MachineLearningCVE (79 cols, no timestamp/IP/protocol).
+           Kept for: (1) ML quick-start prototyping, (2) cross-checking label values
+           and feature distributions. NOT the deliverable source."
+  citation_paper:
+    authors: "Iman Sharafaldin, Arash Habibi Lashkari, Ali A. Ghorbani"
+    title: "Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization"
+    venue: ICISSP
+    year: 2018
+
+# ----------------------------------------------------------------------------
+# ACTIVE raw version
+# ----------------------------------------------------------------------------
+raw_version:
+  name: cicids2017_trafficlabelling_v1
+  variant: GeneratedLabelledFlows (TrafficLabelling)
+  retrieved_on: "2026-10-06"
+  retrieved_by: "Thu (TV1 - Data Preparation)"
+  verified_on: "2026-10-06"      # preprocessing/verify_raw_files.py --variant trafficlabelling
+  local_dir: data/raw/cicids2017_trafficlabelling_v1/
+  expected_files:
+    - Monday-WorkingHours.pcap_ISCX.csv
+    - Tuesday-WorkingHours.pcap_ISCX.csv
+    - Wednesday-workingHours.pcap_ISCX.csv
+    - Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv
+    - Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv
+    - Friday-WorkingHours-Morning.pcap_ISCX.csv
+    - Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv
+    - Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv
+  total_real_rows: 2830743       # after dropping empty-row artifacts
+  files_verified:                # {size_mb, raw_lines} - raw_lines includes empty-row artifacts
+    Monday-WorkingHours.pcap_ISCX.csv: {size_mb: 256.2, raw_lines: 529918, real_rows: 529918}
+    Tuesday-WorkingHours.pcap_ISCX.csv: {size_mb: 166.6, raw_lines: 445909, real_rows: 445909}
+    Wednesday-workingHours.pcap_ISCX.csv: {size_mb: 272.4, raw_lines: 692703, real_rows: 692703}
+    Thursday-WorkingHours-Morning-WebAttacks.pcap_ISCX.csv: {size_mb: 87.8, raw_lines: 458968, real_rows: 170366}
+    Thursday-WorkingHours-Afternoon-Infilteration.pcap_ISCX.csv: {size_mb: 103.7, raw_lines: 288602, real_rows: 288602}
+    Friday-WorkingHours-Morning.pcap_ISCX.csv: {size_mb: 71.9, raw_lines: 191033, real_rows: 191033}
+    Friday-WorkingHours-Afternoon-PortScan.pcap_ISCX.csv: {size_mb: 97.2, raw_lines: 286467, real_rows: 286467}
+    Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv: {size_mb: 91.6, raw_lines: 225745, real_rows: 225745}
+
+schema_verified:
+  n_columns: 85                  # 7 metadata + 77 features + Label (Fwd Header Length duplicated)
+  schema_consistent_across_files: true
+  encoding: "utf-8 with cp1252 bytes in Thursday-Morning file (en-dash in Web Attack labels)"
+  delimiter: ","
+  columns_have_leading_whitespace: true
+  duplicate_column_names: ["Fwd Header Length"]   # appears twice; pandas shows .1 for the second
+  metadata_columns_present: [flow_id, source_ip, source_port, destination_ip, destination_port, protocol, timestamp]
+  label_values_raw:              # whitespace-trimmed; matches ML variant exactly
+    BENIGN: 2273097
+    DoS Hulk: 231073
+    PortScan: 158930
+    DDoS: 128027
+    DoS GoldenEye: 10293
+    FTP-Patator: 7938
+    SSH-Patator: 5897
+    DoS slowloris: 5796
+    DoS Slowhttptest: 5499
+    Bot: 1966
+    "Web Attack – Brute Force": 1507    # en-dash, U+2013
+    "Web Attack – XSS": 652
+    Infiltration: 36
+    "Web Attack – Sql Injection": 21
+    Heartbleed: 11
+
+verified_quirks:                 # input to cleaning rules (Task 3) — từ Task 2 profiling 2026-10-06
+  - "Thursday-Morning file contains 288,602 all-empty rows (artifact) -> drop fully-empty rows."
+  - "1,696 flows have Protocol=0 (invalid; valid: 6=TCP 1,829,554 / 17=UDP 999,493) -> handle by rule."
+  - "RESOLVED by profiling: ALL files write timestamps as 12-hour clock WITHOUT AM/PM.
+     Evidence vs UNB schedule: SSH-Patator recorded 02:00-03:00 (actual 14:00-15:00),
+     Infiltration recorded 02:00-03:00 (actual 14:19-15:45), DDoS recorded 03:00-05:00
+     (actual 15:56-16:16). Rule: recorded hour 1-6 = PM (+12h); hour 7-12 = AM.
+     Monday file additionally includes seconds ('%d/%m/%Y %H:%M:%S'); others '%d/%m/%Y %H:%M'."
+  - "Flow Bytes/s: 1,509 +Inf values, 85 negative, 1,363 missing. Flow Packets/s: 2,867 +Inf, 115 negative."
+  - "Invalid negatives (keep + flag, do NOT drop rows): Flow Duration 115 (min -13), Flow IAT Min 2,891,
+     Init_Win_bytes_forward 1,001,189 (min -1), Init_Win_bytes_backward 1,441,552 (min -1),
+     Fwd/Bwd Header Length contain garbage (min -3.2e10), min_seg_size_forward 35 (min -5.4e8)."
+  - "8 constant all-zero columns: Bwd PSH Flags, Bwd URG Flags, Fwd/Bwd Avg Bytes/Bulk,
+     Fwd/Bwd Avg Packets/Bulk, Fwd/Bwd Avg Bulk Rate -> keep in schema + flag for ML."
+  - "203 exact duplicate rows (all 85 cols identical) -> drop with log."
+  - "Flow ID is NOT unique: 1,085,071 unique IDs for 2,830,743 flows -> do NOT use as DB primary key."
+  - "Label 'Web Attack – X' contains en-dash -> normalization mapping in config. No whitespace variants found."
+
+# ----------------------------------------------------------------------------
+# Reference copy (kept for comparison / ML quick-start - NOT the deliverable)
+# ----------------------------------------------------------------------------
+reference_versions:
+  machinelearning_cicids2017:
+    name: cicids2017_kaggle_v1
+    local_dir: data/raw/cicids2017_kaggle_v1/
+    variant: MachineLearningCVE (Kaggle chethuhn)
+    n_columns: 79                # 78 features + Label; NO timestamp/protocol/IP
+    total_rows: 2830743
+    role: "ML quick-start for TV6 (Anh) + cross-check reference only.
+           Do not import into DB, do not use for reports as the main dataset."
+
+project_scope:
+  raw_data_format: csv
+  analysis_unit: flow
+  use_pcap: false
+  use_all_csv_files: true
+  primary_ml_task: binary_classification
+  secondary_ml_task: multiclass_classification
+  binary_label_definition:
+    benign: 0
+    attack: 1
+
+clean_output:
+  path: data/processed/clean_cicids2017.parquet
+  sample_path: data/sample/cicids2017_sample.csv
+  log_path: reports/cleaning_log.json
+  role: single source of truth for Database / Analysis / ML / Dashboard
+  label_columns:
+    - label_raw       # original label after whitespace normalization
+    - label_binary    # BENIGN=0, all attacks=1
+    - attack_type     # normalized multi-class attack label
+
+label_mapping:            # label_raw (trimmed) -> attack_type; used by clean_cicids2017.py
+  BENIGN: BENIGN
+  DoS Hulk: DOS_HULK
+  DoS GoldenEye: DOS_GOLDENEYE
+  DoS slowloris: DOS_SLOWLORIS
+  DoS Slowhttptest: DOS_SLOWHTTPTEST
+  FTP-Patator: FTP_PATATOR
+  SSH-Patator: SSH_PATATOR
+  Bot: BOT
+  PortScan: PORTSCAN
+  DDoS: DDOS
+  Infiltration: INFILTRATION
+  Heartbleed: HEARTBLEED
+  "Web Attack – Brute Force": WEB_ATTACK_BRUTE_FORCE
+  "Web Attack – XSS": WEB_ATTACK_XSS
+  "Web Attack – Sql Injection": WEB_ATTACK_SQL_INJECTION
+
+known_constraints:
+  - "CIC-IDS2017 was collected in a controlled testbed environment, not the public Internet."
+  - "Raw CSV contains empty-row artifacts, invalid protocol values, duplicated column names and mixed encodings (see verified_quirks)."
+  - "Timestamps: two raw formats; Infilteration file timestamps unreliable -> time-series granularity for Thursday afternoon needs care."
+  - "Rare classes (Heartbleed=11, SQL Injection=21, Infiltration=36) not evaluable standalone in multi-class."
+  - "Flow-level data only (CICFlowMeter output); no packet payloads."
+  - "Severe class imbalance (80.3% benign) -> evaluate with Recall/F1, not Accuracy alone."
+
+rules:
+  - "Do NOT mix raw CSVs from other mirrors/GitHub repos into data/raw/."
+  - "Do NOT use third-party pre-cleaned CSVs as raw source."
+  - "Raw data is immutable: never edit CSVs by hand."
+  - "All cleaning logic lives in version-controlled scripts under preprocessing/."
+  - "Downstream modules MUST use data/processed/clean_cicids2017.parquet, not the raw CSVs."

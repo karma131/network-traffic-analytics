@@ -1,0 +1,14 @@
+# Core data processing
+pandas>=2.0
+pyarrow>=15.0        # Parquet I/O
+numpy>=1.26
+PyYAML>=6.0          # configs/dataset_config.yaml
+
+# Optional: Kaggle CLI for dataset download
+# kaggle>=1.6
+
+# Later stages (uncomment when needed)
+# scikit-learn>=1.4   # attack detection baseline
+# matplotlib>=3.8
+# seaborn>=0.13
+# streamlit>=1.35     # dashboard

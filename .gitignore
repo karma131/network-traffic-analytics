@@ -1,0 +1,33 @@
+# ---- Datasets (never commit raw/processed data) ----
+data/raw/
+data/processed/
+data/interim/
+*.parquet
+*.pkl
+*.joblib
+*.csv
+!data/sample/*.csv
+
+# ---- Large model artifacts ----
+models/*.pkl
+models/*.joblib
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Environment / secrets ----
+.env
+.env.*
+
+# ---- OS / IDE ----
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
