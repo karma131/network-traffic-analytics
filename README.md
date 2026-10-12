@@ -31,11 +31,15 @@ Dataset
 ## Quick Start
 
 ```bash
+# Linux/macOS
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-
-# Cách nhanh nhất: tải clean dataset đã xử lý sẵn từ Google Drive
 .venv/bin/python preprocessing/download_data.py --source processed
+
+# Windows
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python.exe preprocessing\download_data.py --source processed
 ```
 
 (Debian/Ubuntu chặn `pip install` system-wide — PEP 668, dùng venv như trên.)
@@ -45,6 +49,9 @@ File chính sau khi tải:
 ```text
 data/processed/clean_cicids2017.parquet
 ```
+
+> Script `download_data.py` chạy được trên cả Linux, macOS và Windows.
+> Chi tiết từng nguồn (processed / unb / kaggle): xem [`data/README.md`](data/README.md).
 
 ## Dataset
 
@@ -63,7 +70,7 @@ Có 2 cách làm việc với dữ liệu:
 Dành cho Database / Analytics / ML / Dashboard khi chỉ cần bắt đầu làm tiếp:
 
 ```bash
-.venv/bin/python preprocessing/download_data.py --source processed
+python preprocessing/download_data.py --source processed
 ```
 
 Output:
@@ -80,32 +87,34 @@ Dành cho người muốn kiểm chứng hoặc chạy lại toàn bộ bước 
 
 ```bash
 # 1. Xem hướng dẫn tải raw từ UNB
-.venv/bin/python preprocessing/download_data.py --source unb
+python preprocessing/download_data.py --source unb
 
 # 2. Sau khi tải GeneratedLabelledFlows.zip thủ công
-.venv/bin/python preprocessing/download_data.py --source unb \
+python preprocessing/download_data.py --source unb \
   --zip ~/Downloads/GeneratedLabelledFlows.zip
 
 # 3. Profile raw data
-.venv/bin/python preprocessing/profile_dataset.py \
+python preprocessing/profile_dataset.py \
   --input data/raw/cicids2017_trafficlabelling_v1 \
   --output reports/raw_profile
 
 # 4. Clean raw data thành parquet + sample + cleaning log
-.venv/bin/python preprocessing/clean_cicids2017.py \
+python preprocessing/clean_cicids2017.py \
   --input data/raw/cicids2017_trafficlabelling_v1 \
   --output data/processed/clean_cicids2017.parquet
 
 # 5. Cập nhật data dictionary và quality report
-.venv/bin/python preprocessing/build_reports.py
+python preprocessing/build_reports.py
 ```
 
 Raw verification có thể chạy riêng:
 
 ```bash
-.venv/bin/python preprocessing/verify_raw_files.py \
+python preprocessing/verify_raw_files.py \
   --input data/raw/cicids2017_trafficlabelling_v1 --rows
 ```
+
+> Trên Windows thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
 
 ## Handover
 

@@ -1,6 +1,6 @@
-# Raw File Verification — 2026-10-06
+# Raw File Verification — 2026-10-12
 
-- Input: `data/raw/cicids2017_kaggle_v1`
+- Input: `/home/babbyboo/Project/network-traffic-analytics/data/raw/cicids2017_kaggle_v1`
 - Files OK: 8/8
 - Total size: 843.6 MB
 - Overall: **PASS**
