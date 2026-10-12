@@ -1,36 +1,51 @@
 #!/usr/bin/env python3
 """Download helper for CIC-IDS2017 data.
 
+Cross-platform: chạy được trên Linux, macOS và Windows (đã test trên Linux).
+
 Sources:
 
-  unb    (ACTIVE)  GeneratedLabelledFlows.zip from the official UNB server.
-                   The download page requires a short form (name/email/organization),
-                   so this script does NOT automate the form. It prints the manual
-                   steps, then can extract the downloaded zip and verify it.
+  unb       (ACTIVE)     GeneratedLabelledFlows.zip từ server chính thức UNB.
+                         Trang tải yêu cầu điền form (name/email/organization),
+                         nên script KHÔNG tự động hóa bước này. Script in ra
+                         các bước thủ công, sau đó có thể giải nén zip đã tải
+                         và verify.
 
-  kaggle (REFERENCE) MachineLearningCVE copy via the Kaggle CLI. Used for the
-                   quick-start reference copy only - NOT the deliverable source.
+  kaggle    (REFERENCE)  Bản MachineLearningCVE qua Kaggle CLI. Chỉ dùng cho
+                         quick-start/đối chiếu - KHÔNG phải nguồn bàn giao.
 
-  processed       Clean parquet copy from Google Drive. This is a convenience
-                  download for data/processed/clean_cicids2017.parquet.
+  processed               Bản parquet đã clean, tải từ Google Drive. Đây là
+                          cách nhanh nhất để có data sẵn sàng cho downstream
+                          (DB / Analytics / ML / Dashboard).
 
 Usage:
-  # Show manual steps for the official UNB download
-  python preprocessing/download_data.py --source unb
 
-  # After downloading GeneratedLabelledFlows.zip manually:
-  python preprocessing/download_data.py --source unb --zip ~/Downloads/GeneratedLabelledFlows.zip
-
-  # Reference copy via Kaggle CLI (needs kaggle package + ~/.kaggle/kaggle.json)
-  python preprocessing/download_data.py --source kaggle
-
-  # Download the processed parquet shared via Google Drive
+  # 1. Nhanh nhất — tải clean parquet đã xử lý sẵn (~348 MB)
   python preprocessing/download_data.py --source processed
 
-Raw-data paths end with a verification run (verify_raw_files.py) unless --no-verify.
+  # 2. Nguồn chính — xem hướng dẫn tải raw từ UNB
+  python preprocessing/download_data.py --source unb
+
+  # 3. Sau khi tải GeneratedLabelledFlows.zip thủ công về máy:
+  python preprocessing/download_data.py --source unb \
+      --zip ~/Downloads/GeneratedLabelledFlows.zip
+
+  # 4. Bản tham chiếu qua Kaggle CLI (cần kaggle package + ~/.kaggle/kaggle.json)
+  python preprocessing/download_data.py --source kaggle
+
+Raw-data paths (unb, kaggle) sẽ tự chạy verify_raw_files.py ở cuối, trừ khi
+có --no-verify.
+
+Lưu ý cross-platform:
+  - Linux/macOS:   .venv/bin/python preprocessing/download_data.py ...
+  - Windows:       .venv\\Scripts\\python.exe preprocessing\\download_data.py ...
+  - Kaggle credentials:
+      Linux/macOS: ~/.kaggle/kaggle.json
+      Windows:     %USERPROFILE%\\.kaggle\\kaggle.json
 """
 
 import argparse
+import os
 import re
 import shutil
 import subprocess
@@ -88,8 +103,30 @@ def extract_zip(zip_path: Path, out_dir: Path) -> None:
             print(f"  extracted: {target_name}")
 
 
+def _find_kaggle() -> str | None:
+    """Locate the kaggle CLI.
+
+    shutil.which() only checks PATH, which misses the binary when this script
+    is run from inside a virtualenv (e.g. .venv/bin/python). Fall back to the
+    directory of the current Python executable (without resolving symlinks,
+    so a venv symlink to /usr/bin/python still points at .venv/bin/).
+
+    On Windows the binary is kaggle.exe; on Linux/macOS it is kaggle.
+    """
+    found = shutil.which("kaggle")
+    if found:
+        return found
+    py_bin = Path(os.path.dirname(sys.executable))
+    for name in ("kaggle", "kaggle.exe"):
+        candidate = py_bin / name
+        if candidate.is_file() and os.access(candidate, os.X_OK):
+            return str(candidate)
+    return None
+
+
 def download_kaggle(out_dir: Path) -> None:
-    if shutil.which("kaggle") is None:
+    kaggle_bin = _find_kaggle()
+    if kaggle_bin is None:
         print("kaggle CLI not found. Install + configure once:")
         print("  .venv/bin/pip install kaggle")
         print("  # kaggle.com -> Account -> Create New API Token -> save as ~/.kaggle/kaggle.json")
@@ -99,7 +136,7 @@ def download_kaggle(out_dir: Path) -> None:
     tmp.mkdir(parents=True, exist_ok=True)
     print(f"Downloading Kaggle reference dataset {KAGGLE_REF} ...")
     subprocess.run(
-        ["kaggle", "datasets", "download", "-d", KAGGLE_REF, "-p", str(tmp)],
+        [kaggle_bin, "datasets", "download", "-d", KAGGLE_REF, "-p", str(tmp)],
         check=True,
     )
     zips = list(tmp.glob("*.zip"))
@@ -125,17 +162,42 @@ def google_drive_file_id(url_or_id: str) -> str:
     sys.exit(f"ERROR: could not parse Google Drive file id from: {url_or_id}")
 
 
-def _drive_confirm_token(response, html: bytes) -> str | None:
+def _drive_confirm_params(response, html: bytes) -> dict[str, str] | None:
+    """Extract confirm + uuid from the Google Drive virus-scan warning page.
+
+    Large files trigger an HTML interstitial with a form like:
+        <input type="hidden" name="id" value="...">
+        <input type="hidden" name="export" value="download">
+        <input type="hidden" name="confirm" value="t">
+        <input type="hidden" name="uuid" value="...">
+    Returns a dict with at least {"confirm": "t", "uuid": "..."}, or None if
+    the page doesn't look like a Drive download interstitial.
+    """
     for name, value in response.headers.items():
         if name.lower() == "set-cookie":
             match = re.search(r"download_warning[^=]*=([^;]+)", value)
             if match:
-                return match.group(1)
+                return {"confirm": match.group(1)}
 
     text = html.decode("utf-8", errors="ignore")
+
+    # Newer Drive pages: hidden form inputs with quoted values.
+    def _hidden(name: str) -> str | None:
+        m = re.search(
+            rf'name="{re.escape(name)}"\s+value="([^"]*)"', text
+        )
+        return m.group(1) if m else None
+
+    confirm = _hidden("confirm")
+    uuid = _hidden("uuid")
+    if confirm and uuid:
+        return {"confirm": confirm, "uuid": uuid}
+
+    # Older Drive pages: bare confirm=TOKEN in a script/URL.
     match = re.search(r"confirm=([0-9A-Za-z_\-]+)", text)
     if match:
-        return match.group(1)
+        return {"confirm": match.group(1)}
+
     return None
 
 
@@ -150,17 +212,30 @@ def _open_drive_download(file_id: str):
         return response
 
     html = response.read()
-    token = _drive_confirm_token(response, html)
-    if not token:
+    params = _drive_confirm_params(response, html)
+    if not params:
         sys.exit(
             "ERROR: Google Drive did not return a downloadable file. "
             "Make sure the file is shared with 'Anyone with the link'."
         )
 
-    confirm_url = (
-        "https://drive.google.com/uc?"
-        + urllib.parse.urlencode({"export": "download", "confirm": token, "id": file_id})
-    )
+    # Newer Drive pages serve the file from drive.usercontent.google.com and
+    # require both confirm and uuid. Older pages accept just confirm on the
+    # drive.google.com/uc endpoint.
+    if "uuid" in params:
+        confirm_url = (
+            "https://drive.usercontent.google.com/download?"
+            + urllib.parse.urlencode(
+                {"id": file_id, "export": "download", **params}
+            )
+        )
+    else:
+        confirm_url = (
+            "https://drive.google.com/uc?"
+            + urllib.parse.urlencode(
+                {"export": "download", "id": file_id, **params}
+            )
+        )
     return opener.open(confirm_url)
 
 
