@@ -1,4 +1,4 @@
-"""Unit test cho module tổng hợp theo chiều phân tích (database/analytics_views.py & analytics_views.sql — Task 11)."""
+"""Unit test cho module tổng hợp theo chiều phân tích (database/analytics_views.py & database/sql/analytics_views.sql — Task 11)."""
 
 from datetime import date
 from pathlib import Path

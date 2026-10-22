@@ -1,4 +1,4 @@
-"""Unit test cho module chuỗi thời gian (database/time_series.py & time_series_aggregates.sql — Task 10)."""
+"""Unit test cho module chuỗi thời gian (database/time_series.py & database/sql/time_series_aggregates.sql — Task 10)."""
 
 from datetime import date, datetime, timezone
 from pathlib import Path

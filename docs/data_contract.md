@@ -16,15 +16,15 @@ data/processed/clean_cicids2017.parquet (2.830.540 dòng, 89 cột)
         ▼  (database/import_data.py — TV2 Hoàn)
 PostgreSQL: public.traffic_flows (bảng gốc, 6 B-tree indexes)
         │
-        ├──► Task 9 : database/queries.sql + database/query_library.py
+        ├──► Task 9 : database/sql/queries.sql + database/query_library.py
         │             (12 truy vấn chuẩn hóa + kiểm tra dữ liệu)
         │
-        ├──► Task 10: database/time_series_aggregates.sql + database/time_series.py
+        ├──► Task 10: database/sql/time_series_aggregates.sql + database/time_series.py
         │             ├── public.mv_ts_minute  (Grain: 1 phút  — bucket_minute)
         │             ├── public.mv_ts_hour    (Grain: 1 giờ   — bucket_hour)
         │             └── public.mv_ts_day     (Grain: 1 ngày  — bucket_day)
         │
-        ├──► Task 11: database/analytics_views.sql + database/analytics_views.py
+        ├──► Task 11: database/sql/analytics_views.sql + database/analytics_views.py
         │             ├── public.mv_dim_protocol             (Grain: protocol)
         │             ├── public.mv_dim_attack_type          (Grain: attack_type — 15 lớp)
         │             ├── public.mv_dim_source_ip            (Grain: source_ip)
@@ -32,7 +32,7 @@ PostgreSQL: public.traffic_flows (bảng gốc, 6 B-tree indexes)
         │             ├── public.mv_dim_destination_port     (Grain: destination_port)
         │             └── public.mv_agg_hour_protocol_attack (Grain: bucket_hour × protocol × attack_type)
         │
-        └──► Task 12: database/validate_aggregates.py + database/data_contract.md
+        └──► Task 12: database/validate_aggregates.py + docs/data_contract.md
                       (Đối chiếu bảo toàn số liệu 100% giữa Clean Data ↔ Base Table ↔ 9 Views)
 ```
 
@@ -104,7 +104,7 @@ Tất cả các câu truy vấn và Materialized Views dùng chung một bộ t�
 
 ## 4. Đặc tả Chi tiết 9 Bảng Tổng hợp (Materialized Views Catalog)
 
-### 4.1. Nhóm Time-Series Aggregation (`database/time_series_aggregates.sql` — Task 10)
+### 4.1. Nhóm Time-Series Aggregation (`database/sql/time_series_aggregates.sql` — Task 10)
 
 | Tên View | Grain (Khóa chính `UNIQUE INDEX`) | Các cột đầu ra chính | Mục đích sử dụng |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Tất cả các câu truy vấn và Materialized Views dùng chung một bộ t�
 | `public.mv_ts_hour` | `(bucket_hour)` | `bucket_hour`, `capture_day`, `hour_of_day`, `flow_count`, `benign_flow_count`, `attack_flow_count`, `attack_ratio_pct`, `fwd_packets`, `bwd_packets`, `total_packets`, `fwd_bytes`, `bwd_bytes`, `total_bytes`, `avg_flow_duration_us`, `median_flow_duration_us`, `p95_flow_duration_us`, `avg_flow_bytes_s`, `avg_flow_packets_s`, `unique_source_ips`, `unique_destination_ips`, `active_minutes` | Biểu đồ xu hướng theo giờ trên toàn bộ 5 ngày; Heatmap theo `(capture_day, hour_of_day)`. |
 | `public.mv_ts_day` | `(bucket_day)` | `bucket_day`, `day_name`, `flow_count`, `benign_flow_count`, `attack_flow_count`, `attack_ratio_pct`, `fwd_packets`, `bwd_packets`, `total_packets`, `fwd_bytes`, `bwd_bytes`, `total_bytes`, `avg_flow_duration_us`, `median_flow_duration_us`, `p95_flow_duration_us`, `avg_flow_bytes_s`, `avg_flow_packets_s`, `unique_source_ips`, `unique_destination_ips`, `distinct_attack_types`, `active_minutes`, `first_flow_at`, `last_flow_at` | Biểu đồ cột (Stacked Bar Chart) tổng quan 5 ngày Thứ Hai → Thứ Sáu trên trang Overview. |
 
-### 4.2. Nhóm Multi-Dimensional Analytics (`database/analytics_views.sql` — Task 11)
+### 4.2. Nhóm Multi-Dimensional Analytics (`database/sql/analytics_views.sql` — Task 11)
 
 | Tên View | Grain (Khóa chính `UNIQUE INDEX`) | Các cột đầu ra chính | Mục đích sử dụng |
 |---|---|---|---|

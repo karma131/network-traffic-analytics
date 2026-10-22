@@ -35,7 +35,7 @@ if str(ROOT) not in sys.path:
 from database.query_library import get_engine, validate_limit
 
 LOG = logging.getLogger("database.time_series")
-DEFAULT_SQL_PATH = Path(__file__).resolve().parent / "time_series_aggregates.sql"
+DEFAULT_SQL_PATH = Path(__file__).resolve().parent / "sql" / "time_series_aggregates.sql"
 
 TIMEZONE_POLICY = "TIMESTAMP WITHOUT TIME ZONE (UNB testbed capture clock, R6 24h normalized)"
 DATE_BIN_ORIGIN = "2000-01-01 00:00:00"
@@ -331,7 +331,7 @@ def main() -> int:
     parser.add_argument(
         "--apply",
         action="store_true",
-        help="khởi tạo các Materialized Views và chỉ mục từ database/time_series_aggregates.sql",
+        help="khởi tạo các Materialized Views và chỉ mục từ database/sql/time_series_aggregates.sql",
     )
     parser.add_argument(
         "--refresh",

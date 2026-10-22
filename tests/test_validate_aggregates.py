@@ -68,7 +68,7 @@ class ValidateAggregatesTests(unittest.TestCase):
                 self.assertIn("FILTER (WHERE label_binary = 0)", sql)
 
     def test_data_contract_markdown_documents_all_nine_views(self):
-        contract_path = Path(__file__).resolve().parents[1] / "database" / "data_contract.md"
+        contract_path = Path(__file__).resolve().parents[1] / "docs" / "data_contract.md"
         self.assertTrue(contract_path.is_file())
         content = contract_path.read_text(encoding="utf-8")
         for spec in ALL_AGGREGATE_VIEWS:

@@ -40,7 +40,7 @@ from database.query_library import VALID_ATTACK_TYPES, get_engine, validate_limi
 from database.time_series import normalize_date_arg
 
 LOG = logging.getLogger("database.analytics_views")
-DEFAULT_SQL_PATH = Path(__file__).resolve().parent / "analytics_views.sql"
+DEFAULT_SQL_PATH = Path(__file__).resolve().parent / "sql" / "analytics_views.sql"
 
 ANALYTICS_VIEWS: dict[str, str] = {
     "protocol": "public.mv_dim_protocol",
@@ -435,7 +435,7 @@ def main() -> int:
     parser.add_argument(
         "--apply",
         action="store_true",
-        help="khởi tạo 6 Materialized Views từ database/analytics_views.sql",
+        help="khởi tạo 6 Materialized Views từ database/sql/analytics_views.sql",
     )
     parser.add_argument(
         "--refresh",
