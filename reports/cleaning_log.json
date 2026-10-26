@@ -1,10 +1,10 @@
 {
-  "generated_on": "2026-10-07",
+  "generated_on": "2026-10-12",
   "script": "preprocessing/clean_cicids2017.py",
-  "input_dir": "data/raw/cicids2017_trafficlabelling_v1",
+  "input_dir": "data\\raw\\cicids2017_trafficlabelling_v1",
   "output_parquet": "data/processed/clean_cicids2017.parquet",
   "sample_csv": "data/sample/cicids2017_sample.csv",
-  "git_commit": "08d2937",
+  "git_commit": "62468e5",
   "rules": {
     "R1_empty_rows": {
       "dropped": 288602

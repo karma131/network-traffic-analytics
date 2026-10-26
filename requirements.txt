@@ -1,14 +1,20 @@
-# Core data processing
+# Thư viện cốt lõi cho xử lý dữ liệu
 pandas>=2.0
-pyarrow>=15.0        # Parquet I/O
+pyarrow>=15.0        # Đọc/ghi Parquet
 numpy>=1.26
-PyYAML>=6.0          # configs/dataset_config.yaml
+PyYAML>=6.0          # Đọc configs/dataset_config.yaml
+SQLAlchemy>=2.0      # Kết nối và nạp dữ liệu vào PostgreSQL
+psycopg2-binary>=2.9 # PostgreSQL driver dạng binary cho Windows
+psycopg[binary]>=3.2 # Driver cho DATABASE_URL dùng postgresql+psycopg://
+python-dotenv>=1.0   # Nạp DATABASE_URL từ .env
 
-# Optional: Kaggle CLI for dataset download
+# EDA và biểu đồ cho báo cáo tiến độ
+matplotlib>=3.8      # Vẽ biểu đồ, xuất PNG/PDF
+seaborn>=0.13        # Biểu đồ phân bố và tương quan
+
+# Tùy chọn: Kaggle CLI để tải dataset tham chiếu
 # kaggle>=1.6
 
-# Later stages (uncomment when needed)
-# scikit-learn>=1.4   # attack detection baseline
-# matplotlib>=3.8
-# seaborn>=0.13
-# streamlit>=1.35     # dashboard
+# Phụ thuộc cho các giai đoạn sau (bỏ comment khi cần)
+# scikit-learn>=1.4   # Mô hình cơ sở phát hiện tấn công
+# streamlit>=1.35     # Dashboard

@@ -112,7 +112,7 @@ def clean_file(path: Path, label_map: dict):
     df = df[~empty_mask].copy()
 
     # R4 numeric coercion on object columns (except true string columns)
-    str_cols = {"flow_id", "src_ip", "dst_ip", "timestamp", "label_raw"}
+    str_cols = {"flow_id", "source_ip", "destination_ip", "timestamp", "label_raw"}
     coerced = Counter()
     for c in df.columns:
         if c in str_cols or df[c].dtype != object:
