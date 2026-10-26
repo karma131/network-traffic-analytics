@@ -1,6 +1,6 @@
-# Raw File Verification — 2026-10-10
+# Raw File Verification — 2026-10-12
 
-- Input: `E:\Documents\Vũ-Đình-Hoàn-20239751\Năm 4\Kì 1\Quản trị dữ liệu và trực quan hóa 2\network-traffic-analytics\data\raw\cicids2017_trafficlabelling_v1`
+- Input: `D:\Nguyen Ngoc Anh\HUST\2026.1\QTDL\Project\network-traffic-analytics\data\raw\cicids2017_trafficlabelling_v1`
 - Files OK: 8/8
 - Total size: 1147.4 MB
 - Overall: **PASS**
