@@ -28,15 +28,30 @@ Dataset
 → Visualization
 → Dashboard
 
-## Setup
+## Quick Start
 
 ```bash
+# Linux/macOS
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python preprocessing/verify_raw_files.py --input data/raw/cicids2017_trafficlabelling_v1 --rows
+.venv/bin/python preprocessing/download_data.py --source processed
+
+# Windows
+python -m venv .venv
+.venv\Scripts\pip install -r requirements.txt
+.venv\Scripts\python.exe preprocessing\download_data.py --source processed
 ```
 
 (Debian/Ubuntu chặn `pip install` system-wide — PEP 668, dùng venv như trên.)
+
+File chính sau khi tải:
+
+```text
+data/processed/clean_cicids2017.parquet
+```
+
+> Script `download_data.py` chạy được trên cả Linux, macOS và Windows.
+> Chi tiết từng nguồn (processed / unb / kaggle): xem [`data/README.md`](data/README.md).
 
 ## Dataset
 
@@ -46,7 +61,86 @@ python3 -m venv .venv
 - Chi tiết scope: [`reports/dataset_scope.md`](reports/dataset_scope.md)
 - Hướng dẫn tải & quy tắc dữ liệu: [`data/README.md`](data/README.md)
 
+## Workflow
+
+Có 2 cách làm việc với dữ liệu:
+
+### 1. Dùng dữ liệu đã clean sẵn
+
+Dành cho Database / Analytics / ML / Dashboard khi chỉ cần bắt đầu làm tiếp:
+
+```bash
+python preprocessing/download_data.py --source processed
+```
+
+Output:
+
+```text
+data/processed/clean_cicids2017.parquet
+```
+
+Downstream nên đọc file này làm **source of truth**. Không đọc trực tiếp raw CSV nếu không cần kiểm tra lại pipeline cleaning.
+
+### 2. Reproduce từ raw UNB
+
+Dành cho người muốn kiểm chứng hoặc chạy lại toàn bộ bước Data Preparation:
+
+```bash
+# 1. Xem hướng dẫn tải raw từ UNB
+python preprocessing/download_data.py --source unb
+
+# 2. Sau khi tải GeneratedLabelledFlows.zip thủ công
+python preprocessing/download_data.py --source unb \
+  --zip ~/Downloads/GeneratedLabelledFlows.zip
+
+# 3. Profile raw data
+python preprocessing/profile_dataset.py \
+  --input data/raw/cicids2017_trafficlabelling_v1 \
+  --output reports/raw_profile
+
+# 4. Clean raw data thành parquet + sample + cleaning log
+python preprocessing/clean_cicids2017.py \
+  --input data/raw/cicids2017_trafficlabelling_v1 \
+  --output data/processed/clean_cicids2017.parquet
+
+# 5. Cập nhật data dictionary và quality report
+python preprocessing/build_reports.py
+```
+
+Raw verification có thể chạy riêng:
+
+```bash
+python preprocessing/verify_raw_files.py \
+  --input data/raw/cicids2017_trafficlabelling_v1 --rows
+```
+
+> Trên Windows thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
+
+## Handover
+
+Phần Data Preparation đã bàn giao các artifact chính:
+
+| Artifact | Mục đích |
+|---|---|
+| `data/processed/clean_cicids2017.parquet` | Clean dataset chính, dùng cho DB / phân tích / ML / dashboard |
+| `data/sample/cicids2017_sample.csv` | Sample nhỏ đã commit, dùng để test code nhanh |
+| `reports/data_dictionary.md` | Mô tả schema 89 cột sau cleaning |
+| `reports/data_quality_report.md` | Báo cáo chất lượng dữ liệu trước/sau cleaning |
+| `reports/cleaning_log.json` | Log rule cleaning và số liệu before/after |
+| `configs/dataset_config.yaml` | Data contract, expected files, label mapping, verified quirks |
+
+Người tiếp theo nên bắt đầu từ `data/processed/clean_cicids2017.parquet`.
+Nếu file parquet chưa có trong máy local, chạy `download_data.py --source processed`.
+
+Quy tắc bàn giao:
+
+- Không commit raw dataset hoặc processed parquet lên Git vì dung lượng lớn.
+- Chỉ commit code, config, reports và sample nhỏ trong `data/sample/`.
+- Database / Analytics / ML / Dashboard nên dùng cùng một schema từ `reports/data_dictionary.md`.
+- Nếu thay đổi logic cleaning, chạy lại `clean_cicids2017.py` và `build_reports.py`, rồi cập nhật report trước khi bàn giao tiếp.
+
 ## Repository Structure
+```text
 data/
   raw/
     cicids2017_trafficlabelling_v1/   # ACTIVE — nguồn chính (85 cột, không commit)
@@ -64,6 +158,7 @@ network_experiment/ # Mininet (Vũ)
 attack_detection/   # ML (Ánh)
 dashboard/          # Streamlit (Tú)
 models/
+```
 
 ## Status
-In development
+Data Preparation done; downstream modules in development.
