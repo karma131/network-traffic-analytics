@@ -116,6 +116,27 @@ python preprocessing/verify_raw_files.py \
 
 > Trên Windows thay `.venv/bin/python` bằng `.venv\Scripts\python.exe`.
 
+## Machine Learning baseline
+
+Kết quả train trên full CIC-IDS2017 TrafficLabelling (2.830.540 dòng, 66 features):
+
+| Split | Model | Recall | FPR | Precision | PR-AUC |
+|---|---|---:|---:|---:|---:|
+| Random | RandomForest | 0,9981 | 0,0023 | 0,9908 | 0,9996 |
+| Random | LogisticRegression | 0,8389 | 0,0105 | 0,9516 | 0,9632 |
+| Random | IsolationForest | 0,0104 | 0,0169 | 0,1311 | 0,4700 |
+| Time | RandomForest | 0,2804 | 0,0015 | 0,9843 | 0,8688 |
+| Time | LogisticRegression | 0,2725 | 0,0103 | 0,8986 | 0,6127 |
+| Time | IsolationForest | 0,0055 | 0,0165 | 0,1004 | 0,4969 |
+
+Chi tiết: `reports/baseline_v1_full_results.md` và
+`model_cicd_2017/exports/evaluation_report.md`.
+
+**Model chọn cho demo:** `random_forest` ở `random_split`; `isolation_forest` là
+tín hiệu anomaly phụ.
+
+**Tải model artifact:** [Google Drive](https://drive.google.com/drive/folders/1Y-Wr5_IvON3NPZD8Sc_B-pAqoF79WBog?usp=sharing).
+
 ## Handover
 
 Phần Data Preparation đã bàn giao các artifact chính:
@@ -155,7 +176,7 @@ database/           # schema.sql, import (Hoàn)
 traffic_analysis/   # traffic modeling (Nam)
 time_series/        # time-series analysis (Mai Anh)
 network_experiment/ # Mininet (Vũ)
-attack_detection/   # ML (Ánh)
+model_cicd_2017/    # ML model artifacts and evaluation outputs
 dashboard/          # Streamlit (Tú)
 models/
 ```

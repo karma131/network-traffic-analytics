@@ -11,6 +11,21 @@ data/interim/
 # ---- Large model artifacts ----
 models/*.pkl
 models/*.joblib
+models/**/*.joblib
+models/**/*.pkl
+models_v1/
+cicids_baseline_v1.zip
+models/**/exports/
+
+!models/**/metrics*.csv
+!models/**/split_*.csv
+!models/**/feature_list.csv
+!models/**/per_attack_recall.csv
+!models/**/anomaly_operating_points.csv
+!models/**/error_by_*.csv
+!models/**/feature_importance.csv
+!models/**/*.json
+!models/**/README.md
 
 # ---- Python ----
 __pycache__/

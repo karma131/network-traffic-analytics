@@ -1,0 +1,143 @@
+# =============================================================================
+# ML baseline v1 — CIC-IDS2017 binary intrusion detection
+#
+# Mục đích: cấu hình duy nhất cho notebook, CLI và mọi lần chạy lại baseline.
+# Mọi thay đổi feature/split/threshold phải sửa ở đây, không hard-code trong code.
+# =============================================================================
+
+version: "v1"
+run_name: "baseline_v1"
+
+dataset:
+  # Biến thể dùng để train: TrafficLabelling (GeneratedLabelledFlows, UNB official).
+  # Cả hai file dưới đây đều derive từ TrafficLabelling:
+  #   - sample  : 31.193 dòng × 88 cột — test nhanh, KHÔNG đại diện tỷ lệ nhãn
+  #   - parquet : 2.830.540 dòng × 89 cột — train thật
+  # KHÔNG dùng MachineLearningCVE (Kaggle chethuhn) vì thiếu timestamp/protocol,
+  # sẽ mất phân tích lỗi theo protocol/giờ và kết quả không khớp reports/.
+  variant: "TrafficLabelling"
+  # Ưu tiên input_path; nếu không có thì dùng fallback_path.
+  input_path: "data/sample/cicids2017_sample.csv"
+  fallback_path: "data/processed/clean_cicids2017.parquet"
+  timestamp_col: "timestamp"
+  target_col: "label_binary"
+  label_col: "label_raw"
+  benign_label: "BENIGN"
+
+features:
+  # flow_only  : 66 flow features, không dùng port/protocol
+  # with_context: thêm destination_port + protocol (chỉ dùng cho ablation)
+  mode: "flow_only"
+
+  identifier_columns:
+    - flow_id
+    - source_ip
+    - source_port
+    - destination_ip
+    - timestamp
+
+  context_columns:
+    - destination_port
+    - protocol
+
+  label_columns:
+    - label_raw
+    - label_binary
+    - attack_type
+    - source_file
+    - capture_day
+
+  duplicate_columns:
+    - fwd_header_length_1
+
+  # Loại bỏ CỐ ĐỊNH, không phụ thuộc dữ liệu.
+  # Lý do: các cột này zero-variance trong sample nhưng có vài giá trị khác 0
+  # trong full dataset (cwe_flag_count, fwd_urg_flags). Nếu để logic
+  # "drop cột hằng số" tự quyết định thì sample cho 66 feature còn full cho 68
+  # -> hai lần chạy không cùng feature contract, không so sánh được.
+  always_drop:
+    - bwd_psh_flags
+    - fwd_urg_flags
+    - bwd_urg_flags
+    - cwe_flag_count
+    - fwd_avg_bytes_bulk
+    - fwd_avg_packets_bulk
+    - fwd_avg_bulk_rate
+    - bwd_avg_bytes_bulk
+    - bwd_avg_packets_bulk
+    - bwd_avg_bulk_rate
+
+  drop_constant: true
+  negative_to_nan: true
+  inf_to_nan: true
+
+preprocessing:
+  imputer_strategy: "median"
+  transform: "log1p"
+  scale_for_linear: true
+  # float32: full dataset là 2.26M x 66; float64 tốn gấp đôi RAM và imputer
+  # chậm hơn ~15% mà không tăng độ chính xác trên flow feature.
+  dtype: "float32"
+  # SanitizeNumeric chạy trước imputer để mask negative/inf.
+  sanitize_negative: true
+
+split:
+  # both = chạy cả hai protocol; random = chỉ random; time = chỉ time-based
+  strategy: "both"
+  random_test_size: 0.20
+  time_boundary: "2017-07-06"
+  validation_size: 0.25
+  random_state: 42
+  # Cắt bớt TRAIN (stratified) để giới hạn thời gian chạy trên full dataset.
+  # Test luôn giữ nguyên 100% nên metric vẫn đánh giá trên toàn bộ holdout.
+  # null = không cắt.
+  # Lý do: LogisticRegression cần ~328 vòng lbfgs; trên 1,7M dòng mất >30 phút
+  # mỗi lần fit và mỗi split fit 2 lần (inner + refit).
+  train_row_cap: 300000
+
+threshold:
+  # Ngân sách false positive của SOC: tối đa 1% benign bị báo nhầm.
+  max_fpr: 0.01
+  beta: 2.0
+  # Chọn threshold trên validation rồi refit trên toàn bộ train.
+  # actual FPR trên test vẫn được báo cáo vì score distribution có thể lệch.
+  refit_on_full_train: true
+
+metrics:
+  # Các ngân sách FPR dùng cho bảng operating points của anomaly detection.
+  max_fpr_report:
+    - 0.01
+    - 0.05
+    - 0.10
+
+models:
+  logistic_regression:
+    enabled: true
+    C: 1.0
+    max_iter: 3000
+    class_weight: "balanced"
+
+  random_forest:
+    enabled: true
+    n_estimators: 300
+    min_samples_leaf: 2
+    max_features: "sqrt"
+    class_weight: "balanced_subsample"
+    n_jobs: -1
+
+  isolation_forest:
+    enabled: true
+    n_estimators: 300
+    contamination: "auto"
+    n_jobs: -1
+
+output:
+  dir: "models/v1"
+  save_models: true
+  save_preprocessor: true
+  write_registry: true
+  feature_report: "reports/feature_list_v1.md"
+  results_report: "reports/baseline_v1_results.md"
+
+logging:
+  level: "INFO"

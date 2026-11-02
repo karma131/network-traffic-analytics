@@ -1,0 +1,747 @@
+openapi: 3.0.3
+
+info:
+  title: Network Traffic Analytics — IDS Prediction API
+  version: "1.0.0"
+  description: |
+    Serving API cho baseline phát hiện xâm nhập CIC-IDS2017.
+
+    **Model mặc định:** `random_forest` (supervised) + `isolation_forest` (anomaly, tín hiệu phụ).
+
+    Điểm quan trọng khi tích hợp:
+
+    * `threshold` **không phải 0,5** — lấy từ artifact hoặc `demo_model.json`.
+    * Input phải có **đủ 66 flow feature**; pipeline tự lo impute + log1p, nhưng
+      **giá trị âm và ±Inf phải được mask thành NaN** trước khi gọi (xem `PredictRequest`).
+    * `recall = null` nghĩa là **không có flow tấn công** trong nhóm đó — không phải 0.
+  contact:
+    name: Network Traffic Analytics team
+  license:
+    name: Academic use — CIC-IDS2017 (UNB)
+
+servers:
+  - url: http://localhost:8000/api/v1
+    description: Local development
+  - url: https://ids.example.internal/api/v1
+    description: Internal deployment
+
+tags:
+  - name: health
+  - name: predict
+  - name: dashboard
+  - name: metrics
+  - name: artifacts
+
+paths:
+  /health:
+    get:
+      tags: [health]
+      summary: Kiểm tra service và model đã load
+      responses:
+        "200":
+          description: Service sẵn sàng
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, schema_version, models_loaded]
+                properties:
+                  status:
+                    type: string
+                    enum: [ok, degraded]
+                  schema_version:
+                    type: string
+                    example: "1.0"
+                  models_loaded:
+                    type: array
+                    items:
+                      type: string
+                    example: [random_forest, isolation_forest]
+                  sklearn_version:
+                    type: string
+                    example: "1.6.1"
+
+  /predict:
+    post:
+      tags: [predict]
+      summary: Chấm điểm một batch flow
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PredictRequest"
+      responses:
+        "200":
+          description: Kết quả chấm điểm
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PredictResponse"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+
+  /dashboard:
+    get:
+      tags: [dashboard]
+      summary: Payload tổng quan cho dashboard
+      description: Trả nguyên nội dung `dashboard.json` do pipeline export sinh ra.
+      parameters:
+        - name: split
+          in: query
+          schema:
+            type: string
+            enum: [random_stratified, time_based]
+            default: random_stratified
+        - name: day
+          in: query
+          schema:
+            type: string
+            format: date
+            example: "2017-07-06"
+        - name: severity
+          in: query
+          description: Danh sách band, phân tách bằng dấu phẩy
+          schema:
+            type: string
+            example: critical,high
+      responses:
+        "200":
+          description: Dashboard payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Dashboard"
+
+  /flows:
+    get:
+      tags: [dashboard]
+      summary: Bảng chi tiết từng flow (phân trang)
+      description: Nguồn dữ liệu là `predictions.csv.gz`.
+      parameters:
+        - name: page
+          in: query
+          schema: {type: integer, minimum: 1, default: 1}
+        - name: page_size
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 500, default: 50}
+        - name: min_probability
+          in: query
+          schema: {type: number, minimum: 0, maximum: 1}
+        - name: severity
+          in: query
+          schema: {type: string}
+          example: critical,high
+        - name: attack_type
+          in: query
+          schema: {type: string}
+          example: "DoS Hulk"
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum: [attack_probability, anomaly_score]
+            default: attack_probability
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
+      responses:
+        "200":
+          description: Trang kết quả
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PagedFlows"
+        "400":
+          $ref: "#/components/responses/BadRequest"
+
+  /metrics:
+    get:
+      tags: [metrics]
+      summary: Metric đánh giá của model đang phục vụ
+      description: |
+        Bao gồm `per_attack_recall`. Luôn đọc bảng này cùng metric tổng — con số
+        recall tổng trên time split bị chi phối bởi DDoS.
+      parameters:
+        - name: split
+          in: query
+          schema:
+            type: string
+            enum: [random_stratified, time_based]
+            default: random_stratified
+      responses:
+        "200":
+          description: Metric
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Metrics"
+
+  /feature-importance:
+    get:
+      tags: [artifacts]
+      summary: Feature importance toàn cục
+      parameters:
+        - name: group_by
+          in: query
+          description: Trả theo nhóm thay vì từng feature
+          schema:
+            type: string
+            enum: [feature, group]
+            default: feature
+        - name: limit
+          in: query
+          schema: {type: integer, minimum: 1, maximum: 200, default: 66}
+      responses:
+        "200":
+          description: Importance payload
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/FeatureImportance"
+
+  /demo-model:
+    get:
+      tags: [artifacts]
+      summary: Cấu hình model phục vụ demo
+      description: Trả nội dung `demo_model.json`.
+      responses:
+        "200":
+          description: Cấu hình serving
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DemoModel"
+
+components:
+
+  responses:
+    BadRequest:
+      description: Request không hợp lệ
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    NotFound:
+      description: Không tìm thấy model hoặc tài nguyên
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unprocessable:
+      description: Batch rỗng
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+    Unavailable:
+      description: Model chưa load được
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorResponse"
+
+  schemas:
+
+    ErrorResponse:
+      type: object
+      required: [schema_version, error]
+      properties:
+        schema_version:
+          type: string
+          example: "1.0"
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+              enum:
+                - missing_features
+                - invalid_value
+                - unknown_model
+                - empty_batch
+                - model_not_loaded
+            message:
+              type: string
+            details:
+              type: object
+              additionalProperties: true
+
+    FlowFeatures:
+      type: object
+      description: |
+        66 flow feature của CICFlowMeter. Tên cột dùng snake_case giống
+        `reports/data_dictionary.md`.
+
+        **Bắt buộc mask trước khi gửi:** giá trị âm và ±Inf phải đổi thành `null`
+        (JSON null) — tương đương `NaN`. Server không tự sửa để tránh che lỗi upstream.
+      required:
+        - flow_duration
+        - total_fwd_packets
+        - total_backward_packets
+      additionalProperties:
+        type: number
+        nullable: true
+      example:
+        flow_duration: 120
+        total_fwd_packets: 3
+        total_backward_packets: 2
+        flow_bytes_s: 512.5
+        flow_iat_mean: 12000
+        init_win_bytes_forward: null
+
+    PredictRequest:
+      type: object
+      required: [flows]
+      properties:
+        flows:
+          type: array
+          minItems: 1
+          maxItems: 10000
+          items:
+            $ref: "#/components/schemas/FlowFeatures"
+        model:
+          type: string
+          enum: [random_forest, logistic_regression, isolation_forest]
+          default: random_forest
+        threshold:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Mặc định lấy từ artifact. Không dùng 0,5.
+        return_features:
+          type: boolean
+          default: false
+          description: Trả kèm `top_features` cho từng flow.
+
+    Prediction:
+      type: object
+      required:
+        - index
+        - predicted_attack
+        - attack_probability
+        - anomaly_score
+        - anomaly_flag
+        - severity
+      properties:
+        index:
+          type: integer
+          description: Vị trí flow trong request
+        predicted_attack:
+          type: integer
+          enum: [0, 1]
+        attack_probability:
+          type: number
+          minimum: 0
+          maximum: 1
+        anomaly_score:
+          type: number
+          description: "-score_samples; càng cao càng bất thường"
+        anomaly_flag:
+          type: integer
+          enum: [0, 1]
+        severity:
+          type: string
+          enum: [none, low, medium, high, critical]
+        top_features:
+          type: array
+          description: Chỉ có khi `return_features=true`
+          items:
+            $ref: "#/components/schemas/FeatureContribution"
+
+    FeatureContribution:
+      type: object
+      required: [feature, contribution]
+      properties:
+        feature:
+          type: string
+        group:
+          type: string
+          enum: [flow_counters, packet_length, inter_arrival_time, tcp_flags,
+                 header_subflow_window, bulk, active_idle, other]
+        value:
+          type: number
+          description: log1p của giá trị feature
+        contribution:
+          type: number
+          description: |
+            Tỷ lệ đóng góp đã chuẩn hoá. **Surrogate** `importance × |z-score|`,
+            không phải SHAP — chỉ dùng để xếp hạng.
+
+    PredictResponse:
+      type: object
+      required: [schema_version, model, threshold, predictions]
+      properties:
+        schema_version:
+          type: string
+          example: "1.0"
+        model:
+          type: string
+        threshold:
+          type: number
+        predictions:
+          type: array
+          items:
+            $ref: "#/components/schemas/Prediction"
+        explanation_method:
+          type: string
+          example: importance_x_abs_zscore
+
+    SeverityCounts:
+      type: object
+      required: [none, low, medium, high, critical]
+      properties:
+        none: {type: integer}
+        low: {type: integer}
+        medium: {type: integer}
+        high: {type: integer}
+        critical: {type: integer}
+
+    Summary:
+      type: object
+      required:
+        - rows
+        - flagged
+        - flag_rate
+        - anomaly_flagged
+        - anomaly_flag_rate
+        - mean_attack_probability
+        - severity_counts
+      properties:
+        rows: {type: integer}
+        flagged: {type: integer}
+        flag_rate: {type: number}
+        anomaly_flagged: {type: integer}
+        anomaly_flag_rate: {type: number}
+        mean_attack_probability: {type: number}
+        severity_counts:
+          $ref: "#/components/schemas/SeverityCounts"
+        benign:
+          type: integer
+          description: Chỉ có khi dataset có ground truth
+        attack:
+          type: integer
+        attack_pct:
+          type: number
+        tp: {type: integer}
+        fp: {type: integer}
+        fn: {type: integer}
+        tn: {type: integer}
+        recall: {type: number, nullable: true}
+        fpr: {type: number, nullable: true}
+        precision: {type: number, nullable: true}
+        f1: {type: number, nullable: true}
+
+    KpiCard:
+      type: object
+      required: [id, label, value, format]
+      properties:
+        id: {type: string}
+        label: {type: string}
+        value:
+          type: number
+        format:
+          type: string
+          enum: [int, percent, ratio]
+
+    GroupBreakdown:
+      type: object
+      description: |
+        Một nhóm trong breakdown. `recall` là `null` khi nhóm **không có flow tấn công**
+        (ví dụ UDP) — dashboard phải hiện `n/a`, không vẽ 0.
+      properties:
+        n: {type: integer}
+        flagged: {type: integer}
+        alert_rate: {type: number}
+        benign: {type: integer}
+        attack: {type: integer}
+        tp: {type: integer}
+        fp: {type: integer}
+        fn: {type: integer}
+        tn: {type: integer}
+        recall: {type: number, nullable: true}
+        fpr: {type: number, nullable: true}
+        precision: {type: number, nullable: true}
+        share:
+          type: number
+          description: Chỉ có ở `by_severity`
+        attack_pct:
+          type: number
+          description: Chỉ có ở `by_severity`
+
+    Histogram:
+      type: object
+      description: |
+        Histogram dùng chung bin. `len(edges) == len(benign) + 1`.
+      required: [edges, benign, attack]
+      properties:
+        edges:
+          type: array
+          items: {type: number}
+        benign:
+          type: array
+          items: {type: integer}
+        attack:
+          type: array
+          items: {type: integer}
+
+    AlertFlow:
+      type: object
+      properties:
+        flow_id: {type: string}
+        timestamp: {type: string}
+        source_ip: {type: string}
+        destination_ip: {type: string}
+        destination_port: {type: integer}
+        service_name: {type: string}
+        protocol_name: {type: string}
+        attack_probability: {type: number}
+        anomaly_score: {type: number}
+        severity:
+          type: string
+          enum: [none, low, medium, high, critical]
+        predicted_attack: {type: integer}
+        attack_type_true:
+          type: string
+          description: Chỉ có khi dataset có ground truth
+        top_features:
+          type: array
+          items:
+            $ref: "#/components/schemas/FeatureContribution"
+
+    FeatureImportance:
+      type: object
+      required: [schema_version, method, n_features, features, groups]
+      properties:
+        schema_version: {type: string}
+        method:
+          type: string
+          enum: [random_forest_gini]
+        n_features: {type: integer}
+        top20_share: {type: number}
+        features:
+          type: array
+          items:
+            type: object
+            properties:
+              rank: {type: integer}
+              feature: {type: string}
+              group: {type: string}
+              importance: {type: number}
+              share: {type: number}
+              cumulative_share: {type: number}
+        groups:
+          type: array
+          items:
+            type: object
+            properties:
+              group: {type: string}
+              importance: {type: number}
+              share: {type: number}
+
+    ModelEntry:
+      type: object
+      properties:
+        name: {type: string}
+        display_name: {type: string}
+        task:
+          type: string
+          enum: [supervised, unsupervised]
+        split: {type: string}
+        artifact: {type: string}
+        threshold: {type: number}
+        metrics:
+          type: object
+          additionalProperties: {type: number}
+
+    OperatingPoint:
+      type: object
+      properties:
+        target_fpr: {type: number}
+        threshold: {type: number}
+        actual_fpr: {type: number}
+        recall: {type: number}
+        precision: {type: number}
+        f1: {type: number}
+        alert_rate: {type: number}
+
+    Dashboard:
+      type: object
+      required:
+        - schema_version
+        - generated_at
+        - split
+        - dataset
+        - models
+        - summary
+        - kpi_cards
+        - breakdowns
+        - score_distribution
+        - probability_distribution
+        - feature_importance
+        - alerts
+        - thresholds
+      properties:
+        schema_version: {type: string}
+        generated_at: {type: string, format: date-time}
+        split: {type: string}
+        dataset:
+          type: object
+          properties:
+            variant: {type: string}
+            path: {type: string}
+            rows: {type: integer}
+            n_features: {type: integer}
+        models:
+          type: array
+          items:
+            $ref: "#/components/schemas/ModelEntry"
+        summary:
+          $ref: "#/components/schemas/Summary"
+        kpi_cards:
+          type: array
+          items:
+            $ref: "#/components/schemas/KpiCard"
+        breakdowns:
+          type: object
+          required: [by_label, by_protocol, by_day, by_hour, by_severity]
+          properties:
+            by_label:
+              type: array
+              items: {$ref: "#/components/schemas/GroupBreakdown"}
+            by_protocol:
+              type: array
+              items: {$ref: "#/components/schemas/GroupBreakdown"}
+            by_day:
+              type: array
+              items: {$ref: "#/components/schemas/GroupBreakdown"}
+            by_hour:
+              type: array
+              items: {$ref: "#/components/schemas/GroupBreakdown"}
+            by_severity:
+              type: array
+              description: |
+                Không có `recall`/`fpr` — severity suy ra từ prediction nên
+                các metric đó là vòng tròn logic.
+              items: {$ref: "#/components/schemas/GroupBreakdown"}
+        score_distribution:
+          $ref: "#/components/schemas/Histogram"
+        probability_distribution:
+          $ref: "#/components/schemas/Histogram"
+        feature_importance:
+          $ref: "#/components/schemas/FeatureImportance"
+        alerts:
+          type: object
+          properties:
+            top_flagged:
+              type: array
+              maxItems: 50
+              items:
+                $ref: "#/components/schemas/AlertFlow"
+            explanation:
+              type: object
+              properties:
+                method: {type: string}
+                note: {type: string}
+                explained_flows: {type: integer}
+        thresholds:
+          type: object
+          properties:
+            primary: {type: number}
+            anomaly: {type: number}
+            severity_high: {type: number}
+            severity_critical: {type: number}
+        anomaly_operating_points:
+          type: array
+          items:
+            $ref: "#/components/schemas/OperatingPoint"
+
+    PagedFlows:
+      type: object
+      required: [schema_version, page, page_size, total, items]
+      properties:
+        schema_version: {type: string}
+        page: {type: integer}
+        page_size: {type: integer}
+        total: {type: integer}
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/AlertFlow"
+
+    PerAttackRecall:
+      type: object
+      properties:
+        label_raw: {type: string}
+        n_test: {type: integer}
+        recall: {type: number}
+
+    Metrics:
+      type: object
+      required: [schema_version, split, model, metrics, per_attack_recall]
+      properties:
+        schema_version: {type: string}
+        split: {type: string}
+        model: {type: string}
+        metrics:
+          type: object
+          properties:
+            recall: {type: number}
+            fpr: {type: number}
+            precision: {type: number}
+            f1: {type: number}
+            roc_auc: {type: number}
+            pr_auc: {type: number}
+            pr_auc_baseline: {type: number}
+            alert_rate: {type: number}
+        per_attack_recall:
+          type: array
+          items:
+            $ref: "#/components/schemas/PerAttackRecall"
+        notes:
+          type: array
+          items: {type: string}
+
+    DemoModel:
+      type: object
+      required: [schema_version, serving_split, primary_model, anomaly_model, severity_rules]
+      properties:
+        schema_version: {type: string}
+        generated_at: {type: string, format: date-time}
+        serving_split: {type: string}
+        primary_model:
+          type: object
+          required: [name, task, artifact, threshold]
+          properties:
+            name: {type: string}
+            task: {type: string}
+            artifact: {type: string}
+            threshold: {type: number}
+            reason: {type: string}
+        anomaly_model:
+          type: object
+          properties:
+            name: {type: string}
+            task: {type: string}
+            artifact: {type: string}
+            threshold: {type: number}
+            role: {type: string}
+        severity_rules:
+          type: object
+          additionalProperties: {type: string}
+        feature_count: {type: integer}
+        severity_counts:
+          $ref: "#/components/schemas/SeverityCounts"
+        files:
+          type: object
+          additionalProperties: {type: string}
