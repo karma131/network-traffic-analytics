@@ -176,7 +176,7 @@ database/           # schema.sql, import (Hoàn)
 traffic_analysis/   # traffic modeling (Nam)
 time_series/        # time-series analysis (Mai Anh)
 network_experiment/ # Mininet (Vũ)
-model_cicd_2017/    # ML model artifacts and evaluation outputs
+attack_detection/   # ML (Ánh)
 dashboard/          # Streamlit (Tú)
 models/
 ```
