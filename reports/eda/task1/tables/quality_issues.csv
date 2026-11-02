@@ -1,0 +1,20 @@
+issue,rows,handling
+flow_bytes_s = NaN (gốc +Inf),2863,bỏ qua khi tính rate
+flow_packets_s = NaN (gốc +Inf),2863,bỏ qua khi tính rate
+init_win_bytes_forward = −1 (sentinel),1001189,coi là 'không có'
+init_win_bytes_backward = −1 (sentinel),1441352,coi là 'không có'
+flow_duration < 0,115,loại khỏi thống kê
+flow_bytes_s < 0,85,loại khỏi thống kê
+flow_packets_s < 0,115,loại khỏi thống kê
+flow_iat_mean < 0,115,loại khỏi thống kê
+flow_iat_max < 0,115,loại khỏi thống kê
+flow_iat_min < 0,2891,loại khỏi thống kê
+fwd_iat_min < 0,17,loại khỏi thống kê
+fwd_header_length < 0,35,loại khỏi thống kê
+bwd_header_length < 0,22,loại khỏi thống kê
+fwd_header_length_1 < 0,35,loại khỏi thống kê
+min_seg_size_forward < 0,35,loại khỏi thống kê
+protocol = 0 (không hợp lệ),1696,lọc khi phân tích giao thức
+flow_duration = 0,2863,nguyên nhân rate = Inf
+destination_port = 0,1696,giữ nguyên
+flow_id lặp lại (không unique),1745469,không dùng làm khóa
