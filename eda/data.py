@@ -84,6 +84,24 @@ def load_sample(n_rows: int, columns: list[str], seed: int = 42, path: Path = DE
     return df.sample(n=n_rows, random_state=seed).reset_index(drop=True)
 
 
+# Cột cộng dồn được của mv_agg_hour_protocol_attack. Các cột avg_* và unique_* KHÔNG cộng được:
+# một IP có thể xuất hiện ở nhiều giờ/giao thức, còn trung bình phải theo trọng số flow.
+CUBE_ADDITIVE_COLUMNS = ["flow_count", "fwd_packets", "bwd_packets", "total_packets", "fwd_bytes", "bwd_bytes",
+                         "total_bytes", "total_syn_flags", "total_ack_flags", "total_psh_flags", "total_rst_flags",
+                         "total_fin_flags"]
+
+
+def rollup_cube(cube: pd.DataFrame, by: list[str]) -> pd.DataFrame:
+    """Gộp cube theo `by`, chỉ cộng cột cộng dồn được và tính lại tỷ lệ attack từ số đếm."""
+    data = coerce_decimals(cube)
+    data["attack_flow_count"] = data["flow_count"].where(data["label_binary"] == 1, 0)
+    data["benign_flow_count"] = data["flow_count"] - data["attack_flow_count"]
+    columns = [*CUBE_ADDITIVE_COLUMNS, "benign_flow_count", "attack_flow_count"]
+    out = data.groupby(by, observed=True)[columns].sum().reset_index()
+    out["attack_ratio_pct"] = (100 * out["attack_flow_count"] / out["flow_count"]).round(2)
+    return out
+
+
 def coerce_decimals(df: pd.DataFrame) -> pd.DataFrame:
     """Views trả cột NUMERIC dạng Decimal (dtype object) — đổi sang float64 để tính toán và vẽ."""
     out = df.copy()

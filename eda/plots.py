@@ -56,6 +56,24 @@ FAMILY_LABELS = {
     "OTHER_ATTACK": "Bot / Infiltration / Heartbleed",
 }
 
+# Chế độ tối: các bước màu riêng đã kiểm tra trên nền #1a1a19 (PASS mọi check), không phải đảo màu tự động.
+DARK_SURFACE = "#1a1a19"
+DARK_INK_PRIMARY = "#f0efec"
+DARK_INK_SECONDARY = "#c3c2b7"
+DARK_GRID = "#2c2c2a"
+DARK_AXIS = "#383835"
+BENIGN_COLOR_DARK = "#3987e5"
+ATTACK_COLOR_DARK = "#e66767"
+FAMILY_COLORS_DARK = {
+    "BENIGN": "#3987e5",
+    "DOS": "#d95926",
+    "DDOS": "#199e70",
+    "PORTSCAN": "#c98500",
+    "BRUTE_FORCE": "#d55181",
+    "WEB_ATTACK": "#008300",
+    "OTHER_ATTACK": "#9085e9",
+}
+
 # Sequential (magnitude) — một hue xanh dương, nhạt → đậm.
 SEQUENTIAL_BLUE = ["#cde2fb", "#9ec5f4", "#6da7ec", "#3987e5", "#256abf", "#184f95", "#0d366b"]
 SEQUENTIAL_CMAP = LinearSegmentedColormap.from_list("nta_seq_blue", SEQUENTIAL_BLUE)
@@ -435,6 +453,31 @@ def plot_class_fingerprints(medians: pd.DataFrame) -> plt.Figure:
     handles = [mpl.lines.Line2D([], [], marker="o", linestyle="", color=c, label=t)
                for c, t in ((BENIGN_COLOR, "Benign"), (ATTACK_COLOR, "Attack"))]
     ax.legend(handles=handles, loc="upper left")
+    return fig
+
+
+def plot_duration_ranges(attack_dim: pd.DataFrame) -> plt.Figure:
+    """Dải trung vị → P95 của flow_duration theo lớp, kèm mốc timeout 120 s của CICFlowMeter.
+
+    `attack_dim` cần: attack_type, attack_family, median_flow_duration_us, p95_flow_duration_us.
+    """
+    data = attack_dim.sort_values("median_flow_duration_us", ascending=False).reset_index(drop=True)
+    fig, ax = plt.subplots(figsize=(9.5, 5.6))
+    y = np.arange(len(data))
+    colors = [FAMILY_COLORS[f] for f in data["attack_family"]]
+    ax.hlines(y, data["median_flow_duration_us"], data["p95_flow_duration_us"], colors=colors, linewidth=2)
+    ax.scatter(data["median_flow_duration_us"], y, s=52, color=colors, edgecolor=SURFACE, linewidth=1.5, zorder=3)
+    ax.axvline(1.2e8, color=INK_MUTED, linewidth=0.9)
+    ax.text(1.2e8, -0.95, "timeout 120 s", ha="right", va="center", fontsize=8, color=INK_SECONDARY)
+    ax.set_xscale("log")
+    ax.set_ylim(len(data) - 0.5, -1.3)
+    ax.set_yticks(y, data["attack_type"])
+    ax.grid(axis="y", visible=False)
+    ax.set_xlabel("flow_duration (µs, log) — chấm = trung vị, cuối đường = P95")
+    ax.set_title("Thời lượng flow theo lớp")
+    families = [f for f in FAMILY_COLORS if f in set(data["attack_family"])]
+    handles = [mpl.patches.Patch(color=FAMILY_COLORS[f], label=FAMILY_LABELS[f]) for f in families]
+    ax.legend(handles=handles, loc="upper left", title="Họ tấn công", title_fontsize=9)
     return fig
 
 

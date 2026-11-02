@@ -151,6 +151,7 @@ data/
 configs/            # dataset_config.yaml — data contract
 preprocessing/      # verify / profile / clean scripts
 reports/            # dataset_scope, verification & quality reports
+eda/                # EDA & visualization: phân tích, bảng màu, hàm vẽ dùng chung
 database/           # schema.sql, import (Hoàn)
 traffic_analysis/   # traffic modeling (Nam)
 time_series/        # time-series analysis (Mai Anh)

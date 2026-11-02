@@ -13,10 +13,10 @@ matplotlib>=3.8      # Vẽ biểu đồ, xuất PNG/PDF
 seaborn>=0.13        # Biểu đồ phân bố và tương quan
 scipy>=1.11          # Phân cụm ma trận tương quan
 jupyter>=1.0         # Mở notebook eda/*.ipynb
+scikit-learn>=1.4    # Thử nghiệm ảnh hưởng của lỗi nhãn (eda/label_impact_experiment.py)
 
 # Tùy chọn: Kaggle CLI để tải dataset tham chiếu
 # kaggle>=1.6
 
 # Phụ thuộc cho các giai đoạn sau (bỏ comment khi cần)
-# scikit-learn>=1.4   # Mô hình cơ sở phát hiện tấn công
 # streamlit>=1.35     # Dashboard

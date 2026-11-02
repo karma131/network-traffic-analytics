@@ -5,8 +5,8 @@ import unittest
 
 import pandas as pd
 
-from eda.data import ATTACK_FAMILY, FAMILY_ORDER, coerce_decimals
-from eda.plots import FAMILY_COLORS, fmt_count
+from eda.data import ATTACK_FAMILY, FAMILY_ORDER, coerce_decimals, rollup_cube
+from eda.plots import FAMILY_COLORS, FAMILY_COLORS_DARK, fmt_count
 from eda.trend_flow_anomaly import (
     UNB_SCHEDULE,
     reverse_flow_evidence,
@@ -28,11 +28,29 @@ class TestDataHelpers(unittest.TestCase):
         self.assertEqual(len(ATTACK_FAMILY), 15)
         self.assertEqual(set(ATTACK_FAMILY.values()), set(FAMILY_ORDER))
         self.assertEqual(set(FAMILY_ORDER), set(FAMILY_COLORS))
+        self.assertEqual(set(FAMILY_ORDER), set(FAMILY_COLORS_DARK))
 
     def test_fmt_count(self):
         self.assertEqual(fmt_count(2830540), "2.83M")
         self.assertEqual(fmt_count(10293), "10.3K")
         self.assertEqual(fmt_count(36), "36")
+
+
+class TestRollupCube(unittest.TestCase):
+    def test_recomputes_ratio_and_drops_non_additive_columns(self):
+        additive = {"fwd_packets": 1, "bwd_packets": 1, "total_packets": 2, "fwd_bytes": 1, "bwd_bytes": 1,
+                    "total_bytes": 2, "total_syn_flags": 0, "total_ack_flags": 0, "total_psh_flags": 0,
+                    "total_rst_flags": 0, "total_fin_flags": 0}
+        cube = pd.DataFrame([
+            {"capture_day": "2017-07-07", "label_binary": 0, "flow_count": 30, "unique_source_ips": 5, **additive},
+            {"capture_day": "2017-07-07", "label_binary": 1, "flow_count": 10, "unique_source_ips": 5, **additive},
+        ])
+        row = rollup_cube(cube, ["capture_day"]).iloc[0]
+        self.assertEqual(row["flow_count"], 40)
+        self.assertEqual(row["benign_flow_count"], 30)
+        self.assertEqual(row["attack_flow_count"], 10)
+        self.assertEqual(row["attack_ratio_pct"], 25.0)
+        self.assertNotIn("unique_source_ips", row.index)
 
 
 class TestSchedule(unittest.TestCase):

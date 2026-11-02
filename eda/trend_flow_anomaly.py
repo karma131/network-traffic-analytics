@@ -371,6 +371,12 @@ def main() -> int:
     log("B) lịch tấn công")
     compliance = window_compliance(attacks, schedule)
     compliance.to_csv(tab_dir / "attack_window_compliance.csv", index=False)
+    # Hai bảng tĩnh cho Dashboard: chưa có view phút × attack_type (xem docs/visualization_spec.md).
+    schedule[["attack_type", "day", "start", "end", "start_min", "end_min"]].to_csv(tab_dir / "unb_schedule.csv", index=False)
+    (attacks.groupby(["capture_day", attacks["timestamp"].dt.floor("min").rename("bucket_minute"), "attack_type"],
+                     observed=True)
+     .size().rename("flow_count").reset_index()
+     .to_csv(tab_dir / "attack_activity_by_minute.csv", index=False))
     activity = (attacks.assign(minute_of_day=minute_of_day(attacks["timestamp"]))
                 [["attack_type", "attack_family", "minute_of_day"]].drop_duplicates())
     order = compliance["attack_type"].tolist()
@@ -386,6 +392,8 @@ def main() -> int:
     rate_compare["mean_over_median_packets_s"] = (
         rate_compare["avg_flow_packets_s"] / rate_compare["median_flow_packets_s"].replace(0, np.nan)).round(1)
     rate_compare.to_csv(tab_dir / "class_medians_vs_view_means.csv", index=False)
+    attack_dim["attack_family"] = attack_dim["attack_type"].map(ATTACK_FAMILY)
+    plots.save_figure(plots.plot_duration_ranges(attack_dim), fig_dir / "f2_11_duration_ranges.png")
     rates = flag_rates(args.input).reindex(attack_dim["attack_type"])
     rates.round(4).to_csv(tab_dir / "tcp_flag_rates.csv")
     plots.save_figure(plots.plot_flag_heatmap(rates), fig_dir / "f2_5_tcp_flags.png")
