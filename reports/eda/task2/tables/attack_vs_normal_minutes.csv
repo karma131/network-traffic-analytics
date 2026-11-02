@@ -1,0 +1,3 @@
+nhom,so_phut,median_flow_count,median_total_packets,median_total_bytes,median_unique_source_ips,median_unique_destination_ips
+Phút >= 50% attack,54,9359.5,76992.5,60169918.5,80.5,107.0
+Phút không có attack,1934,725.0,9600.5,4371541.0,72.0,104.0

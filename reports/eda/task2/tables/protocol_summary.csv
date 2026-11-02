@@ -1,0 +1,4 @@
+protocol,protocol_name,flow_count,flow_share_pct,benign_flow_count,attack_flow_count,attack_ratio_pct,fwd_packets,bwd_packets,total_packets,avg_packets_per_flow,fwd_bytes,bwd_bytes,total_bytes,avg_bytes_per_flow,avg_flow_duration_us,median_flow_duration_us,p95_flow_duration_us,avg_flow_bytes_s,avg_flow_packets_s,avg_packet_length_mean,unique_source_ips,unique_destination_ips
+6,TCP,1829351,64.63,1271713,557638,30.48,24255819.0,27633239.0,51889058.0,28.36,1456152320.0,45521200107.0,46977352427.0,25679.79,21296081.95,87871.5,115619903.0,1795195.85,102499.9,227.18,16991,18881
+17,UDP,999493,35.31,999492,1,0.0,2063682.0,1788398.0,3852080.0,3.85,98781017.0,231087143.0,329868160.0,330.04,2755880.78,30655.0,2266764.799999974,939387.58,12886.26,71.17,17,961
+0,HOPOPT_OR_UNKNOWN,1696,0.06,1690,6,0.35,179134.0,452.0,179586.0,105.89,0.0,0.0,0.0,0.0,85124623.21,114997925.0,119849086.5,0.0,42215.45,0.0,25,93

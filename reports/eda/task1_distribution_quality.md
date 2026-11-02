@@ -5,6 +5,8 @@
 > **Tái lập:** `python eda/distribution_quality.py` (~1 phút) → bảng trong `reports/eda/task1/tables/`, hình trong `reports/eda/task1/figures/`
 > **Người dùng kết quả:** ML (chọn feature, chiến lược cân bằng lớp), Dashboard (quy ước màu, thang log, cảnh báo dữ liệu)
 
+> **Lưu ý:** Task 2 phát hiện nhãn BENIGN lẫn khoảng 112.000 flow tấn công và các cột cờ TCP bị lỗi công cụ. Các so sánh Benign/Attack dưới đây giữ nguyên nhãn gốc. Chi tiết: `task2_trend_flow_protocol_anomaly.md`.
+
 ## Tóm tắt (TL;DR)
 
 1. **Lệch lớp cực mạnh:** 80,30% benign; 4 lớp lớn nhất (DoS Hulk, PortScan, DDoS, DoS GoldenEye) chiếm 94,7% số flow tấn công; 3 lớp có < 40 flow (Infiltration 36, SQL Injection 21, Heartbleed 11). Accuracy không phải là thước đo phù hợp.

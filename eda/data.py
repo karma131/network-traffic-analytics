@@ -8,6 +8,7 @@ theo thời gian/chiều dùng PostgreSQL views qua `database/time_series.py` v�
 
 from __future__ import annotations
 
+from decimal import Decimal
 from pathlib import Path
 
 import pandas as pd
@@ -81,3 +82,13 @@ def load_sample(n_rows: int, columns: list[str], seed: int = 42, path: Path = DE
     if n_rows >= len(df):
         return df
     return df.sample(n=n_rows, random_state=seed).reset_index(drop=True)
+
+
+def coerce_decimals(df: pd.DataFrame) -> pd.DataFrame:
+    """Views trả cột NUMERIC dạng Decimal (dtype object) — đổi sang float64 để tính toán và vẽ."""
+    out = df.copy()
+    for col in out.columns[out.dtypes == object]:
+        sample = out[col].dropna()
+        if len(sample) and isinstance(sample.iloc[0], Decimal):
+            out[col] = out[col].astype("float64")
+    return out

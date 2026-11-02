@@ -1,0 +1,5 @@
+nguong,flows_per_minute,phut_vuot_nguong,phut_co_attack,phut_khong_attack,trong_do_thu5_15h,ty_le_phut_attack_bat_duoc_pct
+P99 Thứ 2,3011,86,63,23,10,12.1
+Max Thứ 2 (dùng chính),3768,59,52,7,5,10.0
+"1,5 × max Thứ 2",5652,43,43,0,0,8.3
+2 × max Thứ 2,7536,41,41,0,0,7.9
