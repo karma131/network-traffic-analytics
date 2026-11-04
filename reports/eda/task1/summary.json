@@ -1,0 +1,92 @@
+{
+  "total_rows": 2830540,
+  "n_features": 77,
+  "constant_features": [
+    "bwd_psh_flags",
+    "bwd_urg_flags",
+    "fwd_avg_bytes_bulk",
+    "fwd_avg_packets_bulk",
+    "fwd_avg_bulk_rate",
+    "bwd_avg_bytes_bulk",
+    "bwd_avg_packets_bulk",
+    "bwd_avg_bulk_rate"
+  ],
+  "features_with_missing": [
+    "flow_bytes_s",
+    "flow_packets_s"
+  ],
+  "features_with_negative": [
+    "flow_duration",
+    "flow_bytes_s",
+    "flow_packets_s",
+    "flow_iat_mean",
+    "flow_iat_max",
+    "flow_iat_min",
+    "fwd_iat_min",
+    "fwd_header_length",
+    "bwd_header_length",
+    "fwd_header_length_1",
+    "init_win_bytes_forward",
+    "init_win_bytes_backward",
+    "min_seg_size_forward"
+  ],
+  "high_corr_pairs": 58,
+  "identical_pairs": [
+    [
+      "fwd_urg_flags",
+      "cwe_flag_count"
+    ],
+    [
+      "fwd_psh_flags",
+      "syn_flag_count"
+    ],
+    [
+      "total_backward_packets",
+      "subflow_bwd_packets"
+    ],
+    [
+      "fwd_header_length",
+      "fwd_header_length_1"
+    ],
+    [
+      "total_fwd_packets",
+      "subflow_fwd_packets"
+    ]
+  ],
+  "median_skew": 5.69,
+  "features_zero_majority": [
+    "fwd_packet_length_std",
+    "bwd_packet_length_min",
+    "bwd_packet_length_std",
+    "fwd_iat_std",
+    "bwd_iat_std",
+    "fwd_psh_flags",
+    "bwd_psh_flags",
+    "fwd_urg_flags",
+    "bwd_urg_flags",
+    "fin_flag_count",
+    "syn_flag_count",
+    "rst_flag_count",
+    "psh_flag_count",
+    "ack_flag_count",
+    "urg_flag_count",
+    "cwe_flag_count",
+    "ece_flag_count",
+    "fwd_avg_bytes_bulk",
+    "fwd_avg_packets_bulk",
+    "fwd_avg_bulk_rate",
+    "bwd_avg_bytes_bulk",
+    "bwd_avg_packets_bulk",
+    "bwd_avg_bulk_rate",
+    "active_mean",
+    "active_std",
+    "active_max",
+    "active_min",
+    "idle_mean",
+    "idle_std",
+    "idle_max",
+    "idle_min"
+  ],
+  "corr_sample_rows": 300000,
+  "seed": 42
+}

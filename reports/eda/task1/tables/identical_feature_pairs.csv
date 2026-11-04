@@ -1,0 +1,15 @@
+feature_a,feature_b,identical_full_data
+fwd_urg_flags,cwe_flag_count,True
+rst_flag_count,ece_flag_count,False
+fwd_psh_flags,syn_flag_count,True
+total_backward_packets,subflow_bwd_packets,True
+total_length_of_bwd_packets,subflow_bwd_bytes,False
+bwd_packet_length_mean,avg_bwd_segment_size,False
+packet_length_std,packet_length_variance,False
+fwd_header_length,fwd_header_length_1,True
+fwd_packet_length_mean,avg_fwd_segment_size,False
+total_length_of_fwd_packets,subflow_fwd_bytes,False
+total_fwd_packets,subflow_fwd_packets,True
+idle_mean,idle_max,False
+active_mean,active_max,False
+idle_min,idle_mean,False

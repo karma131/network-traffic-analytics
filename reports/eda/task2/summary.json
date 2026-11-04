@@ -1,0 +1,40 @@
+{
+  "volume_threshold_flows_per_minute": 3768.0,
+  "flagged_attack_minutes": 52,
+  "flagged_minutes_without_attack": 7,
+  "evaluated_minutes_without_attack": 1447,
+  "evaluated_minutes_with_attack": 520,
+  "top_attacker_ip": "172.16.0.1",
+  "top_attacker_share_pct": 99.64,
+  "top_target_ip": "192.168.10.50",
+  "top_target_share_pct": 99.64,
+  "top3_ports_flow_share_pct": 73.58,
+  "scanner": {
+    "scan_window": [
+      "2017-07-06 14:50:00",
+      "2017-07-06 15:50:00"
+    ],
+    "flows": 69664,
+    "benign_labelled": 69646,
+    "infiltration_labelled": 18,
+    "unique_destination_ips": 565,
+    "unique_destination_ports": 1110,
+    "median_flow_duration_us": 50.0,
+    "baseline_13h_flows": 3855,
+    "baseline_13h_unique_destination_ports": 16
+  },
+  "published_relabel_benign_flows": 64061,
+  "reverse_flows": {
+    "flows": 47876,
+    "inside_attack_schedule": 44882,
+    "from_source_port_80": 40092,
+    "share_of_attack_flows_pct": 8.59
+  },
+  "daily_transfer_pair_flows": {
+    "2017-07-03": 8,
+    "2017-07-04": 13,
+    "2017-07-05": 8,
+    "2017-07-06": 11,
+    "2017-07-07": 11
+  }
+}
