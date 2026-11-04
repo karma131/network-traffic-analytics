@@ -1,0 +1,147 @@
+{
+  "version": "v1",
+  "profile": "full",
+  "generated_at": "2026-11-02T03:49:10+00:00",
+  "dataset": {
+    "root": "/kaggle/input/datasets",
+    "files": [
+      "clean_cicids2017.parquet"
+    ],
+    "rows": 2830540,
+    "attack_pct": 19.7
+  },
+  "feature_list": "feature_list.json",
+  "preprocessing_pipeline": "preprocessing_pipeline.joblib",
+  "config": {
+    "max_fpr": 0.01,
+    "beta": 2.0,
+    "val_size": 0.25,
+    "test_size": 0.2,
+    "boundary_day_index": 3,
+    "n_estimators": 300,
+    "random_state": 42,
+    "train_row_cap": 600000
+  },
+  "models": [
+    {
+      "model_name": "logistic_regression",
+      "display_name": "LogisticRegression",
+      "task": "supervised",
+      "split": "random_stratified",
+      "artifact": "random_split/logistic_regression.joblib",
+      "threshold": 0.898193862465426,
+      "training_rows": 600000,
+      "metrics": {
+        "accuracy": 0.9603220586884481,
+        "precision": 0.9558794926653496,
+        "recall": 0.8372441248464525,
+        "f1": 0.8926372743958397,
+        "f2": 0.8585553959797941,
+        "roc_auc": 0.9915928660722853,
+        "pr_auc": 0.9645391296555917,
+        "fpr": 0.009481300280039334,
+        "alert_rate": 0.1725589463494598
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "RandomForest",
+      "task": "supervised",
+      "split": "random_stratified",
+      "artifact": "random_split/random_forest.joblib",
+      "threshold": 0.32068497011812475,
+      "training_rows": 600000,
+      "metrics": {
+        "accuracy": 0.9982600493192112,
+        "precision": 0.9929190596796632,
+        "recall": 0.9982874409346448,
+        "f1": 0.9955960136098828,
+        "f2": 0.9972091256932403,
+        "roc_auc": 0.9999111950536572,
+        "pr_auc": 0.9996395813270308,
+        "fpr": 0.0017466710956731393,
+        "alert_rate": 0.19807527892204316
+      }
+    },
+    {
+      "model_name": "isolation_forest",
+      "display_name": "IsolationForest",
+      "task": "unsupervised",
+      "split": "random_stratified",
+      "artifact": "random_split/isolation_forest.joblib",
+      "threshold": 0.6226268680937691,
+      "training_rows": 481794,
+      "metrics": {
+        "accuracy": 0.7961961321867912,
+        "precision": 0.1508714596949891,
+        "recall": 0.007450976875969479,
+        "f1": 0.014200637405265002,
+        "f2": 0.009200131082493401,
+        "roc_auc": 0.8321787443367871,
+        "pr_auc": 0.4485981167352557,
+        "fpr": 0.010288640698316464,
+        "alert_rate": 0.009729592233284108
+      }
+    },
+    {
+      "model_name": "logistic_regression",
+      "display_name": "LogisticRegression",
+      "task": "supervised",
+      "split": "time_based",
+      "artifact": "time_split/logistic_regression.joblib",
+      "threshold": 0.9305159147014344,
+      "training_rows": 600000,
+      "metrics": {
+        "accuracy": 0.8099873931320537,
+        "precision": 0.9012734492674244,
+        "recall": 0.27129309367690346,
+        "f1": 0.41704969968978944,
+        "f2": 0.3153829444685799,
+        "roc_auc": 0.8209781346457605,
+        "pr_auc": 0.6205163493528876,
+        "fpr": 0.009934253886093652,
+        "alert_rate": 0.07541402589356017
+      }
+    },
+    {
+      "model_name": "random_forest",
+      "display_name": "RandomForest",
+      "task": "supervised",
+      "split": "time_based",
+      "artifact": "time_split/random_forest.joblib",
+      "threshold": 0.40494458138700995,
+      "training_rows": 600000,
+      "metrics": {
+        "accuracy": 0.818915465141795,
+        "precision": 0.9902802920772231,
+        "recall": 0.27995905735748217,
+        "f1": 0.43651290949695537,
+        "f2": 0.3268482583892537,
+        "roc_auc": 0.9138576272464464,
+        "pr_auc": 0.7555421861940517,
+        "fpr": 0.0009185625414788398,
+        "alert_rate": 0.07082822389453258
+      }
+    },
+    {
+      "model_name": "isolation_forest",
+      "display_name": "IsolationForest",
+      "task": "unsupervised",
+      "split": "time_based",
+      "artifact": "time_split/isolation_forest.joblib",
+      "threshold": 0.6167770069179453,
+      "training_rows": 504162,
+      "metrics": {
+        "accuracy": 0.724844995761855,
+        "precision": 0.011074272823597771,
+        "recall": 0.0011128704845451828,
+        "f1": 0.002022497159764791,
+        "f2": 0.0013569964475173247,
+        "roc_auc": 0.8120365316633669,
+        "pr_auc": 0.44599290957299514,
+        "fpr": 0.03322096251575909,
+        "alert_rate": 0.025176732798939817
+      }
+    }
+  ]
+}
