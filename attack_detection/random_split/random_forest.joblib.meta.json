@@ -1,7 +1,7 @@
 {
-  "model_name": "isolation_forest",
-  "display_name": "IsolationForest",
-  "task": "unsupervised",
+  "model_name": "random_forest",
+  "display_name": "RandomForest",
+  "task": "supervised",
   "split": "random_stratified",
   "feature_names": [
     "flow_duration",
@@ -71,14 +71,16 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.6226268680937691,
+  "threshold": 0.04674350822979688,
   "threshold_info": {
-    "method": "benign_validation_quantile",
-    "target_fpr": 0.01
+    "threshold": 0.04674350822979688,
+    "method": "benign_validation_quantile_0.99",
+    "feasible": true,
+    "validation_fpr": 0.010007142352581058,
+    "validation_recall": 0.9996458766765526
   },
-  "training_rows": 481794,
-  "training_scope": "benign_only",
-  "generated_at": "2026-11-02T03:36:42+00:00",
+  "training_rows": 600000,
+  "generated_at": "2026-11-06T08:07:35+00:00",
   "profile": "full",
   "sklearn_version": "1.6.1"
 }

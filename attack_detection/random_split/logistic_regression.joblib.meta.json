@@ -1,4 +1,8 @@
 {
+  "model_name": "logistic_regression",
+  "display_name": "LogisticRegression",
+  "task": "supervised",
+  "split": "random_stratified",
   "feature_names": [
     "flow_duration",
     "total_fwd_packets",
@@ -67,8 +71,16 @@
     "idle_max",
     "idle_min"
   ],
-  "fit_split": "random_stratified",
-  "fit_rows": 2264432,
-  "generated_at": "2026-11-02T03:49:09+00:00",
+  "threshold": 0.8345865921868245,
+  "threshold_info": {
+    "threshold": 0.8345865921868245,
+    "method": "benign_validation_quantile_0.99",
+    "feasible": true,
+    "validation_fpr": 0.010007142352581058,
+    "validation_recall": 0.9212960913638174
+  },
+  "training_rows": 600000,
+  "generated_at": "2026-11-06T07:56:14+00:00",
+  "profile": "full",
   "sklearn_version": "1.6.1"
 }

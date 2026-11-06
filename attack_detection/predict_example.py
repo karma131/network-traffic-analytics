@@ -1,5 +1,13 @@
 
 # Inference cho CIC-IDS2017 baseline v1.
+#
+# Sinh tự động bởi notebook training.
+# Cách dùng:
+#     python predict_example.py path/to/flows.csv
+#
+# Yêu cầu: CSV đã có tên cột chuẩn hoá (snake_case) đúng 66 feature.
+# Nếu dữ liệu thô còn tên cột kiểu " Destination Port", hãy chuẩn hoá trước.
+
 from pathlib import Path
 import sys
 

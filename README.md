@@ -118,19 +118,32 @@ python preprocessing/verify_raw_files.py \
 
 ## Machine Learning baseline
 
-Kết quả train trên full CIC-IDS2017 TrafficLabelling (2.830.540 dòng, 66 features):
+Kết quả train trên CIC-IDS2017 TrafficLabelling **sau khi loại bỏ dòng trùng lặp**
+(2.830.540 → 2.234.367 dòng, loại ~21% dòng có 66 features + nhãn giống hệt nhau,
+chỉ khác timestamp), 66 features:
 
 | Split | Model | Recall | FPR | Precision | PR-AUC |
 |---|---|---:|---:|---:|---:|
-| Random | RandomForest | 0,9981 | 0,0023 | 0,9908 | 0,9996 |
-| Random | LogisticRegression | 0,8389 | 0,0105 | 0,9516 | 0,9632 |
-| Random | IsolationForest | 0,0104 | 0,0169 | 0,1311 | 0,4700 |
-| Time | RandomForest | 0,2804 | 0,0015 | 0,9843 | 0,8688 |
-| Time | LogisticRegression | 0,2725 | 0,0103 | 0,8986 | 0,6127 |
-| Time | IsolationForest | 0,0055 | 0,0165 | 0,1004 | 0,4969 |
+| Random | RandomForest | 0,9997 | 0,0087 | 0,9532 | 0,9999 |
+| Random | LogisticRegression | 0,9222 | 0,0107 | 0,9385 | 0,9732 |
+| Random | IsolationForest | 0,0123 | 0,0065 | 0,2505 | 0,5132 |
+| Time (within-day) | RandomForest | 0,9639 | 0,0100 | 0,9380 | 0,9927 |
+| Time (within-day) | LogisticRegression | 0,7990 | 0,0079 | 0,9408 | 0,9311 |
+| Time (within-day) | IsolationForest | 0,0197 | 0,0492 | 0,0590 | 0,3370 |
 
-Chi tiết: `reports/baseline_v1_full_results.md` và
-`model_cicd_2017/exports/evaluation_report.md`.
+Protocol của lần chạy này:
+
+- **Split `time_based` kiểu `within_day`**: chia trong từng ngày, riêng cho từng họ
+  tấn công theo timestamp (75% phần đầu = train, 25% phần cuối = test) + khoảng đệm
+  1% flow mỗi bên ranh giới chống rò rỉ phiên tấn công.
+- **Loại trùng lặp** trước khi split để không còn leakage do bản sao feature giống
+  hệt nhau nằm ở cả train lẫn test.
+- **Operating point**: RandomForest và LogisticRegression đều chạy ở ngân sách
+  FPR ~1% (RF time split đóng băng threshold trên holdout do phân phối score
+  sáng/chiều lệch mạnh).
+
+Chi tiết: `attack_detection/metrics_summary.csv` và
+`attack_detection/exports/evaluation_report.md`.
 
 **Model chọn cho demo:** `random_forest` ở `random_split`; `isolation_forest` là
 tín hiệu anomaly phụ.

@@ -1,0 +1,31 @@
+﻿split,label_raw,kind,n_test,LogisticRegression_false_alarm,LogisticRegression_false_alarm_pct,RandomForest_false_alarm,RandomForest_false_alarm_pct,IsolationForest_false_alarm,IsolationForest_false_alarm_pct,LogisticRegression_detected,LogisticRegression_missed,LogisticRegression_recall,RandomForest_detected,RandomForest_missed,RandomForest_recall,IsolationForest_detected,IsolationForest_missed,IsolationForest_recall
+random_stratified,BENIGN,benign,379573,4069.0,1.0719940564792543,3300.0,0.8693979814159595,2474.0,0.6517850321282073,,,,,,,,,
+random_stratified,DoS Hulk,attack,34775,,,,,,,33020.0,1755.0,0.9495327102803738,34773.0,2.0,0.999942487419123,61.0,34714.0,0.001754133716750539
+random_stratified,DDoS,attack,25491,,,,,,,25241.0,250.0,0.9901926170020792,25488.0,3.0,0.999882311404025,0.0,25491.0,0.0
+random_stratified,DoS GoldenEye,attack,2055,,,,,,,1484.0,571.0,0.7221411192214112,2055.0,0.0,1.0,1.0,2054.0,0.00048661800486618007
+random_stratified,FTP-Patator,attack,1129,,,,,,,461.0,668.0,0.408325952170062,1128.0,1.0,0.9991142604074402,0.0,1129.0,0.0
+random_stratified,DoS slowloris,attack,1057,,,,,,,914.0,143.0,0.8647114474929044,1056.0,1.0,0.9990539262062441,214.0,843.0,0.20245979186376536
+random_stratified,DoS Slowhttptest,attack,1041,,,,,,,818.0,223.0,0.7857829010566763,1040.0,1.0,0.9990393852065321,538.0,503.0,0.5168107588856868
+random_stratified,SSH-Patator,attack,669,,,,,,,14.0,655.0,0.02092675635276532,669.0,0.0,1.0,0.0,669.0,0.0
+random_stratified,PortScan,attack,383,,,,,,,114.0,269.0,0.29765013054830286,381.0,2.0,0.9947780678851175,4.0,379.0,0.010443864229765013
+random_stratified,Web Attack – Brute Force,attack,284,,,,,,,0.0,284.0,0.0,282.0,2.0,0.9929577464788732,0.0,284.0,0.0
+random_stratified,Bot,attack,271,,,,,,,0.0,271.0,0.0,265.0,6.0,0.977859778597786,0.0,271.0,0.0
+random_stratified,Web Attack – XSS,attack,132,,,,,,,0.0,132.0,0.0,130.0,2.0,0.9848484848484849,0.0,132.0,0.0
+random_stratified,Infiltration,attack,6,,,,,,,0.0,6.0,0.0,6.0,0.0,1.0,6.0,0.0,1.0
+random_stratified,Web Attack – Sql Injection,attack,5,,,,,,,0.0,5.0,0.0,4.0,1.0,0.8,0.0,5.0,0.0
+random_stratified,Heartbleed,attack,3,,,,,,,0.0,3.0,0.0,3.0,0.0,1.0,3.0,0.0,1.0
+time_based,BENIGN,benign,453756,3581.0,0.7891906663493156,4543.0,1.0011988822186373,22345.0,4.924452789604986,,,,,,,,,
+time_based,DoS Hulk,attack,39333,,,,,,,28424.0,10909.0,0.7226501919507793,37491.0,1842.0,0.9531690946533445,420.0,38913.0,0.010678056593699947
+time_based,DDoS,attack,25716,,,,,,,25334.0,382.0,0.9851454347487946,25653.0,63.0,0.9975501633224452,0.0,25716.0,0.0
+time_based,FTP-Patator,attack,1383,,,,,,,738.0,645.0,0.5336225596529284,1377.0,6.0,0.9956616052060737,0.0,1383.0,0.0
+time_based,DoS Slowhttptest,attack,1200,,,,,,,1073.0,127.0,0.8941666666666667,1094.0,106.0,0.9116666666666666,898.0,302.0,0.7483333333333333
+time_based,DoS slowloris,attack,1024,,,,,,,724.0,300.0,0.70703125,913.0,111.0,0.8916015625,71.0,953.0,0.0693359375
+time_based,SSH-Patator,attack,758,,,,,,,35.0,723.0,0.04617414248021108,707.0,51.0,0.9327176781002638,0.0,758.0,0.0
+time_based,DoS GoldenEye,attack,674,,,,,,,515.0,159.0,0.7640949554896143,674.0,0.0,1.0,0.0,674.0,0.0
+time_based,Bot,attack,344,,,,,,,0.0,344.0,0.0,44.0,300.0,0.12790697674418605,0.0,344.0,0.0
+time_based,Web Attack – Brute Force,attack,333,,,,,,,0.0,333.0,0.0,324.0,9.0,0.972972972972973,0.0,333.0,0.0
+time_based,PortScan,attack,326,,,,,,,90.0,236.0,0.27607361963190186,266.0,60.0,0.8159509202453987,5.0,321.0,0.015337423312883436
+time_based,Web Attack – XSS,attack,146,,,,,,,0.0,146.0,0.0,134.0,12.0,0.9178082191780822,0.0,146.0,0.0
+time_based,Infiltration,attack,8,,,,,,,0.0,8.0,0.0,0.0,8.0,0.0,6.0,2.0,0.75
+time_based,Web Attack – Sql Injection,attack,4,,,,,,,0.0,4.0,0.0,3.0,1.0,0.75,0.0,4.0,0.0
+time_based,Heartbleed,attack,2,,,,,,,0.0,2.0,0.0,2.0,0.0,1.0,2.0,0.0,1.0

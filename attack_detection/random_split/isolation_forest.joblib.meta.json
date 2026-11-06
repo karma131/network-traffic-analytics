@@ -1,7 +1,7 @@
 {
-  "model_name": "logistic_regression",
-  "display_name": "LogisticRegression",
-  "task": "supervised",
+  "model_name": "isolation_forest",
+  "display_name": "IsolationForest",
+  "task": "unsupervised",
   "split": "random_stratified",
   "feature_names": [
     "flow_duration",
@@ -71,16 +71,14 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.898193862465426,
+  "threshold": 0.6213497904918543,
   "threshold_info": {
-    "threshold": 0.898193862465426,
-    "method": "max_f2_subject_to_fpr<=0.01",
-    "feasible": true,
-    "validation_fpr": 0.009954420543134439,
-    "validation_recall": 0.8354370410476802
+    "method": "benign_validation_quantile",
+    "target_fpr": 0.01
   },
-  "training_rows": 600000,
-  "generated_at": "2026-11-02T03:27:25+00:00",
+  "training_rows": 509637,
+  "training_scope": "benign_only",
+  "generated_at": "2026-11-06T08:08:05+00:00",
   "profile": "full",
   "sklearn_version": "1.6.1"
 }

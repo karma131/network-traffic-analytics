@@ -1,25 +1,25 @@
 {
-  "generated_at": "2026-11-02T03:49:11+00:00",
+  "generated_at": "2026-11-06T08:28:16+00:00",
   "profile": "full",
   "versions": {
-    "python": "3.13.15",
+    "python": "3.13.18",
     "pandas": "2.3.3",
     "numpy": "2.1.3",
     "scikit_learn": "1.6.1",
     "joblib": "1.6.0"
   },
-  "dataset_rows": 2830540,
+  "dataset_rows": 2234367,
   "train_row_cap": 600000,
   "n_features": 66,
   "splits": {
     "random_stratified": {
-      "train": 2264432,
-      "test": 566108
+      "train": 1787493,
+      "test": 446874
     },
     "time_based": {
-      "train": 1668475,
-      "test": 1162065
+      "train": 1664684,
+      "test": 525007
     }
   },
-  "runtime_seconds": 1490.4
+  "runtime_seconds": 2116.9
 }
