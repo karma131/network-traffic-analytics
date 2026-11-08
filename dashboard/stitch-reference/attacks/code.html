@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-container": "#316bf3", "secondary": "#0051d5", "inverse-surface": "#213145", "on-tertiary": "#ffffff", "surface-dim": "#cbdbf5", "on-tertiary-fixed-variant": "#005049", "surface-container-lowest": "#ffffff", "surface-container-high": "#dce9ff", "on-primary-container": "#7c839b", "on-secondary": "#ffffff", "on-error": "#ffffff", "outline": "#76777d", "primary": "#000000", "surface-variant": "#d3e4fe", "on-error-container": "#93000a", "surface-container-highest": "#d3e4fe", "inverse-primary": "#bec6e0", "surface-container": "#e5eeff", "on-secondary-container": "#fefcff", "tertiary": "#000000", "error-container": "#ffdad6", "on-tertiary-container": "#0c9488", "surface-tint": "#565e74", "tertiary-fixed-dim": "#6bd8cb", "background": "#f8f9ff", "on-primary": "#ffffff", "on-surface-variant": "#45464d", "outline-variant": "#c6c6cd", "secondary-fixed": "#dbe1ff", "surface-bright": "#f8f9ff", "on-background": "#0b1c30", "error": "#ba1a1a", "tertiary-fixed": "#89f5e7", "primary-fixed": "#dae2fd", "tertiary-container": "#00201d", "on-primary-fixed": "#131b2e", "on-surface": "#0b1c30", "primary-fixed-dim": "#bec6e0", "primary-container": "#131b2e", "inverse-on-surface": "#eaf1ff", "on-primary-fixed-variant": "#3f465c", "on-secondary-fixed-variant": "#003ea8", "on-tertiary-fixed": "#00201d", "secondary-fixed-dim": "#b4c5ff", "surface-container-low": "#eff4ff", "surface": "#f8f9ff", "on-secondary-fixed": "#00174b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-stage": "2.5rem", "margin": "2rem", "space-md": "1rem", "gutter-dense": "1rem", "space-2xl": "3rem" }, "fontFamily": { "label-caps": [ "JetBrains Mono" ], "body-md-medium": [ "Inter" ], "data-mono-md": [ "JetBrains Mono" ], "caption": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "body-md": [ "Inter" ], "body-lg": [ "Inter" ], "headline-sm": [ "Space Grotesk" ], "data-mono-lg": [ "JetBrains Mono" ], "display-lg": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ] }, "fontSize": { "label-caps": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "body-md-medium": [ "16px", { "lineHeight": "24px", "fontWeight": "500" } ], "data-mono-md": [ "15px", { "lineHeight": "22px", "fontWeight": "500" } ], "caption": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "data-mono-lg": [ "20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 left-0 right-0 z-50 w-full shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="bg-primary-container text-on-primary w-full"><div class="w-full px-margin-stage h-18 flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-on-secondary shadow-[0_1px_4px_rgba(0,81,213,0.3)]"><span class="material-symbols-outlined text-[20px]">hub</span></div><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary">FlowLens</span></div><div class="h-5 w-[1px] bg-outline-variant/30"></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-highest/15 rounded text-surface-container-high"><span class="material-symbols-outlined text-[15px]">dataset</span><span class="font-label-caps text-label-caps">CIC-IDS2017 Dataset Telemetry</span></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-highest/15 text-surface-container-high hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors font-body-md-medium text-caption" type="button"><span class="material-symbols-outlined text-[18px]">present_to_all</span><span>Chế độ trình chiếu</span></button><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-secondary text-on-secondary hover:bg-secondary-container transition-colors font-body-md-medium text-caption shadow-[0_1px_3px_rgba(0,0,0,0.2)]" type="button"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Xuất báo cáo</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div><div class="bg-surface-container-lowest w-full shadow-[0_1px_4px_rgba(0,0,0,0.04)]"><div class="w-full px-margin-stage"><nav class="flex items-center gap-space-xs overflow-x-auto" data-active-classes="text-secondary border-b-2 border-secondary font-semibold bg-surface-container-low"><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="overview" href="#">Tổng quan</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="traffic" href="#">Lưu lượng</a><a aria-current="page" class="px-space-md py-space-sm transition-colors whitespace-nowrap text-secondary border-b-2 border-secondary font-semibold bg-surface-container-low" data-path="attack-analysis" href="#">Phân tích tấn công</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="ip-relations" href="#">Kết nối IP</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="model-evaluation" href="#">Đánh giá mô hình</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="data-quality" href="#">Chất lượng dữ liệu</a></nav></div></div><div class="bg-surface-container-low w-full"><div class="w-full px-margin-stage py-space-sm flex flex-col gap-space-xs"><div class="flex flex-wrap items-center justify-between gap-space-md"><div class="flex flex-wrap items-center gap-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="material-symbols-outlined text-outline text-[16px]">calendar_today</span><span class="font-label-caps text-label-caps text-on-surface-variant">03–07/07/2017</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="font-caption text-caption text-outline">Giao thức:</span><select class="bg-transparent font-data-mono-md text-caption text-on-surface outline-none cursor-pointer"><option>Tất cả</option><option selected="">TCP</option><option>UDP</option><option>Unknown</option></select></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="font-caption text-caption text-outline">Nhãn:</span><select class="bg-transparent font-data-mono-md text-caption text-on-surface outline-none cursor-pointer"><option>Tất cả</option><option>Benign</option><option selected="">Attack (PortScan)</option><option>DDoS</option><option>Botnet</option><option>Infiltration</option><option>Web Attack</option></select></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)] w-56"><span class="material-symbols-outlined text-outline text-[16px]">search</span><input class="bg-transparent w-full font-data-mono-md text-caption text-on-surface placeholder:text-outline outline-none" placeholder="Tra cứu IP (192.168.10.x)..." type="text"/></div></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container hover:bg-surface-variant text-on-surface font-caption text-caption transition-colors" type="button"><span class="material-symbols-outlined text-[15px]">restart_alt</span><span>Đặt lại bộ lọc</span></button></div></div><div class="flex flex-wrap items-center justify-between gap-space-sm pt-0.5"><div class="flex flex-wrap items-center gap-space-xs"><span class="font-caption text-caption text-outline mr-1">Bộ lọc hiện thời:</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-[12px]">Ngày: 03–07/07/2017<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-[12px]">Protocol: TCP<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-data-mono-md text-[12px]">Nhãn: PortScan [Active]<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span></div><div class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant"><span class="material-symbols-outlined text-outline text-[14px]">info</span><span>Phạm vi: 2.830.540 flows đã tiền xử lý | Giờ thu thập CIC-IDS2017 (không suy đoán độ trễ vật lý)</span></div></div></div></div></header><main class="w-full pt-48 bg-surface"><div class="flex flex-col w-full">
+<!-- Dynamic Analytical Stage -->
+<div class="w-full px-margin-stage py-space-xl flex flex-col gap-space-xl">
+<!-- Top Meta Context Bar: Ground-truth distinction banner -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="flex items-start gap-space-md">
+<div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0 shadow-sm">
+<span class="material-symbols-outlined text-[26px]">security_update_warning</span>
+</div>
+<div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm font-bold text-on-surface">Phân tích vector tấn công &amp; Nhãn dữ liệu chuẩn</span>
+<span class="px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-label-caps font-semibold uppercase tracking-wider">Ground-Truth Dataset CIC-IDS2017</span>
+</div>
+<p class="font-body-md text-on-surface-variant mt-0.5">
+            Dữ liệu nhãn thực tế (Ground-Truth Labels) được gán trong quá trình sinh lưu lượng tại ISCX lab. <strong class="text-on-surface font-semibold">Tuyệt đối không nhầm lẫn với kết quả dự đoán của các mô hình Machine Learning/AI.</strong>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-space-md self-end lg:self-center shrink-0">
+<div class="text-right">
+<div class="font-caption text-caption text-outline">Tổng flows hiểm độc (Malicious)</div>
+<div class="font-data-mono-lg text-data-mono-lg font-bold text-error">557.646 <span class="font-caption text-[13px] text-on-surface-variant font-normal">/ 2.830.540 (19.70%)</span></div>
+</div>
+<div class="h-10 w-[1px] bg-surface-variant"></div>
+<div class="text-right">
+<div class="font-caption text-caption text-outline">Tổng flows bình thường (Benign)</div>
+<div class="font-data-mono-lg text-data-mono-lg font-semibold text-on-surface">2.272.894 <span class="font-caption text-[13px] text-on-surface-variant font-normal">(80.30%)</span></div>
+</div>
+</div>
+</div>
+<!-- 1. Multi-select Attack Filter Chips Section -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<div class="flex items-center justify-between flex-wrap gap-space-sm">
+<div class="flex items-center gap-space-xs font-label-caps text-label-caps uppercase tracking-wider text-outline">
+<span class="material-symbols-outlined text-[18px] text-secondary">filter_alt</span>
+<span>Bộ lọc nhãn tấn công đa điểm (Multi-select Attack Ground-Truth)</span>
+</div>
+<span class="font-caption text-caption text-outline">Nhấp để bật/tắt hiển thị trong phân tích ma trận</span>
+</div>
+<!-- Chips list with precise badge counts -->
+<div class="flex flex-wrap items-center gap-2" id="attackChipGroup">
+<!-- Tất cả -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-primary-container text-on-primary font-data-mono-md text-caption transition-all shadow-sm" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-fixed"></span>
+<span class="font-semibold">Tất cả mối đe dọa (557.646)</span>
+</button>
+<!-- DoS Hulk -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>DoS Hulk</span>
+<span class="text-[12px] opacity-75 font-mono">231.072</span>
+</button>
+<!-- PortScan -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>PortScan</span>
+<span class="text-[12px] opacity-75 font-mono">158.930</span>
+</button>
+<!-- DDoS -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>DDoS LOIC</span>
+<span class="text-[12px] opacity-75 font-mono">128.027</span>
+</button>
+<!-- DoS GoldenEye -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>DoS GoldenEye</span>
+<span class="text-[12px] opacity-75 font-mono">10.293</span>
+</button>
+<!-- FTP-Patator -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>FTP-Patator</span>
+<span class="text-[12px] opacity-75 font-mono">7.938</span>
+</button>
+<!-- SSH-Patator -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+<span>SSH-Patator</span>
+<span class="text-[12px] opacity-75 font-mono">5.897</span>
+</button>
+<!-- DoS Slowloris -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>DoS Slowloris</span>
+<span class="text-[12px] opacity-75 font-mono">5.796</span>
+</button>
+<!-- Botnet -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span>Botnet Ares</span>
+<span class="text-[12px] opacity-75 font-mono">1.966</span>
+</button>
+<!-- Web Attack -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Web Attack (XSS/SQLi)</span>
+<span class="text-[12px] opacity-75 font-mono">2.180</span>
+</button>
+<!-- Infiltration -->
+<button class="attack-chip flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-surface-container-high text-on-surface hover:bg-error-container hover:text-on-error-container font-data-mono-md text-caption transition-all" type="button">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span>Infiltration</span>
+<span class="text-[12px] opacity-75 font-mono">36</span>
+</button>
+</div>
+</div>
+<!-- 2 & 3: Double Panel (Bento Grid: Attack Scale Ranking & Timeline) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- 2. Biểu đồ thanh ngang xếp hạng quy mô tấn công (5 cols) -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-md">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Xếp hạng tấn công</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Tỷ trọng lưu lượng tấn công</h2>
+</div>
+<!-- Toggle buttons -->
+<div class="flex items-center p-0.5 bg-surface-container-high rounded-lg text-caption font-data-mono-md">
+<button class="px-2.5 py-1 rounded bg-surface-container-lowest text-on-surface font-semibold shadow-xs transition-all" id="toggleCountBtn" type="button">Số lượng flow</button>
+<button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-all" id="togglePercentBtn" type="button">Tỷ trọng %</button>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-lg">
+            3 vector DoS Hulk, PortScan và DDoS LOIC chiếm tới 92,90% tổng số flow nguy hại trên toàn tập huấn luyện.
+          </p>
+<!-- Horizontal Bars -->
+<div class="flex flex-col gap-space-md" id="rankingBars">
+<!-- 1. DoS Hulk -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-error"></span> 1. DoS Hulk
+                </span>
+<span class="font-data-mono-md text-error font-semibold value-metric" data-count="231.072 flows" data-pct="41,44%">231.072 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full transition-all duration-700" style="width: 41.44%;"></div>
+</div>
+</div>
+<!-- 2. PortScan -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-secondary"></span> 2. PortScan
+                </span>
+<span class="font-data-mono-md text-secondary font-semibold value-metric" data-count="158.930 flows" data-pct="28,50%">158.930 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full transition-all duration-700" style="width: 28.5%;"></div>
+</div>
+</div>
+<!-- 3. DDoS LOIC -->
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-secondary-container"></span> 3. DDoS LOIC
+              </span>
+<span class="font-data-mono-md text-on-surface font-semibold value-metric" data-count="128.027 flows" data-pct="22,96%">128.027 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2.5 rounded-full overflow-hidden -mt-2">
+<div class="bg-secondary-container h-full rounded-full transition-all duration-700" style="width: 22.96%;"></div>
+</div>
+<!-- 4. DoS GoldenEye -->
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-primary"></span> 4. DoS GoldenEye
+              </span>
+<span class="font-data-mono-md text-on-surface-variant font-medium value-metric" data-count="10.293 flows" data-pct="1,85%">10.293 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden -mt-2">
+<div class="bg-primary h-full rounded-full transition-all duration-700" style="width: 10%;"></div>
+</div>
+<!-- 5. FTP-Patator -->
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-outline"></span> 5. FTP-Patator (Brute Force)
+              </span>
+<span class="font-data-mono-md text-on-surface-variant font-medium value-metric" data-count="7.938 flows" data-pct="1,42%">7.938 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden -mt-2">
+<div class="bg-outline h-full rounded-full transition-all duration-700" style="width: 7.5%;"></div>
+</div>
+<!-- 6. SSH-Patator -->
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-outline"></span> 6. SSH-Patator (Brute Force)
+              </span>
+<span class="font-data-mono-md text-on-surface-variant font-medium value-metric" data-count="5.897 flows" data-pct="1,06%">5.897 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden -mt-2">
+<div class="bg-outline h-full rounded-full transition-all duration-700" style="width: 5.5%;"></div>
+</div>
+<!-- 7. DoS Slowloris -->
+<div class="flex justify-between items-center font-body-md text-caption">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-sm bg-outline"></span> 7. DoS Slowloris
+              </span>
+<span class="font-data-mono-md text-on-surface-variant font-medium value-metric" data-count="5.796 flows" data-pct="1,04%">5.796 flows</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden -mt-2">
+<div class="bg-outline h-full rounded-full transition-all duration-700" style="width: 5.4%;"></div>
+</div>
+</div>
+</div>
+<div class="pt-space-md mt-space-md border-none bg-surface-container-low p-space-md rounded-lg flex items-center justify-between text-caption">
+<span class="text-on-surface-variant font-caption">Các tấn công còn lại: Botnet, Web, Infiltration</span>
+<span class="font-data-mono-md font-bold text-on-surface">4.182 flows (0,75%)</span>
+</div>
+</div>
+<!-- 3. Timeline phân bố tấn công theo ngày/giờ (7 cols) -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Trục thời gian thu thập (Temporal Topology)</div>
+<h2 class="font-headline-sm text-headline-sm font-bold text-on-surface">Biểu đồ phân bố tấn công theo ngày/giờ CIC-IDS2017</h2>
+</div>
+<div class="flex items-center gap-1 px-2.5 py-1 rounded bg-surface-container-high text-on-surface font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[15px] text-secondary">schedule</span>
+<span>03/07 - 07/07/2017</span>
+</div>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-md">
+            Mỗi ngày được thiết kế theo kịch bản xâm nhập phân đoạn rõ rệt, cung cấp dữ liệu huấn luyện IDS có kiểm soát.
+          </p>
+<!-- Timeline Grid Days -->
+<div class="flex flex-col gap-space-sm">
+<!-- Thứ Hai 03/07 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1.5 transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">Thứ Hai 03/07</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-high text-on-surface-variant font-label-caps text-[11px]">08:00 - 17:00</span>
+</div>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-data-mono-md text-[12px] font-medium">100% Benign</span>
+</div>
+<!-- Timeline Bar representation -->
+<div class="h-6 w-full rounded bg-surface-container-highest flex items-center px-2 text-[12px] text-on-surface-variant font-data-mono-md">
+<span class="flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-secondary"></span> Baseline bình thường hoàn toàn (Chỉ lưu lượng Benign nhân viên văn phòng)</span>
+</div>
+</div>
+<!-- Thứ Ba 04/07 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1.5 transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">Thứ Ba 04/07</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-caps text-[11px]">Brute Force Window</span>
+</div>
+<span class="font-data-mono-md text-error text-[12px] font-semibold">13.835 Attack Flows</span>
+</div>
+<!-- Day visual segmentation -->
+<div class="h-6 w-full rounded bg-surface-container-highest flex overflow-hidden text-[11px] font-data-mono-md text-on-primary">
+<div class="w-[20%] bg-surface-container-dim text-on-surface flex items-center justify-center">08:00 Benign</div>
+<div class="w-[35%] bg-secondary flex items-center justify-center px-1 font-semibold" title="09:20 - 10:20">FTP-Patator (7.938)</div>
+<div class="w-[15%] bg-surface-container-dim text-on-surface flex items-center justify-center">Nghỉ trưa</div>
+<div class="w-[30%] bg-error flex items-center justify-center px-1 font-semibold" title="14:00 - 15:00">SSH-Patator (5.897)</div>
+</div>
+</div>
+<!-- Thứ Tư 05/07 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1.5 transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">Thứ Tư 05/07</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-caps text-[11px]">DoS Storm Peak</span>
+</div>
+<span class="font-data-mono-md text-error text-[12px] font-bold">252.961 Attack Flows (Đỉnh DoS)</span>
+</div>
+<div class="h-6 w-full rounded bg-surface-container-highest flex overflow-hidden text-[11px] font-data-mono-md text-on-primary">
+<div class="w-[20%] bg-error-container text-on-error-container flex items-center justify-center px-1 font-semibold">Slowloris</div>
+<div class="w-[20%] bg-secondary-container flex items-center justify-center px-1 font-semibold">GoldenEye</div>
+<div class="w-[45%] bg-error flex items-center justify-center px-1 font-bold">DoS Hulk (231.072)</div>
+<div class="w-[15%] bg-primary flex items-center justify-center px-1 text-[10px]">Heartbleed</div>
+</div>
+</div>
+<!-- Thứ Năm 06/07 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1.5 transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">Thứ Năm 06/07</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-label-caps text-[11px]">Web Attacks &amp; Infiltration</span>
+</div>
+<span class="font-data-mono-md text-on-surface text-[12px] font-semibold">2.216 Attack Flows (Tỷ lệ thấp)</span>
+</div>
+<div class="h-6 w-full rounded bg-surface-container-highest flex overflow-hidden text-[11px] font-data-mono-md text-on-surface">
+<div class="w-[45%] bg-surface-container-dim flex items-center justify-center">Sáng: Web Attack Brute Force</div>
+<div class="w-[30%] bg-surface-variant flex items-center justify-center font-semibold">XSS &amp; SQLi</div>
+<div class="w-[25%] bg-primary text-on-primary flex items-center justify-center text-[10px]">Infiltration (36)</div>
+</div>
+</div>
+<!-- Thứ Sáu 07/07 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1.5 transition-colors hover:bg-surface-container">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">Thứ Sáu 07/07</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-label-caps text-[11px]">Multi-vector Surge</span>
+</div>
+<span class="font-data-mono-md text-error text-[12px] font-bold">288.923 Attack Flows</span>
+</div>
+<div class="h-6 w-full rounded bg-surface-container-highest flex overflow-hidden text-[11px] font-data-mono-md text-on-primary">
+<div class="w-[15%] bg-outline flex items-center justify-center">Botnet Ares</div>
+<div class="w-[45%] bg-secondary flex items-center justify-center font-bold">PortScan (158.930)</div>
+<div class="w-[40%] bg-error flex items-center justify-center font-bold">DDoS LOIC (128.027)</div>
+</div>
+</div>
+</div>
+</div>
+<div class="flex items-center gap-space-md pt-space-sm text-caption text-outline">
+<div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-secondary"></span> Benign/Scan</div>
+<div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-error"></span> DoS/DDoS</div>
+<div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-primary"></span> Infiltration/Heartbleed</div>
+<div class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-outline"></span> Botnet</div>
+</div>
+</div>
+</div>
+<!-- 4. Target & Origin Analysis: Top Attacker Hosts, Victim Servers, Port Distributions -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Top Attacker Hosts (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Nguồn phát động (Attacker Nodes)</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Top IP Nguồn Tấn Công</h3>
+</div>
+<span class="material-symbols-outlined text-error text-[22px]">radar</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-md">
+            Địa chỉ trong môi trường kiểm thử CIC-IDS2017 (Kali Linux Attacker Machine).
+          </p>
+<div class="flex flex-col gap-space-sm">
+<!-- Attacker 1 -->
+<div class="p-3 bg-error-container/30 rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-error text-caption">172.16.0.1</span>
+<span class="px-2 py-0.5 rounded bg-error text-on-error font-data-mono-md text-[11px] font-bold">382.410 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Kali Linux Attacker (M-Profile)</span>
+<span class="font-mono text-outline">68,57% toàn bộ công kích</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-error h-full rounded-full" style="width: 68.57%;"></div>
+</div>
+</div>
+<!-- Attacker 2 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">205.174.165.73</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-semibold">94.210 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>External Attacker Gateway</span>
+<span class="font-mono text-outline">16,89%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary-container h-full rounded-full" style="width: 26%;"></div>
+</div>
+</div>
+<!-- Attacker 3 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">192.168.10.14</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-medium">32.890 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Nhiễm Ares Botnet (Compromised)</span>
+<span class="font-mono text-outline">5,89%</span>
+</div>
+</div>
+<!-- Attacker 4 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">205.174.165.68</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-medium">18.420 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Infiltration / Web Exploit Source</span>
+<span class="font-mono text-outline">3,30%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md text-caption text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">info</span>
+<span>Không gắn cờ địa lý (Môi trường mạng nội bộ cô lập)</span>
+</div>
+</div>
+<!-- Top Victim Servers (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Mục tiêu bị hại (Target Servers)</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Top IP Đích Bị Tấn Công</h3>
+</div>
+<span class="material-symbols-outlined text-secondary text-[22px]">dns</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-md">
+            Các máy chủ trọng yếu trong phân đoạn mạng B-Profile chịu áp lực tải cao.
+          </p>
+<div class="flex flex-col gap-space-sm">
+<!-- Victim 1 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-secondary text-caption">192.168.10.50</span>
+<span class="px-2 py-0.5 rounded bg-secondary text-on-secondary font-data-mono-md text-[11px] font-bold">420.180 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Ubuntu Web Server (Apache)</span>
+<span class="font-mono text-outline">75,34% mục tiêu</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary h-full rounded-full" style="width: 75.34%;"></div>
+</div>
+</div>
+<!-- Victim 2 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">192.168.10.51</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-semibold">85.400 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Ubuntu Database / Backup Server</span>
+<span class="font-mono text-outline">15,31%</span>
+</div>
+<div class="w-full bg-surface-container h-1.5 rounded-full overflow-hidden mt-1">
+<div class="bg-secondary-container h-full rounded-full" style="width: 25%;"></div>
+</div>
+</div>
+<!-- Victim 3 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">192.168.10.8</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-medium">21.840 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Active Directory Domain Controller</span>
+<span class="font-mono text-outline">3,91%</span>
+</div>
+</div>
+<!-- Victim 4 -->
+<div class="p-3 bg-surface-container-low rounded-lg flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-data-mono-md font-bold text-on-surface text-caption">192.168.10.25</span>
+<span class="px-2 py-0.5 rounded bg-surface-container-highest text-on-surface font-data-mono-md text-[11px] font-medium">12.110 flows</span>
+</div>
+<div class="flex items-center justify-between text-caption text-on-surface-variant font-body-md">
+<span>Windows Workstation B-102</span>
+<span class="font-mono text-outline">2,17%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md text-caption text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified_user</span>
+<span>Tập trung cao vào dịch vụ HTTP (Port 80) của Web Server</span>
+</div>
+</div>
+<!-- Targeted Destination Ports Distribution (4 cols) -->
+<div class="lg:col-span-4 bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-space-sm">
+<div>
+<div class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Cổng dịch vụ (Destination Ports)</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Cổng Nhắm Tới Nhiều Nhất</h3>
+</div>
+<span class="material-symbols-outlined text-outline text-[22px]">lan</span>
+</div>
+<p class="font-caption text-caption text-on-surface-variant pb-space-md">
+            Tấn công tập trung vào các cổng chuẩn và quét dải động qua PortScan.
+          </p>
+<!-- Distribution breakdown -->
+<div class="flex flex-col gap-space-md">
+<!-- Port 80 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-caption font-data-mono-md">
+<span class="font-bold text-on-surface">Port 80 (HTTP)</span>
+<span class="text-error font-semibold">324.912 flows (58.2%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full rounded-full" style="width: 58.2%;"></div>
+</div>
+<div class="text-[12px] text-outline font-caption">DoS Hulk, Slowloris, LOIC, Web Attacks</div>
+</div>
+<!-- Dải port quét động (PortScan) -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-caption font-data-mono-md">
+<span class="font-bold text-on-surface">Dải Dynamic Ports (&gt;1024)</span>
+<span class="text-secondary font-semibold">158.930 flows (28.5%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-secondary h-full rounded-full" style="width: 28.5%;"></div>
+</div>
+<div class="text-[12px] text-outline font-caption">Dữ liệu từ chuỗi quét Nmap PortScan ngày Thứ Sáu</div>
+</div>
+<!-- Port 21 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-caption font-data-mono-md">
+<span class="font-bold text-on-surface">Port 21 (FTP)</span>
+<span class="text-on-surface-variant font-medium">7.938 flows (1.4%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 14%;"></div>
+</div>
+<div class="text-[12px] text-outline font-caption">FTP-Patator dictionary attack (Thứ Ba)</div>
+</div>
+<!-- Port 22 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-caption font-data-mono-md">
+<span class="font-bold text-on-surface">Port 22 (SSH)</span>
+<span class="text-on-surface-variant font-medium">5.897 flows (1.1%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 11%;"></div>
+</div>
+<div class="text-[12px] text-outline font-caption">SSH-Patator dictionary attack (Thứ Ba)</div>
+</div>
+<!-- Port 443 -->
+<div class="flex flex-col gap-1">
+<div class="flex justify-between items-center text-caption font-data-mono-md">
+<span class="font-bold text-on-surface">Port 443 (HTTPS)</span>
+<span class="text-on-surface-variant font-medium">4.120 flows (0.7%)</span>
+</div>
+<div class="w-full bg-surface-container h-2 rounded-full overflow-hidden">
+<div class="bg-outline h-full rounded-full" style="width: 7%;"></div>
+</div>
+<div class="text-[12px] text-outline font-caption">Heartbleed probe &amp; encrypted flood</div>
+</div>
+</div>
+</div>
+<div class="pt-space-md text-caption text-outline flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">terminal</span>
+<span>Giao thức chi phối: TCP (chiếm 98,2% các luồng tấn công)</span>
+</div>
+</div>
+</div>
+<!-- 5. Bảng mẫu dòng Flow dữ liệu (Flow Data Sample Preview) -->
+<div class="w-full bg-surface-container-lowest rounded-xl shadow-sm p-space-lg flex flex-col gap-space-md">
+<!-- Table Header & Controls -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-xs font-label-caps text-label-caps text-outline uppercase tracking-wider">
+<span class="material-symbols-outlined text-[18px] text-primary">table_rows</span>
+<span>Bản ghi vi mô (Micro-telemetry Data Feed)</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm font-bold text-on-surface">Bảng mẫu dòng Flow dữ liệu (CIC-IDS2017 Format)</h3>
+</div>
+<div class="flex items-center gap-space-sm flex-wrap">
+<div class="px-3 py-1 rounded bg-surface-container text-on-surface font-data-mono-md text-caption">
+            Hiển thị <span class="font-bold">8</span> / 557.646 mẫu tấn công
+          </div>
+<button class="flex items-center gap-1 px-3 py-1.5 rounded bg-primary-container text-on-primary font-caption hover:opacity-90 transition-opacity" type="button">
+<span class="material-symbols-outlined text-[16px]">tune</span>
+<span>Tùy chỉnh cột đặc trưng</span>
+</button>
+</div>
+</div>
+<!-- Warning Note on Lab Environment -->
+<div class="px-4 py-2 rounded bg-surface-container-low text-on-surface-variant font-caption text-caption flex items-center gap-2">
+<span class="material-symbols-outlined text-outline text-[16px]">info</span>
+<span>
+<strong>Lưu ý kỹ thuật:</strong> Bộ dữ liệu thu thập hoàn toàn trong môi trường lab giả lập phân đoạn nội bộ (B-Profile &amp; M-Profile), không chứa thông tin địa lý hay cờ quốc gia thực tế.
+        </span>
+</div>
+<!-- High-density Data Table -->
+<div class="w-full overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low font-label-caps text-label-caps text-outline border-none">
+<th class="py-3 px-3">Timestamp</th>
+<th class="py-3 px-3">Source IP</th>
+<th class="py-3 px-2">Src Port</th>
+<th class="py-3 px-3">Dest IP</th>
+<th class="py-3 px-2">Dst Port</th>
+<th class="py-3 px-2">Protocol</th>
+<th class="py-3 px-3 text-right">Duration (ms)</th>
+<th class="py-3 px-2 text-right">Fwd Pkts</th>
+<th class="py-3 px-2 text-right">Bwd Pkts</th>
+<th class="py-3 px-3 text-right">Flow Bytes/s</th>
+<th class="py-3 px-4 text-center">Ground-Truth Label</th>
+</tr>
+</thead>
+<tbody class="font-data-mono-md text-caption text-on-surface divide-y-0">
+<!-- Row 1: DoS Hulk -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">05/07/2017 10:42:15</td>
+<td class="py-3 px-3 font-semibold text-error">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">49812</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-on-surface">80</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">5.120</td>
+<td class="py-3 px-2 text-right">7</td>
+<td class="py-3 px-2 text-right">6</td>
+<td class="py-3 px-3 text-right font-medium">1.824.201</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> DoS Hulk
+                </span>
+</td>
+</tr>
+<!-- Row 2: DoS Hulk -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">05/07/2017 10:42:16</td>
+<td class="py-3 px-3 font-semibold text-error">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">49814</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-on-surface">80</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">4.890</td>
+<td class="py-3 px-2 text-right">8</td>
+<td class="py-3 px-2 text-right">6</td>
+<td class="py-3 px-3 text-right font-medium">1.940.112</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> DoS Hulk
+                </span>
+</td>
+</tr>
+<!-- Row 3: PortScan -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">07/07/2017 13:15:02</td>
+<td class="py-3 px-3 font-semibold text-secondary">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">51420</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-secondary">8080</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">31</td>
+<td class="py-3 px-2 text-right">1</td>
+<td class="py-3 px-2 text-right">1</td>
+<td class="py-3 px-3 text-right font-medium">3.870</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> PortScan
+                </span>
+</td>
+</tr>
+<!-- Row 4: PortScan -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">07/07/2017 13:15:02</td>
+<td class="py-3 px-3 font-semibold text-secondary">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">51421</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-secondary">8081</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">24</td>
+<td class="py-3 px-2 text-right">1</td>
+<td class="py-3 px-2 text-right">1</td>
+<td class="py-3 px-3 text-right font-medium">3.870</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> PortScan
+                </span>
+</td>
+</tr>
+<!-- Row 5: DDoS LOIC -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">07/07/2017 15:40:19</td>
+<td class="py-3 px-3 font-semibold text-error">205.174.165.73</td>
+<td class="py-3 px-2 text-outline">34102</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-on-surface">80</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">12.400</td>
+<td class="py-3 px-2 text-right">14</td>
+<td class="py-3 px-2 text-right">0</td>
+<td class="py-3 px-3 text-right font-medium">54.120</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> DDoS LOIC
+                </span>
+</td>
+</tr>
+<!-- Row 6: FTP-Patator -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">04/07/2017 09:45:11</td>
+<td class="py-3 px-3 font-semibold text-on-surface">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">58412</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-on-surface">21</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">1.420</td>
+<td class="py-3 px-2 text-right">4</td>
+<td class="py-3 px-2 text-right">4</td>
+<td class="py-3 px-3 text-right font-medium">18.910</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> FTP-Patator
+                </span>
+</td>
+</tr>
+<!-- Row 7: SSH-Patator -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">04/07/2017 14:22:40</td>
+<td class="py-3 px-3 font-semibold text-on-surface">172.16.0.1</td>
+<td class="py-3 px-2 text-outline">59018</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.50</td>
+<td class="py-3 px-2 font-bold text-on-surface">22</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">2.110</td>
+<td class="py-3 px-2 text-right">5</td>
+<td class="py-3 px-2 text-right">5</td>
+<td class="py-3 px-3 text-right font-medium">14.320</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-surface-container text-on-surface font-label-caps text-[11px] font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-outline"></span> SSH-Patator
+                </span>
+</td>
+</tr>
+<!-- Row 8: Infiltration -->
+<tr class="bg-surface-container-lowest hover:bg-surface-container-low transition-colors">
+<td class="py-3 px-3 text-outline whitespace-nowrap">06/07/2017 14:19:30</td>
+<td class="py-3 px-3 font-semibold text-on-surface">205.174.165.68</td>
+<td class="py-3 px-2 text-outline">44319</td>
+<td class="py-3 px-3 font-semibold text-on-surface">192.168.10.8</td>
+<td class="py-3 px-2 font-bold text-on-surface">4444</td>
+<td class="py-3 px-2"><span class="px-1.5 py-0.5 rounded bg-surface-container-high text-on-surface font-label-caps text-[11px]">TCP</span></td>
+<td class="py-3 px-3 text-right">45.890</td>
+<td class="py-3 px-2 text-right">26</td>
+<td class="py-3 px-2 text-right">18</td>
+<td class="py-3 px-3 text-right font-medium">102.400</td>
+<td class="py-3 px-4 text-center">
+<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary font-label-caps text-[11px] font-bold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-fixed"></span> Infiltration
+                </span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination / Footer Bar for Table -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-space-sm pt-space-xs text-caption text-outline">
+<div class="flex items-center gap-2">
+<span>Kích thước trang:</span>
+<select class="bg-surface-container font-data-mono-md text-caption text-on-surface px-2 py-1 rounded outline-none cursor-pointer">
+<option>8 dòng</option>
+<option>25 dòng</option>
+<option>50 dòng</option>
+<option>100 dòng</option>
+</select>
+<span>Trang 1 / 69.706</span>
+</div>
+<div class="flex items-center gap-1 font-data-mono-md">
+<button class="px-2.5 py-1 rounded bg-surface-container text-outline hover:text-on-surface transition-colors cursor-not-allowed" disabled="" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_left</span>
+</button>
+<button class="px-3 py-1 rounded bg-primary-container text-on-primary font-semibold" type="button">1</button>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface transition-colors" type="button">2</button>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface transition-colors" type="button">3</button>
+<span class="px-1 text-outline">...</span>
+<button class="px-3 py-1 rounded hover:bg-surface-container text-on-surface transition-colors" type="button">69.706</button>
+<button class="px-2.5 py-1 rounded bg-surface-container hover:bg-surface-variant text-on-surface transition-colors" type="button">
+<span class="material-symbols-outlined text-[16px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Inline Micro-Interactions Script -->
+<script>
+    (function initAttackAnalysis() {
+      // Toggle for Attack Ranking Chart (Count vs Percentage)
+      const countBtn = document.getElementById('toggleCountBtn');
+      const pctBtn = document.getElementById('togglePercentBtn');
+      const metrics = document.querySelectorAll('.value-metric');
+
+      if (countBtn && pctBtn) {
+        countBtn.addEventListener('click', () => {
+          countBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+          countBtn.classList.remove('text-on-surface-variant');
+          pctBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+          pctBtn.classList.add('text-on-surface-variant');
+
+          metrics.forEach(el => {
+            el.textContent = el.getAttribute('data-count');
+          });
+        });
+
+        pctBtn.addEventListener('click', () => {
+          pctBtn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+          pctBtn.classList.remove('text-on-surface-variant');
+          countBtn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'font-semibold', 'shadow-xs');
+          countBtn.classList.add('text-on-surface-variant');
+
+          metrics.forEach(el => {
+            el.textContent = el.getAttribute('data-pct');
+          });
+        });
+      }
+
+      // Interactive Chips Selection Micro-State
+      const chips = document.querySelectorAll('#attackChipGroup .attack-chip');
+      chips.forEach(chip => {
+        chip.addEventListener('click', function() {
+          // If clicking "Tất cả"
+          if (this.textContent.includes('Tất cả')) {
+            chips.forEach(c => {
+              if (c !== this) {
+                c.classList.remove('bg-primary-container', 'text-on-primary');
+                c.classList.add('bg-surface-container-high', 'text-on-surface');
+              }
+            });
+            this.classList.remove('bg-surface-container-high', 'text-on-surface');
+            this.classList.add('bg-primary-container', 'text-on-primary');
+            return;
+          }
+
+          // Deselect "Tất cả"
+          const allChip = chips[0];
+          allChip.classList.remove('bg-primary-container', 'text-on-primary');
+          allChip.classList.add('bg-surface-container-high', 'text-on-surface');
+
+          // Toggle current chip
+          if (this.classList.contains('bg-primary-container')) {
+            this.classList.remove('bg-primary-container', 'text-on-primary');
+            this.classList.add('bg-surface-container-high', 'text-on-surface');
+          } else {
+            this.classList.remove('bg-surface-container-high', 'text-on-surface');
+            this.classList.add('bg-primary-container', 'text-on-primary');
+          }
+        });
+      });
+    })();
+  </script>
+</div></main><footer class="w-full bg-surface-container-low py-space-md shadow-[0_-1px_4px_rgba(0,0,0,0.03)]"><div class="w-full px-margin-stage flex flex-wrap items-center justify-between gap-gutter"><div class="flex items-center gap-space-md font-label-caps text-label-caps text-on-surface-variant"><span>FlowLens v2.4 Analytical Workbench</span><span>•</span><span>CIC-IDS2017 Benchmark Engine</span><span>•</span><span>1920x1080 Widescreen Display Ready</span></div><div class="font-caption text-caption text-on-surface-variant">© 2024 FlowLens Security Intelligence. All rights reserved.</div></div></footer></body></html>

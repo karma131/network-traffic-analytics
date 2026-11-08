@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Dashboard phân tích lưu lượng mạng CIC-IDS2017: lưu lượng, tấn công và đánh giá mô hình.">
+  <title>FlowLens — Network Traffic Analytics</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<aside class="sidebar">
+  <a href="#overview" class="brand"><span class="brand-icon">⌁</span>FlowLens<span class="brand-dot">.</span></a>
+  <div class="workspace">NETWORK TRAFFIC ANALYTICS</div>
+  <span class="top-badge">CIC-IDS2017 · Research workspace</span>
+</aside>
+<div class="shell">
+  <div class="tabs-wrap">
+  <nav aria-label="Điều hướng dashboard">
+    <button data-view="overview" class="active"><span>▦</span>Tổng quan<em>01</em></button>
+    <button data-view="traffic"><span>⌁</span>Lưu lượng mạng<em>02</em></button>
+    <button data-view="attacks"><span>◇</span>Phân tích tấn công<em>03</em></button>
+    <button data-view="network"><span>♧</span>Mạng kết nối<em>04</em></button>
+    <button data-view="models"><span>⬡</span>Đánh giá mô hình<em>04</em></button>
+  </nav>
+  </div>
+  <header><div class="breadcrumb">Workspace <span>/</span> <b id="breadcrumb">Tổng quan</b></div><div class="header-right"><span class="offline"><i></i> Offline dataset</span><span class="header-divider"></span><span class="avatar small">NA</span></div></header>
+  <main>
+    <section class="page-heading"><div><div class="eyebrow">NETWORK TRAFFIC ANALYTICS</div><h1 id="page-title">Hiểu lưu lượng. Nhận diện bất thường.</h1><p id="page-description">Bức tranh toàn cảnh về lưu lượng mạng và các dấu hiệu tấn công trong CIC-IDS2017.</p></div><button class="export-btn" id="export">↓ <span>Xuất báo cáo CSV</span></button></section>
+    <section class="filterbar" aria-label="Bộ lọc"><div class="filter-group"><span class="filter-icon">▤</span><label for="day">Thời gian</label><select id="day"><option value="all">03 – 07 tháng 07, 2017</option></select></div><div class="filter-group"><label for="protocol">Protocol</label><select id="protocol"><option value="all">Tất cả protocol</option><option value="6">TCP</option><option value="17">UDP</option><option value="0">Unknown (0)</option></select></div><button id="reset" class="reset-btn">↻ Đặt lại</button><span class="filter-caption" id="filter-caption">Nguồn: processed Parquet</span></section>
+    <div id="analysis-content">
+      <div class="category-strip"><span>Hiển thị protocol</span><div id="protocol-chips"><button data-protocol="all" class="active">Tất cả</button><button data-protocol="6">TCP</button><button data-protocol="17">UDP</button><button data-protocol="0">Unknown</button></div><span class="ground-truth">Nhãn thực tế · không phải dự đoán</span></div>
+      <section class="kpis" id="kpis"></section>
+      <div class="primary-grid">
+        <section class="panel timeline-panel"><div class="panel-heading"><div><h2>Diễn biến lưu lượng <span class="pill">THEO GIỜ</span></h2><p>Số flow theo thời điểm bắt đầu kết nối</p></div><div class="segmented" aria-label="Chỉ số biểu đồ"><button data-metric="flows" class="active">Flow</button><button data-metric="bytes">Bytes</button></div></div><div class="chart-legend"><span><i class="legend-swatch teal"></i>Tổng lưu lượng</span><span><i class="legend-swatch orange"></i>Flow tấn công</span><span class="chart-note">Giờ thu thập UNB</span></div><div id="timeline" class="timeline"></div><div class="chart-footer"><span>● Phân tích dữ liệu lịch sử</span><span id="timeline-total"></span></div></section>
+        <section class="panel composition-panel"><div class="panel-heading"><div><h2>Phân bố lưu lượng</h2><p>Nhãn thực tế của dataset</p></div><span class="subtle">◉</span></div><div id="donut"></div><div id="composition-legend"></div><div class="insight"><span>↗</span><p id="composition-insight"></p></div></section>
+      </div>
+      <div class="secondary-grid">
+        <section class="panel attack-panel"><div class="panel-heading"><div><h2>Các loại tấn công</h2><p>Phân bố theo nhãn · Top 6</p></div><span class="pill warm">GROUND TRUTH</span></div><div id="attack-bars"></div></section>
+        <section class="panel heat-panel"><div class="panel-heading"><div><h2>Nhịp hoạt động trong tuần</h2><p>Mật độ flow theo ngày và giờ</p></div><span class="subtle">▦</span></div><div id="heatmap"></div><div class="heat-legend">Ít <span></span><span></span><span></span><span></span><span></span> Nhiều</div></section>
+        <section class="panel protocol-panel"><div class="panel-heading"><div><h2>Protocol</h2><p>Thành phần kết nối mạng</p></div></div><div id="protocol-bars"></div><div class="protocol-note">Protocol 0 được giữ lại từ dữ liệu nguồn và đánh dấu unknown.</div></section>
+      </div>
+      <section class="panel source-panel"><div class="panel-heading"><div><h2>Nguồn phát sinh lưu lượng</h2><p>Top IP theo số flow trong phạm vi bộ lọc</p></div><span class="pill">TOP 8 SOURCE IPs</span></div><div class="table-scroll"><table><thead><tr><th>ĐỊA CHỈ NGUỒN</th><th>TỔNG FLOW</th><th>FLOW TẤN CÔNG</th><th>TỶ LỆ TẤN CÔNG</th><th>PHÂN BỐ</th></tr></thead><tbody id="source-rows"></tbody></table></div></section>
+      <section class="panel sample-panel" id="sample-panel"><div class="panel-heading"><div><h2>Khám phá flow mẫu</h2><p>Mẫu minh họa từ Parquet, không phải danh sách cảnh báo dự đoán</p></div><label class="search-label"><span>⌕</span><input id="search" type="search" placeholder="Tìm IP hoặc loại tấn công" aria-label="Tìm flow mẫu"></label></div><div class="table-scroll"><table><thead><tr><th>THỜI GIAN</th><th>SOURCE IP</th><th>DESTINATION IP</th><th>PORT</th><th>PROTOCOL</th><th>NHÃN THỰC TẾ</th></tr></thead><tbody id="sample-rows"></tbody></table></div><div class="sample-footer" id="sample-caption"></div></section>
+    </div>
+    <section id="model-content" hidden></section>
+    <section id="network-content" hidden><div class="network-layout"><section class="panel"><div class="panel-heading"><div><h2>Bản đồ kết nối IP</h2><p>20 cặp IP nhiều flow nhất trong bộ lọc · chọn node để xem kết nối</p></div><div class="segmented"><button id="zoom-out" aria-label="Thu nhỏ">−</button><button id="zoom-in" aria-label="Phóng to">+</button><button id="graph-reset">Đặt lại</button></div></div><div class="chart-legend"><span><i class="legend-swatch teal"></i>IP nguồn</span><span><i class="legend-swatch orange"></i>IP đích</span></div><div id="network-graph"></div></section><section class="panel"><div class="panel-heading"><div><h2>Chi tiết kết nối</h2><p id="node-caption">Chọn một IP trên bản đồ</p></div></div><div id="node-details"></div></section></div></section>
+    <footer><span>FlowLens <b>·</b> CIC-IDS2017 / TrafficLabelling</span><span>Bản mẫu nghiên cứu · Dữ liệu lịch sử, không giám sát realtime</span></footer>
+  </main>
+</div>
+<div id="toast" role="status"></div>
+<div id="tooltip" role="tooltip" hidden></div>
+</body>
+</html>

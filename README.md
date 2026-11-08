@@ -178,9 +178,25 @@ traffic_analysis/   # traffic modeling (Nam)
 time_series/        # time-series analysis (Mai Anh)
 network_experiment/ # Mininet (Vũ)
 attack_detection/   # ML (Ánh)
-dashboard/          # Streamlit (Tú)
+dashboard/          # FlowLens — local Python server + HTML/CSS/JS
 models/
 ```
 
+## Dashboard local — FlowLens
+
+Giao diện 6 màn hình theo prototype Stitch: tổng quan, lưu lượng, phân tích
+tấn công, kết nối IP, đánh giá mô hình và chất lượng dữ liệu.
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 dashboard/server.py
+```
+
+Mở [http://127.0.0.1:8050](http://127.0.0.1:8050). Cần có processed Parquet;
+không cần PostgreSQL hay model `.joblib` để demo. Hỗ trợ bộ lọc liên kết,
+chọn cửa sổ thời gian, khám phá IP, chi tiết flow, xuất CSV.
+Hướng dẫn và kịch bản demo: [dashboard/README.md](dashboard/README.md).
+
 ## Status
-Data Preparation done; downstream modules in development.
+Data Preparation, database/query modules, ML evaluation artifacts and the local
+FlowLens dashboard are implemented. The dashboard analyzes historical data;
+it does not collect realtime traffic or run live model inference.
