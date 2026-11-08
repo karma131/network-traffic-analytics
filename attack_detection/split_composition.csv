@@ -1,0 +1,5 @@
+﻿split,part,BENIGN,DoS Hulk,DDoS,DoS GoldenEye,FTP-Patator,DoS slowloris,DoS Slowhttptest,SSH-Patator,PortScan,Web Attack – Brute Force,Bot,Web Attack – XSS,Web Attack – Sql Injection,Heartbleed,Infiltration
+random_stratified,train,1514319,137754,102122,8141,4784,4320,4140,2566,1513,1186,1146,516,15,11,9
+random_stratified,test,383543,35095,25894,2145,1149,1065,1088,653,445,284,295,136,6,0,27
+time_based,train,1219409,172849,0,10286,5933,5385,5228,3219,0,0,0,0,0,11,0
+time_based,test,678453,0,128016,0,0,0,0,0,1958,1470,1441,652,21,0,36

@@ -1,8 +1,8 @@
 {
-  "model_name": "random_forest",
-  "display_name": "RandomForest",
+  "model_name": "logistic_regression",
+  "display_name": "LogisticRegression",
   "task": "supervised",
-  "split": "time_based",
+  "split": "random_stratified",
   "feature_names": [
     "flow_duration",
     "total_fwd_packets",
@@ -71,16 +71,49 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.40494458138700995,
+  "threshold": 0.9897880950584399,
   "threshold_info": {
-    "threshold": 0.40494458138700995,
-    "method": "max_f2_subject_to_fpr<=0.01",
+    "target_fpr": 0.001,
+    "threshold": 0.9897880950584399,
+    "validation_fpr": 0.0009984679592160177,
+    "validation_recall": 0.7042024576473396,
+    "method": "benign_validation_order_statistic_target_fpr",
     "feasible": true,
-    "validation_fpr": 0.0009203354464023611,
-    "validation_recall": 0.9988730748361785
+    "target_recall": 0.7,
+    "candidate_results": [
+      {
+        "target_fpr": 0.02,
+        "threshold": 0.6418582359864097,
+        "validation_fpr": 0.019998415130223466,
+        "validation_recall": 0.9576175137198759
+      },
+      {
+        "target_fpr": 0.01,
+        "threshold": 0.8509845859665461,
+        "validation_fpr": 0.009997886840297955,
+        "validation_recall": 0.916308756859938
+      },
+      {
+        "target_fpr": 0.005,
+        "threshold": 0.9372193907646675,
+        "validation_fpr": 0.0049976226953352,
+        "validation_recall": 0.864009186351706
+      },
+      {
+        "target_fpr": 0.001,
+        "threshold": 0.9897880950584399,
+        "validation_fpr": 0.0009984679592160177,
+        "validation_recall": 0.7042024576473396
+      }
+    ]
   },
   "training_rows": 600000,
-  "generated_at": "2026-11-02T03:47:47+00:00",
+  "generated_at": "2026-11-08T07:40:48+00:00",
   "profile": "full",
-  "sklearn_version": "1.6.1"
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

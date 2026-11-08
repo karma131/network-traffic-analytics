@@ -1,11 +1,11 @@
 {
   "version": "v1",
   "profile": "full",
-  "generated_at": "2026-11-02T03:49:10+00:00",
+  "generated_at": "2026-11-08T07:59:53+00:00",
   "dataset_files": [
     "clean_cicids2017.parquet"
   ],
-  "dataset_rows": 2830540,
+  "dataset_rows": 2234367,
   "n_features": 66,
   "features": [
     "flow_duration",
@@ -170,6 +170,11 @@
   },
   "excluded": [
     {
+      "column": "flow_id",
+      "reason": "identifier_or_timestamp",
+      "n_unique": 1085071
+    },
+    {
       "column": "source_ip",
       "reason": "identifier_or_timestamp",
       "n_unique": 17005
@@ -283,11 +288,6 @@
       "column": "day_index",
       "reason": "label_or_provenance",
       "n_unique": 5
-    },
-    {
-      "column": "flow_id",
-      "reason": "not_present_in_variant",
-      "n_unique": 0
     }
   ]
 }

@@ -1,4 +1,8 @@
 {
+  "model_name": "xgboost",
+  "display_name": "XGBoost",
+  "task": "supervised",
+  "split": "time_based",
   "feature_names": [
     "flow_duration",
     "total_fwd_packets",
@@ -67,8 +71,49 @@
     "idle_max",
     "idle_min"
   ],
-  "fit_split": "random_stratified",
-  "fit_rows": 2264432,
-  "generated_at": "2026-11-02T03:49:09+00:00",
-  "sklearn_version": "1.6.1"
+  "threshold": 0.0004886620445176959,
+  "threshold_info": {
+    "target_fpr": 0.02,
+    "threshold": 0.0004886620445176959,
+    "validation_fpr": 0.019997733760750928,
+    "validation_recall": 0.7272727272727273,
+    "method": "benign_validation_order_statistic_target_fpr",
+    "feasible": true,
+    "target_recall": 0.7,
+    "candidate_results": [
+      {
+        "target_fpr": 0.02,
+        "threshold": 0.0004886620445176959,
+        "validation_fpr": 0.019997733760750928,
+        "validation_recall": 0.7272727272727273
+      },
+      {
+        "target_fpr": 0.01,
+        "threshold": 0.0012330231256783009,
+        "validation_fpr": 0.009997039268077827,
+        "validation_recall": 0.6363636363636364
+      },
+      {
+        "target_fpr": 0.005,
+        "threshold": 0.003200485371053219,
+        "validation_fpr": 0.004996692021741276,
+        "validation_recall": 0.6363636363636364
+      },
+      {
+        "target_fpr": 0.001,
+        "threshold": 0.044456347823143005,
+        "validation_fpr": 0.0009978763145101451,
+        "validation_recall": 0.6363636363636364
+      }
+    ]
+  },
+  "training_rows": 600000,
+  "generated_at": "2026-11-08T07:57:27+00:00",
+  "profile": "full",
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

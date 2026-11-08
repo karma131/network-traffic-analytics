@@ -118,19 +118,41 @@ python preprocessing/verify_raw_files.py \
 
 ## Machine Learning baseline
 
-Kết quả train trên full CIC-IDS2017 TrafficLabelling (2.830.540 dòng, 66 features):
+Kết quả train trên CIC-IDS2017 TrafficLabelling **sau khi loại bỏ dòng trùng lặp**
+(2.830.540 → 2.234.367 dòng, loại ~21% dòng có 66 features + nhãn giống hệt nhau,
+chỉ khác timestamp), 66 features, 5 model supervised + IsolationForest:
 
 | Split | Model | Recall | FPR | Precision | PR-AUC |
 |---|---|---:|---:|---:|---:|
-| Random | RandomForest | 0,9981 | 0,0023 | 0,9908 | 0,9996 |
-| Random | LogisticRegression | 0,8389 | 0,0105 | 0,9516 | 0,9632 |
-| Random | IsolationForest | 0,0104 | 0,0169 | 0,1311 | 0,4700 |
-| Time | RandomForest | 0,2804 | 0,0015 | 0,9843 | 0,8688 |
-| Time | LogisticRegression | 0,2725 | 0,0103 | 0,8986 | 0,6127 |
-| Time | IsolationForest | 0,0055 | 0,0165 | 0,1004 | 0,4969 |
+| Random | RandomForest | 0,9965 | 0,0010 | 0,9946 | 0,9998 |
+| Random | LightGBM | 0,9986 | 0,0010 | 0,9944 | 0,9998 |
+| Random | XGBoost | 0,9986 | 0,0010 | 0,9945 | 0,9998 |
+| Random | CatBoost | 0,9985 | 0,0010 | 0,9944 | 0,9997 |
+| Random | LogisticRegression | 0,7031 | 0,0012 | 0,9909 | 0,9718 |
+| Random | IsolationForest | 0,0125 | 0,0093 | 0,1933 | 0,4917 |
+| Time (cross-day) | RandomForest | 0,8729 | 0,0486 | 0,7796 | 0,8972 |
+| Time (cross-day) | LightGBM | 0,7209 | 0,0386 | 0,7863 | 0,8892 |
+| Time (cross-day) | XGBoost | 0,7458 | 0,0394 | 0,7886 | 0,9004 |
+| Time (cross-day) | CatBoost | 0,6429 | 0,0171 | 0,8808 | 0,9249 |
+| Time (cross-day) | LogisticRegression | 0,6141 | 0,0192 | 0,8631 | 0,7863 |
+| Time (cross-day) | IsolationForest | 0,0021 | 0,0425 | 0,0095 | 0,4161 |
 
-Chi tiết: `reports/baseline_v1_full_results.md` và
-`model_cicd_2017/exports/evaluation_report.md`.
+Protocol của lần chạy này:
+
+- **Random split** dùng `GroupShuffleSplit` theo `flow_id` (5-tuple src-dst-sport-
+  dport-proto) để mọi dòng cùng connection nằm trọn một phía, tránh rò rỉ session.
+- **Time split kiểu `cross_day`**: train Thứ 2–4, test Thứ 5–6. Threshold chọn từ
+  phần cuối 20% mỗi ngày train (temporal validation) + gap 5 phút.
+- **Threshold đóng băng trên validation** ở FPR targets 2%, 1%, 0,5%, 0,1%, ưu tiên
+  FPR chặt nhất đạt validation recall ≥ 70%; test chỉ được đánh giá một lần ở ngưỡng
+  đã khóa (không sweep trên test).
+- **Loại trùng lặp** theo `FEATURES + [label_binary]` trước khi split để không còn
+  leakage do bản sao feature giống hệt nhau nằm ở cả train lẫn test.
+- Supervised chạy ở ngân sách FPR ~0,1% (random) / ~2% (time) — xem cột
+  `validation_target_fpr`. IsolationForest calibrate ở FPR 1% trên BENIGN validation.
+
+Chi tiết: `attack_detection/metrics_summary.csv` và
+`attack_detection/exports/evaluation_report.md`.
 
 **Model chọn cho demo:** `random_forest` ở `random_split`; `isolation_forest` là
 tín hiệu anomaly phụ.

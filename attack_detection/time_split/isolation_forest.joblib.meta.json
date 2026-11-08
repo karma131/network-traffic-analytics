@@ -1,8 +1,8 @@
 {
-  "model_name": "random_forest",
-  "display_name": "RandomForest",
-  "task": "supervised",
-  "split": "random_stratified",
+  "model_name": "isolation_forest",
+  "display_name": "IsolationForest",
+  "task": "unsupervised",
+  "split": "time_based",
   "feature_names": [
     "flow_duration",
     "total_fwd_packets",
@@ -71,16 +71,19 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.32068497011812475,
+  "threshold": 0.6106094548509045,
   "threshold_info": {
-    "threshold": 0.32068497011812475,
-    "method": "max_f2_subject_to_fpr<=0.01",
-    "feasible": true,
-    "validation_fpr": 0.0019012196033175866,
-    "validation_recall": 0.9984433690907245
+    "method": "benign_validation_order_statistic",
+    "target_fpr": 0.01
   },
-  "training_rows": 600000,
-  "generated_at": "2026-11-02T03:36:14+00:00",
+  "training_rows": 493009,
+  "training_scope": "benign_only",
+  "generated_at": "2026-11-08T07:59:08+00:00",
   "profile": "full",
-  "sklearn_version": "1.6.1"
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

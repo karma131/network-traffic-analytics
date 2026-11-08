@@ -1,8 +1,8 @@
 {
-  "model_name": "logistic_regression",
-  "display_name": "LogisticRegression",
+  "model_name": "lightgbm",
+  "display_name": "LightGBM",
   "task": "supervised",
-  "split": "time_based",
+  "split": "random_stratified",
   "feature_names": [
     "flow_duration",
     "total_fwd_packets",
@@ -71,16 +71,49 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.9305159147014344,
+  "threshold": 0.4880422469286404,
   "threshold_info": {
-    "threshold": 0.9305159147014344,
-    "method": "max_f2_subject_to_fpr<=0.01",
+    "target_fpr": 0.001,
+    "threshold": 0.4880422469286404,
+    "validation_fpr": 0.0009984679592160177,
+    "validation_recall": 0.998971009305655,
+    "method": "benign_validation_order_statistic_target_fpr",
     "feasible": true,
-    "validation_fpr": 0.009988813163970454,
-    "validation_recall": 0.8029967861763847
+    "target_recall": 0.7,
+    "candidate_results": [
+      {
+        "target_fpr": 0.02,
+        "threshold": 0.0017475179156921752,
+        "validation_fpr": 0.019998415130223466,
+        "validation_recall": 0.9998806967310905
+      },
+      {
+        "target_fpr": 0.01,
+        "threshold": 0.004793837835640819,
+        "validation_fpr": 0.009997886840297955,
+        "validation_recall": 0.9997912192794083
+      },
+      {
+        "target_fpr": 0.005,
+        "threshold": 0.013304489932295402,
+        "validation_fpr": 0.0049976226953352,
+        "validation_recall": 0.9997464805535672
+      },
+      {
+        "target_fpr": 0.001,
+        "threshold": 0.4880422469286404,
+        "validation_fpr": 0.0009984679592160177,
+        "validation_recall": 0.998971009305655
+      }
+    ]
   },
   "training_rows": 600000,
-  "generated_at": "2026-11-02T03:38:51+00:00",
+  "generated_at": "2026-11-08T07:46:58+00:00",
   "profile": "full",
-  "sklearn_version": "1.6.1"
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

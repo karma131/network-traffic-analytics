@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-11-08T07:59:53+00:00",
+  "profile": "full",
+  "versions": {
+    "python": "3.13.18",
+    "pandas": "2.3.3",
+    "numpy": "2.1.3",
+    "scikit_learn": "1.6.1"
+  },
+  "dataset_rows": 2234367,
+  "train_row_cap": 600000,
+  "n_features": 66,
+  "splits": {
+    "random_stratified": {
+      "train": 1782542,
+      "test": 451825
+    },
+    "time_based": {
+      "train": 1422320,
+      "test": 812047
+    }
+  },
+  "validation": {
+    "tail_ratio": 0.2,
+    "gap_minutes": 5,
+    "threshold_fpr_targets": [
+      0.02,
+      0.01,
+      0.005,
+      0.001
+    ],
+    "target_recall": 0.7
+  },
+  "runtime_seconds": 1306.7
+}
