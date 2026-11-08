@@ -2,526 +2,526 @@
   "schema_version": "1.0",
   "method": "random_forest_gini",
   "n_features": 66,
-  "top20_share": 0.781156,
+  "top20_share": 0.778832,
   "features": [
     {
       "rank": 1,
       "feature": "packet_length_std",
       "group": "packet_length",
-      "importance": 0.07994436,
-      "share": 0.07994436,
-      "cumulative_share": 0.07994436
+      "importance": 0.08195792,
+      "share": 0.08195792,
+      "cumulative_share": 0.08195792
     },
     {
       "rank": 2,
       "feature": "avg_bwd_segment_size",
       "group": "packet_length",
-      "importance": 0.07567809,
-      "share": 0.07567809,
-      "cumulative_share": 0.15562244
+      "importance": 0.07589084,
+      "share": 0.07589084,
+      "cumulative_share": 0.15784876
     },
     {
       "rank": 3,
       "feature": "packet_length_variance",
       "group": "packet_length",
-      "importance": 0.07559094,
-      "share": 0.07559094,
-      "cumulative_share": 0.23121339
+      "importance": 0.07087247,
+      "share": 0.07087247,
+      "cumulative_share": 0.22872122
     },
     {
       "rank": 4,
       "feature": "bwd_packet_length_std",
       "group": "packet_length",
-      "importance": 0.06502077,
-      "share": 0.06502077,
-      "cumulative_share": 0.29623415
+      "importance": 0.06535106,
+      "share": 0.06535106,
+      "cumulative_share": 0.29407229
     },
     {
       "rank": 5,
       "feature": "bwd_packet_length_mean",
       "group": "packet_length",
-      "importance": 0.06219698,
-      "share": 0.06219698,
-      "cumulative_share": 0.35843113
+      "importance": 0.05696195,
+      "share": 0.05696195,
+      "cumulative_share": 0.35103424
     },
     {
       "rank": 6,
       "feature": "average_packet_size",
       "group": "packet_length",
-      "importance": 0.0514357,
-      "share": 0.0514357,
-      "cumulative_share": 0.40986683
+      "importance": 0.05380932,
+      "share": 0.05380932,
+      "cumulative_share": 0.40484356
     },
     {
       "rank": 7,
       "feature": "max_packet_length",
       "group": "packet_length",
-      "importance": 0.04366166,
-      "share": 0.04366166,
-      "cumulative_share": 0.45352849
+      "importance": 0.04459712,
+      "share": 0.04459712,
+      "cumulative_share": 0.44944068
     },
     {
       "rank": 8,
       "feature": "bwd_packet_length_max",
       "group": "packet_length",
-      "importance": 0.03751104,
-      "share": 0.03751104,
-      "cumulative_share": 0.49103954
+      "importance": 0.04129569,
+      "share": 0.04129569,
+      "cumulative_share": 0.49073637
     },
     {
       "rank": 9,
       "feature": "bwd_packets_s",
       "group": "flow_counters",
-      "importance": 0.03317931,
-      "share": 0.03317931,
-      "cumulative_share": 0.52421885
+      "importance": 0.03371356,
+      "share": 0.03371356,
+      "cumulative_share": 0.52444993
     },
     {
       "rank": 10,
-      "feature": "packet_length_mean",
-      "group": "packet_length",
-      "importance": 0.03178583,
-      "share": 0.03178583,
-      "cumulative_share": 0.55600468
+      "feature": "total_length_of_bwd_packets",
+      "group": "flow_counters",
+      "importance": 0.03357604,
+      "share": 0.03357604,
+      "cumulative_share": 0.55802597
     },
     {
       "rank": 11,
-      "feature": "total_length_of_bwd_packets",
-      "group": "flow_counters",
-      "importance": 0.03138981,
-      "share": 0.03138981,
-      "cumulative_share": 0.58739449
+      "feature": "packet_length_mean",
+      "group": "packet_length",
+      "importance": 0.0333895,
+      "share": 0.0333895,
+      "cumulative_share": 0.59141547
     },
     {
       "rank": 12,
-      "feature": "init_win_bytes_forward",
+      "feature": "subflow_bwd_bytes",
       "group": "header_subflow_window",
-      "importance": 0.02851396,
-      "share": 0.02851396,
-      "cumulative_share": 0.61590844
+      "importance": 0.02848106,
+      "share": 0.02848106,
+      "cumulative_share": 0.61989653
     },
     {
       "rank": 13,
-      "feature": "subflow_bwd_bytes",
-      "group": "header_subflow_window",
-      "importance": 0.02811957,
-      "share": 0.02811957,
-      "cumulative_share": 0.64402801
+      "feature": "total_fwd_packets",
+      "group": "flow_counters",
+      "importance": 0.02688372,
+      "share": 0.02688372,
+      "cumulative_share": 0.64678026
     },
     {
       "rank": 14,
-      "feature": "total_fwd_packets",
-      "group": "flow_counters",
-      "importance": 0.02525838,
-      "share": 0.02525838,
-      "cumulative_share": 0.6692864
+      "feature": "init_win_bytes_forward",
+      "group": "header_subflow_window",
+      "importance": 0.02358709,
+      "share": 0.02358709,
+      "cumulative_share": 0.67036735
     },
     {
       "rank": 15,
       "feature": "fwd_iat_mean",
       "group": "inter_arrival_time",
-      "importance": 0.02280441,
-      "share": 0.02280441,
-      "cumulative_share": 0.69209081
+      "importance": 0.02124696,
+      "share": 0.02124696,
+      "cumulative_share": 0.69161431
     },
     {
       "rank": 16,
       "feature": "subflow_fwd_packets",
       "group": "header_subflow_window",
-      "importance": 0.02160783,
-      "share": 0.02160783,
-      "cumulative_share": 0.71369864
+      "importance": 0.01991959,
+      "share": 0.01991959,
+      "cumulative_share": 0.7115339
     },
     {
       "rank": 17,
-      "feature": "bwd_header_length",
+      "feature": "fwd_header_length",
       "group": "header_subflow_window",
-      "importance": 0.01731785,
-      "share": 0.01731785,
-      "cumulative_share": 0.73101649
+      "importance": 0.01746489,
+      "share": 0.01746489,
+      "cumulative_share": 0.72899879
     },
     {
       "rank": 18,
-      "feature": "fwd_header_length",
+      "feature": "bwd_header_length",
       "group": "header_subflow_window",
-      "importance": 0.0172728,
-      "share": 0.0172728,
-      "cumulative_share": 0.74828929
+      "importance": 0.01684735,
+      "share": 0.01684735,
+      "cumulative_share": 0.74584614
     },
     {
       "rank": 19,
-      "feature": "subflow_bwd_packets",
-      "group": "header_subflow_window",
-      "importance": 0.01654145,
-      "share": 0.01654145,
-      "cumulative_share": 0.76483075
+      "feature": "total_backward_packets",
+      "group": "flow_counters",
+      "importance": 0.01652413,
+      "share": 0.01652413,
+      "cumulative_share": 0.76237027
     },
     {
       "rank": 20,
       "feature": "fwd_iat_total",
       "group": "inter_arrival_time",
-      "importance": 0.01632482,
-      "share": 0.01632482,
-      "cumulative_share": 0.78115557
+      "importance": 0.01646134,
+      "share": 0.01646134,
+      "cumulative_share": 0.7788316
     },
     {
       "rank": 21,
       "feature": "fwd_iat_max",
       "group": "inter_arrival_time",
-      "importance": 0.0156593,
-      "share": 0.0156593,
-      "cumulative_share": 0.79681487
+      "importance": 0.01587655,
+      "share": 0.01587655,
+      "cumulative_share": 0.79470815
     },
     {
       "rank": 22,
-      "feature": "total_backward_packets",
-      "group": "flow_counters",
-      "importance": 0.01527758,
-      "share": 0.01527758,
-      "cumulative_share": 0.81209246
+      "feature": "subflow_bwd_packets",
+      "group": "header_subflow_window",
+      "importance": 0.01507268,
+      "share": 0.01507268,
+      "cumulative_share": 0.80978083
     },
     {
       "rank": 23,
       "feature": "flow_iat_std",
       "group": "inter_arrival_time",
-      "importance": 0.01179236,
-      "share": 0.01179236,
-      "cumulative_share": 0.82388482
+      "importance": 0.01202856,
+      "share": 0.01202856,
+      "cumulative_share": 0.82180939
     },
     {
       "rank": 24,
       "feature": "fwd_packet_length_max",
       "group": "packet_length",
-      "importance": 0.01168321,
-      "share": 0.01168321,
-      "cumulative_share": 0.83556803
+      "importance": 0.01109894,
+      "share": 0.01109894,
+      "cumulative_share": 0.83290834
     },
     {
       "rank": 25,
-      "feature": "avg_fwd_segment_size",
+      "feature": "fwd_packet_length_mean",
       "group": "packet_length",
-      "importance": 0.01136089,
-      "share": 0.01136089,
-      "cumulative_share": 0.84692892
+      "importance": 0.01097249,
+      "share": 0.01097249,
+      "cumulative_share": 0.84388083
     },
     {
       "rank": 26,
-      "feature": "fwd_packet_length_mean",
-      "group": "packet_length",
-      "importance": 0.0110374,
-      "share": 0.0110374,
-      "cumulative_share": 0.85796631
+      "feature": "fwd_iat_std",
+      "group": "inter_arrival_time",
+      "importance": 0.01081487,
+      "share": 0.01081487,
+      "cumulative_share": 0.8546957
     },
     {
       "rank": 27,
-      "feature": "fwd_iat_std",
-      "group": "inter_arrival_time",
-      "importance": 0.01092896,
-      "share": 0.01092896,
-      "cumulative_share": 0.86889527
+      "feature": "avg_fwd_segment_size",
+      "group": "packet_length",
+      "importance": 0.0104976,
+      "share": 0.0104976,
+      "cumulative_share": 0.8651933
     },
     {
       "rank": 28,
       "feature": "bwd_packet_length_min",
       "group": "packet_length",
-      "importance": 0.01025717,
-      "share": 0.01025717,
-      "cumulative_share": 0.87915244
+      "importance": 0.01049137,
+      "share": 0.01049137,
+      "cumulative_share": 0.87568467
     },
     {
       "rank": 29,
       "feature": "fwd_iat_min",
       "group": "inter_arrival_time",
-      "importance": 0.00990909,
-      "share": 0.00990909,
-      "cumulative_share": 0.88906154
+      "importance": 0.00919253,
+      "share": 0.00919253,
+      "cumulative_share": 0.8848772
     },
     {
       "rank": 30,
       "feature": "subflow_fwd_bytes",
       "group": "header_subflow_window",
-      "importance": 0.00821113,
-      "share": 0.00821113,
-      "cumulative_share": 0.89727267
+      "importance": 0.00875621,
+      "share": 0.00875621,
+      "cumulative_share": 0.89363341
     },
     {
       "rank": 31,
-      "feature": "init_win_bytes_backward",
-      "group": "header_subflow_window",
-      "importance": 0.00818058,
-      "share": 0.00818058,
-      "cumulative_share": 0.90545325
+      "feature": "total_length_of_fwd_packets",
+      "group": "flow_counters",
+      "importance": 0.00826434,
+      "share": 0.00826434,
+      "cumulative_share": 0.90189775
     },
     {
       "rank": 32,
-      "feature": "total_length_of_fwd_packets",
-      "group": "flow_counters",
-      "importance": 0.00807438,
-      "share": 0.00807438,
-      "cumulative_share": 0.91352763
+      "feature": "init_win_bytes_backward",
+      "group": "header_subflow_window",
+      "importance": 0.00786397,
+      "share": 0.00786397,
+      "cumulative_share": 0.90976173
     },
     {
       "rank": 33,
       "feature": "flow_packets_s",
       "group": "flow_counters",
-      "importance": 0.00574029,
-      "share": 0.00574029,
-      "cumulative_share": 0.91926792
+      "importance": 0.00605095,
+      "share": 0.00605095,
+      "cumulative_share": 0.91581268
     },
     {
       "rank": 34,
-      "feature": "flow_iat_max",
-      "group": "inter_arrival_time",
-      "importance": 0.00564259,
-      "share": 0.00564259,
-      "cumulative_share": 0.92491051
+      "feature": "flow_duration",
+      "group": "flow_counters",
+      "importance": 0.00560697,
+      "share": 0.00560697,
+      "cumulative_share": 0.92141965
     },
     {
       "rank": 35,
-      "feature": "flow_duration",
-      "group": "flow_counters",
-      "importance": 0.00564072,
-      "share": 0.00564072,
-      "cumulative_share": 0.93055123
+      "feature": "flow_iat_max",
+      "group": "inter_arrival_time",
+      "importance": 0.00553647,
+      "share": 0.00553647,
+      "cumulative_share": 0.92695612
     },
     {
       "rank": 36,
-      "feature": "flow_iat_mean",
-      "group": "inter_arrival_time",
-      "importance": 0.00536769,
-      "share": 0.00536769,
-      "cumulative_share": 0.93591892
+      "feature": "min_packet_length",
+      "group": "packet_length",
+      "importance": 0.00545418,
+      "share": 0.00545418,
+      "cumulative_share": 0.9324103
     },
     {
       "rank": 37,
-      "feature": "min_packet_length",
-      "group": "packet_length",
-      "importance": 0.00509873,
-      "share": 0.00509873,
-      "cumulative_share": 0.94101765
+      "feature": "flow_bytes_s",
+      "group": "flow_counters",
+      "importance": 0.00480599,
+      "share": 0.00480599,
+      "cumulative_share": 0.93721628
     },
     {
       "rank": 38,
-      "feature": "flow_iat_min",
+      "feature": "flow_iat_mean",
       "group": "inter_arrival_time",
-      "importance": 0.00494124,
-      "share": 0.00494124,
-      "cumulative_share": 0.94595888
+      "importance": 0.0045652,
+      "share": 0.0045652,
+      "cumulative_share": 0.94178148
     },
     {
       "rank": 39,
       "feature": "act_data_pkt_fwd",
       "group": "header_subflow_window",
-      "importance": 0.00461708,
-      "share": 0.00461708,
-      "cumulative_share": 0.95057596
+      "importance": 0.00444437,
+      "share": 0.00444437,
+      "cumulative_share": 0.94622585
     },
     {
       "rank": 40,
-      "feature": "fwd_packets_s",
-      "group": "flow_counters",
-      "importance": 0.00456352,
-      "share": 0.00456352,
-      "cumulative_share": 0.95513949
+      "feature": "flow_iat_min",
+      "group": "inter_arrival_time",
+      "importance": 0.00434641,
+      "share": 0.00434641,
+      "cumulative_share": 0.95057225
     },
     {
       "rank": 41,
-      "feature": "flow_bytes_s",
+      "feature": "fwd_packets_s",
       "group": "flow_counters",
-      "importance": 0.00447411,
-      "share": 0.00447411,
-      "cumulative_share": 0.9596136
+      "importance": 0.0043399,
+      "share": 0.0043399,
+      "cumulative_share": 0.95491215
     },
     {
       "rank": 42,
       "feature": "min_seg_size_forward",
       "group": "header_subflow_window",
-      "importance": 0.00369094,
-      "share": 0.00369094,
-      "cumulative_share": 0.96330454
+      "importance": 0.00374773,
+      "share": 0.00374773,
+      "cumulative_share": 0.95865988
     },
     {
       "rank": 43,
-      "feature": "fwd_packet_length_std",
-      "group": "packet_length",
-      "importance": 0.00313046,
-      "share": 0.00313046,
-      "cumulative_share": 0.966435
+      "feature": "fin_flag_count",
+      "group": "tcp_flags",
+      "importance": 0.00343607,
+      "share": 0.00343607,
+      "cumulative_share": 0.96209595
     },
     {
       "rank": 44,
-      "feature": "idle_max",
-      "group": "active_idle",
-      "importance": 0.00283335,
-      "share": 0.00283335,
-      "cumulative_share": 0.96926835
+      "feature": "fwd_packet_length_std",
+      "group": "packet_length",
+      "importance": 0.0032741,
+      "share": 0.0032741,
+      "cumulative_share": 0.96537004
     },
     {
       "rank": 45,
       "feature": "idle_min",
       "group": "active_idle",
-      "importance": 0.00257576,
-      "share": 0.00257576,
-      "cumulative_share": 0.97184411
+      "importance": 0.00297342,
+      "share": 0.00297342,
+      "cumulative_share": 0.96834347
     },
     {
       "rank": 46,
-      "feature": "fwd_packet_length_min",
-      "group": "packet_length",
-      "importance": 0.00245694,
-      "share": 0.00245694,
-      "cumulative_share": 0.97430104
+      "feature": "idle_max",
+      "group": "active_idle",
+      "importance": 0.00295705,
+      "share": 0.00295705,
+      "cumulative_share": 0.97130052
     },
     {
       "rank": 47,
-      "feature": "bwd_iat_std",
-      "group": "inter_arrival_time",
-      "importance": 0.00226606,
-      "share": 0.00226606,
-      "cumulative_share": 0.9765671
+      "feature": "active_max",
+      "group": "active_idle",
+      "importance": 0.0028914,
+      "share": 0.0028914,
+      "cumulative_share": 0.97419192
     },
     {
       "rank": 48,
-      "feature": "active_max",
-      "group": "active_idle",
-      "importance": 0.00224388,
-      "share": 0.00224388,
-      "cumulative_share": 0.97881099
+      "feature": "bwd_iat_total",
+      "group": "inter_arrival_time",
+      "importance": 0.00247379,
+      "share": 0.00247379,
+      "cumulative_share": 0.97666571
     },
     {
       "rank": 49,
-      "feature": "bwd_iat_total",
-      "group": "inter_arrival_time",
-      "importance": 0.00219088,
-      "share": 0.00219088,
-      "cumulative_share": 0.98100186
+      "feature": "fwd_packet_length_min",
+      "group": "packet_length",
+      "importance": 0.0024499,
+      "share": 0.0024499,
+      "cumulative_share": 0.97911561
     },
     {
       "rank": 50,
-      "feature": "bwd_iat_max",
+      "feature": "bwd_iat_mean",
       "group": "inter_arrival_time",
-      "importance": 0.00210286,
-      "share": 0.00210286,
-      "cumulative_share": 0.98310472
+      "importance": 0.00242627,
+      "share": 0.00242627,
+      "cumulative_share": 0.98154188
     },
     {
       "rank": 51,
-      "feature": "ack_flag_count",
-      "group": "tcp_flags",
-      "importance": 0.00207599,
-      "share": 0.00207599,
-      "cumulative_share": 0.98518072
+      "feature": "active_mean",
+      "group": "active_idle",
+      "importance": 0.00211831,
+      "share": 0.00211831,
+      "cumulative_share": 0.98366019
     },
     {
       "rank": 52,
-      "feature": "fin_flag_count",
+      "feature": "urg_flag_count",
       "group": "tcp_flags",
-      "importance": 0.0019916,
-      "share": 0.0019916,
-      "cumulative_share": 0.98717232
+      "importance": 0.00209112,
+      "share": 0.00209112,
+      "cumulative_share": 0.98575131
     },
     {
       "rank": 53,
-      "feature": "idle_mean",
-      "group": "active_idle",
-      "importance": 0.00169289,
-      "share": 0.00169289,
-      "cumulative_share": 0.98886521
+      "feature": "bwd_iat_max",
+      "group": "inter_arrival_time",
+      "importance": 0.0020476,
+      "share": 0.0020476,
+      "cumulative_share": 0.98779891
     },
     {
       "rank": 54,
-      "feature": "bwd_iat_mean",
+      "feature": "bwd_iat_std",
       "group": "inter_arrival_time",
-      "importance": 0.00169089,
-      "share": 0.00169089,
-      "cumulative_share": 0.9905561
+      "importance": 0.00199661,
+      "share": 0.00199661,
+      "cumulative_share": 0.98979552
     },
     {
       "rank": 55,
-      "feature": "urg_flag_count",
+      "feature": "ack_flag_count",
       "group": "tcp_flags",
-      "importance": 0.00166584,
-      "share": 0.00166584,
-      "cumulative_share": 0.99222194
+      "importance": 0.00189405,
+      "share": 0.00189405,
+      "cumulative_share": 0.99168957
     },
     {
       "rank": 56,
-      "feature": "bwd_iat_min",
-      "group": "inter_arrival_time",
-      "importance": 0.00154283,
-      "share": 0.00154283,
-      "cumulative_share": 0.99376476
+      "feature": "idle_mean",
+      "group": "active_idle",
+      "importance": 0.0016978,
+      "share": 0.0016978,
+      "cumulative_share": 0.99338736
     },
     {
       "rank": 57,
-      "feature": "active_mean",
-      "group": "active_idle",
-      "importance": 0.00120556,
-      "share": 0.00120556,
-      "cumulative_share": 0.99497032
+      "feature": "bwd_iat_min",
+      "group": "inter_arrival_time",
+      "importance": 0.0015735,
+      "share": 0.0015735,
+      "cumulative_share": 0.99496086
     },
     {
       "rank": 58,
       "feature": "psh_flag_count",
       "group": "tcp_flags",
-      "importance": 0.00119131,
-      "share": 0.00119131,
-      "cumulative_share": 0.99616163
+      "importance": 0.00136719,
+      "share": 0.00136719,
+      "cumulative_share": 0.99632806
     },
     {
       "rank": 59,
       "feature": "active_min",
       "group": "active_idle",
-      "importance": 0.00110065,
-      "share": 0.00110065,
-      "cumulative_share": 0.99726228
+      "importance": 0.00104865,
+      "share": 0.00104865,
+      "cumulative_share": 0.99737671
     },
     {
       "rank": 60,
-      "feature": "active_std",
-      "group": "active_idle",
-      "importance": 0.0009014,
-      "share": 0.0009014,
-      "cumulative_share": 0.99816368
+      "feature": "down_up_ratio",
+      "group": "flow_counters",
+      "importance": 0.00076831,
+      "share": 0.00076831,
+      "cumulative_share": 0.99814502
     },
     {
       "rank": 61,
-      "feature": "down_up_ratio",
-      "group": "flow_counters",
-      "importance": 0.0007545,
-      "share": 0.0007545,
-      "cumulative_share": 0.99891818
+      "feature": "syn_flag_count",
+      "group": "tcp_flags",
+      "importance": 0.00072828,
+      "share": 0.00072828,
+      "cumulative_share": 0.9988733
     },
     {
       "rank": 62,
-      "feature": "fwd_psh_flags",
-      "group": "tcp_flags",
-      "importance": 0.00058712,
-      "share": 0.00058712,
-      "cumulative_share": 0.9995053
+      "feature": "active_std",
+      "group": "active_idle",
+      "importance": 0.00057485,
+      "share": 0.00057485,
+      "cumulative_share": 0.99944815
     },
     {
       "rank": 63,
-      "feature": "syn_flag_count",
+      "feature": "fwd_psh_flags",
       "group": "tcp_flags",
-      "importance": 0.00037306,
-      "share": 0.00037306,
-      "cumulative_share": 0.99987836
+      "importance": 0.00046535,
+      "share": 0.00046535,
+      "cumulative_share": 0.99991351
     },
     {
       "rank": 64,
       "feature": "idle_std",
       "group": "active_idle",
-      "importance": 0.0001216,
-      "share": 0.0001216,
-      "cumulative_share": 0.99999996
+      "importance": 8.643e-05,
+      "share": 8.643e-05,
+      "cumulative_share": 0.99999994
     },
     {
       "rank": 65,
       "feature": "ece_flag_count",
       "group": "tcp_flags",
-      "importance": 4e-08,
-      "share": 4e-08,
+      "importance": 6e-08,
+      "share": 6e-08,
       "cumulative_share": 1.0
     },
     {
@@ -536,33 +536,33 @@
   "groups": [
     {
       "group": "packet_length",
-      "importance": 0.57785016,
-      "share": 0.57785016
+      "importance": 0.57836445,
+      "share": 0.57836445
     },
     {
       "group": "header_subflow_window",
-      "importance": 0.15407319,
-      "share": 0.15407319
+      "importance": 0.14618495,
+      "share": 0.14618495
     },
     {
       "group": "flow_counters",
-      "importance": 0.13435263,
-      "share": 0.13435263
+      "importance": 0.14053391,
+      "share": 0.14053391
     },
     {
       "group": "inter_arrival_time",
-      "importance": 0.11316398,
-      "share": 0.11316398
+      "importance": 0.11058665,
+      "share": 0.11058665
     },
     {
       "group": "active_idle",
-      "importance": 0.01267508,
-      "share": 0.01267508
+      "importance": 0.01434791,
+      "share": 0.01434791
     },
     {
       "group": "tcp_flags",
-      "importance": 0.00788496,
-      "share": 0.00788496
+      "importance": 0.00998213,
+      "share": 0.00998213
     }
   ]
 }

@@ -71,14 +71,19 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.6213497904918543,
+  "threshold": 0.6225678377789743,
   "threshold_info": {
-    "method": "benign_validation_quantile",
+    "method": "benign_validation_order_statistic",
     "target_fpr": 0.01
   },
-  "training_rows": 509637,
+  "training_rows": 509717,
   "training_scope": "benign_only",
-  "generated_at": "2026-11-06T08:08:05+00:00",
+  "generated_at": "2026-11-08T07:49:25+00:00",
   "profile": "full",
-  "sklearn_version": "1.6.1"
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

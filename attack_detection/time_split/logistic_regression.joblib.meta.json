@@ -71,16 +71,49 @@
     "idle_max",
     "idle_min"
   ],
-  "threshold": 0.7652017777060255,
+  "threshold": 0.5467000131816588,
   "threshold_info": {
-    "threshold": 0.7652017777060255,
-    "method": "benign_validation_quantile_0.99",
-    "feasible": true,
-    "validation_fpr": 0.010007497730949845,
-    "validation_recall": 0.9362953423481434
+    "target_fpr": 0.02,
+    "threshold": 0.5467000131816588,
+    "validation_fpr": 0.019997733760750928,
+    "validation_recall": 0.0,
+    "method": "benign_validation_order_statistic_target_fpr",
+    "feasible": false,
+    "target_recall": 0.7,
+    "candidate_results": [
+      {
+        "target_fpr": 0.02,
+        "threshold": 0.5467000131816588,
+        "validation_fpr": 0.019997733760750928,
+        "validation_recall": 0.0
+      },
+      {
+        "target_fpr": 0.01,
+        "threshold": 0.7937678714171731,
+        "validation_fpr": 0.009997039268077827,
+        "validation_recall": 0.0
+      },
+      {
+        "target_fpr": 0.005,
+        "threshold": 0.8931702948167124,
+        "validation_fpr": 0.004996692021741276,
+        "validation_recall": 0.0
+      },
+      {
+        "target_fpr": 0.001,
+        "threshold": 0.9869424587358886,
+        "validation_fpr": 0.0009978763145101451,
+        "validation_recall": 0.0
+      }
+    ]
   },
   "training_rows": 600000,
-  "generated_at": "2026-11-06T08:10:02+00:00",
+  "generated_at": "2026-11-08T07:50:41+00:00",
   "profile": "full",
-  "sklearn_version": "1.6.1"
+  "sklearn_version": "1.6.1",
+  "library_versions": {
+    "lightgbm": "lightgbm.sklearn",
+    "xgboost": "xgboost.sklearn",
+    "catboost": "catboost.core"
+  }
 }

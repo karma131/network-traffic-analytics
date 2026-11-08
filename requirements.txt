@@ -18,4 +18,8 @@ seaborn>=0.13        # Biểu đồ phân bố và tương quan
 # Phụ thuộc cho các giai đoạn sau (bỏ comment khi cần)
 scikit-learn>=1.4   # Mô hình supervised/anomaly cho notebook ML
 joblib>=1.3         # Lưu/load pipeline (đi kèm scikit-learn)
+# Các model boosting được cài riêng trong notebook khi cần:
+# lightgbm>=4.3
+# xgboost>=2.0
+# catboost>=1.2.4
 # streamlit>=1.35     # Dashboard
