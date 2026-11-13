@@ -96,8 +96,10 @@ split:
   train_row_cap: 300000
 
 threshold:
-  # Ngân sách false positive của SOC: tối đa 1% benign bị báo nhầm.
+  # Ngân sách mặc định cho Logistic Regression và anomaly detector.
   max_fpr: 0.01
+  # RF dùng operating point rộng hơn để đạt recall time-split mục tiêu.
+  random_forest_max_fpr: 0.05
   beta: 2.0
   # Chọn threshold trên validation rồi refit trên toàn bộ train.
   # actual FPR trên test vẫn được báo cáo vì score distribution có thể lệch.

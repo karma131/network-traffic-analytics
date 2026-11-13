@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+
+<html lang="vi"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "secondary-container": "#316bf3", "secondary": "#0051d5", "inverse-surface": "#213145", "on-tertiary": "#ffffff", "surface-dim": "#cbdbf5", "on-tertiary-fixed-variant": "#005049", "surface-container-lowest": "#ffffff", "surface-container-high": "#dce9ff", "on-primary-container": "#7c839b", "on-secondary": "#ffffff", "on-error": "#ffffff", "outline": "#76777d", "primary": "#000000", "surface-variant": "#d3e4fe", "on-error-container": "#93000a", "surface-container-highest": "#d3e4fe", "inverse-primary": "#bec6e0", "surface-container": "#e5eeff", "on-secondary-container": "#fefcff", "tertiary": "#000000", "error-container": "#ffdad6", "on-tertiary-container": "#0c9488", "surface-tint": "#565e74", "tertiary-fixed-dim": "#6bd8cb", "background": "#f8f9ff", "on-primary": "#ffffff", "on-surface-variant": "#45464d", "outline-variant": "#c6c6cd", "secondary-fixed": "#dbe1ff", "surface-bright": "#f8f9ff", "on-background": "#0b1c30", "error": "#ba1a1a", "tertiary-fixed": "#89f5e7", "primary-fixed": "#dae2fd", "tertiary-container": "#00201d", "on-primary-fixed": "#131b2e", "on-surface": "#0b1c30", "primary-fixed-dim": "#bec6e0", "primary-container": "#131b2e", "inverse-on-surface": "#eaf1ff", "on-primary-fixed-variant": "#3f465c", "on-secondary-fixed-variant": "#003ea8", "on-tertiary-fixed": "#00201d", "secondary-fixed-dim": "#b4c5ff", "surface-container-low": "#eff4ff", "surface": "#f8f9ff", "on-secondary-fixed": "#00174b" }, "borderRadius": { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" }, "spacing": { "space-xl": "2rem", "gutter": "1.5rem", "space-sm": "0.5rem", "space-xs": "0.25rem", "space-lg": "1.5rem", "margin-stage": "2.5rem", "margin": "2rem", "space-md": "1rem", "gutter-dense": "1rem", "space-2xl": "3rem" }, "fontFamily": { "label-caps": [ "JetBrains Mono" ], "body-md-medium": [ "Inter" ], "data-mono-md": [ "JetBrains Mono" ], "caption": [ "Inter" ], "headline-lg": [ "Space Grotesk" ], "body-md": [ "Inter" ], "body-lg": [ "Inter" ], "headline-sm": [ "Space Grotesk" ], "data-mono-lg": [ "JetBrains Mono" ], "display-lg": [ "Space Grotesk" ], "headline-md": [ "Space Grotesk" ] }, "fontSize": { "label-caps": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.06em", "fontWeight": "600" } ], "body-md-medium": [ "16px", { "lineHeight": "24px", "fontWeight": "500" } ], "data-mono-md": [ "15px", { "lineHeight": "22px", "fontWeight": "500" } ], "caption": [ "13px", { "lineHeight": "18px", "fontWeight": "400" } ], "headline-lg": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "body-md": [ "16px", { "lineHeight": "24px", "fontWeight": "400" } ], "body-lg": [ "18px", { "lineHeight": "28px", "fontWeight": "400" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "fontWeight": "600" } ], "data-mono-lg": [ "20px", { "lineHeight": "26px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-lg": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "headline-md": [ "24px", { "lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased selection:bg-secondary-container selection:text-on-secondary-container"><header class="fixed top-0 left-0 right-0 z-50 w-full shadow-[0_1px_8px_rgba(0,0,0,0.06)]"><div class="bg-primary-container text-on-primary w-full"><div class="w-full px-margin-stage h-18 flex items-center justify-between gap-gutter"><div class="flex items-center gap-space-lg"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center text-on-secondary shadow-[0_1px_4px_rgba(0,81,213,0.3)]"><span class="material-symbols-outlined text-[20px]">hub</span></div><span class="font-headline-md text-headline-md font-bold tracking-tight text-on-primary">FlowLens</span></div><div class="h-5 w-[1px] bg-outline-variant/30"></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-highest/15 rounded text-surface-container-high"><span class="material-symbols-outlined text-[15px]">dataset</span><span class="font-label-caps text-label-caps">CIC-IDS2017 Dataset Telemetry</span></div></div><div class="flex items-center gap-space-md"><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-surface-container-highest/15 text-surface-container-high hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors font-body-md-medium text-caption" type="button"><span class="material-symbols-outlined text-[18px]">present_to_all</span><span>Chế độ trình chiếu</span></button><button class="flex items-center gap-space-xs px-space-md py-space-xs rounded bg-secondary text-on-secondary hover:bg-secondary-container transition-colors font-body-md-medium text-caption shadow-[0_1px_3px_rgba(0,0,0,0.2)]" type="button"><span class="material-symbols-outlined text-[18px]">file_download</span><span>Xuất báo cáo</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></div><div class="bg-surface-container-lowest w-full shadow-[0_1px_4px_rgba(0,0,0,0.04)]"><div class="w-full px-margin-stage"><nav class="flex items-center gap-space-xs overflow-x-auto" data-active-classes="text-secondary border-b-2 border-secondary font-semibold bg-surface-container-low"><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="overview" href="#">Tổng quan</a><a aria-current="page" class="px-space-md py-space-sm transition-colors whitespace-nowrap text-secondary border-b-2 border-secondary font-semibold bg-surface-container-low" data-path="traffic" href="#">Lưu lượng</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="attack-analysis" href="#">Phân tích tấn công</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="ip-relations" href="#">Kết nối IP</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="model-evaluation" href="#">Đánh giá mô hình</a><a class="px-space-md py-space-sm text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-colors whitespace-nowrap" data-path="data-quality" href="#">Chất lượng dữ liệu</a></nav></div></div><div class="bg-surface-container-low w-full"><div class="w-full px-margin-stage py-space-sm flex flex-col gap-space-xs"><div class="flex flex-wrap items-center justify-between gap-space-md"><div class="flex flex-wrap items-center gap-space-sm"><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="material-symbols-outlined text-outline text-[16px]">calendar_today</span><span class="font-label-caps text-label-caps text-on-surface-variant">03–07/07/2017</span></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="font-caption text-caption text-outline">Giao thức:</span><select class="bg-transparent font-data-mono-md text-caption text-on-surface outline-none cursor-pointer"><option>Tất cả</option><option selected="">TCP</option><option>UDP</option><option>Unknown</option></select></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)]"><span class="font-caption text-caption text-outline">Nhãn:</span><select class="bg-transparent font-data-mono-md text-caption text-on-surface outline-none cursor-pointer"><option>Tất cả</option><option>Benign</option><option selected="">Attack (PortScan)</option><option>DDoS</option><option>Botnet</option><option>Infiltration</option><option>Web Attack</option></select></div><div class="flex items-center gap-space-xs px-space-sm py-1 bg-surface-container-lowest rounded shadow-[0_1px_2px_rgba(0,0,0,0.03)] w-56"><span class="material-symbols-outlined text-outline text-[16px]">search</span><input class="bg-transparent w-full font-data-mono-md text-caption text-on-surface placeholder:text-outline outline-none" placeholder="Tra cứu IP (192.168.10.x)..." type="text"/></div></div><div class="flex items-center gap-space-sm"><button class="flex items-center gap-space-xs px-space-sm py-1 rounded bg-surface-container hover:bg-surface-variant text-on-surface font-caption text-caption transition-colors" type="button"><span class="material-symbols-outlined text-[15px]">restart_alt</span><span>Đặt lại bộ lọc</span></button></div></div><div class="flex flex-wrap items-center justify-between gap-space-sm pt-0.5"><div class="flex flex-wrap items-center gap-space-xs"><span class="font-caption text-caption text-outline mr-1">Bộ lọc hiện thời:</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-[12px]">Ngày: 03–07/07/2017<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-[12px]">Protocol: TCP<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-data-mono-md text-[12px]">Nhãn: PortScan [Active]<button class="hover:opacity-75" type="button"><span class="material-symbols-outlined text-[13px]">close</span></button></span></div><div class="flex items-center gap-space-xs font-caption text-caption text-on-surface-variant"><span class="material-symbols-outlined text-outline text-[14px]">info</span><span>Phạm vi: 2.830.540 flows đã tiền xử lý | Giờ thu thập CIC-IDS2017 (không suy đoán độ trễ vật lý)</span></div></div></div></div></header><main class="w-full pt-48 bg-surface"><div class="flex flex-col w-full">
+<!-- Interactive Analytics Dashboard Container -->
+<div class="px-margin-stage pb-space-2xl space-y-gutter">
+<!-- Top Analytical Controls & Methodology Anchor -->
+<section class="bg-surface-container-lowest p-space-lg rounded-xl shadow-sm flex flex-col gap-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<!-- Left: Metric Selector & Time Interval -->
+<div class="flex flex-wrap items-center gap-space-lg">
+<!-- Metric Segmented Control -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant mr-1">Chỉ số:</span>
+<div class="inline-flex p-1 bg-surface-container rounded-lg gap-1" id="metric-group">
+<button class="metric-btn px-space-md py-1 rounded bg-secondary text-on-secondary font-body-md-medium text-caption shadow-sm transition-all" data-metric="flow" type="button">Flow (Đang chọn)</button>
+<button class="metric-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all" data-metric="packets" type="button">Packets</button>
+<button class="metric-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all" data-metric="bytes" type="button">Bytes</button>
+</div>
+</div>
+<!-- Time Granularity -->
+<div class="flex items-center gap-space-xs">
+<span class="font-label-caps text-label-caps text-on-surface-variant mr-1">Chu kỳ:</span>
+<div class="inline-flex p-1 bg-surface-container rounded-lg gap-1" id="interval-group">
+<button class="interval-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all" data-interval="min" type="button">Phút</button>
+<button class="interval-btn px-space-md py-1 rounded bg-secondary text-on-secondary font-body-md-medium text-caption shadow-sm transition-all" data-interval="hour" type="button">Giờ (Đang chọn)</button>
+<button class="interval-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all" data-interval="day" type="button">Ngày</button>
+</div>
+</div>
+</div>
+<!-- Right: Flow Classification Filter Toggle -->
+<div class="flex items-center gap-space-md">
+<span class="font-label-caps text-label-caps text-on-surface-variant">Phân loại lọc:</span>
+<div class="inline-flex p-1 bg-surface-container-high rounded-lg gap-1" id="filter-toggle-group">
+<button class="toggle-btn px-space-md py-1 rounded bg-primary-container text-on-primary font-body-md-medium text-caption shadow-sm transition-all flex items-center gap-1.5" data-filter="all" type="button">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span>Tất cả flow (Active)</span>
+</button>
+<button class="toggle-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all flex items-center gap-1.5" data-filter="benign" type="button">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>Benign</span>
+</button>
+<button class="toggle-btn px-space-md py-1 rounded text-on-surface-variant hover:text-on-surface font-body-md-medium text-caption transition-all flex items-center gap-1.5" data-filter="attack" type="button">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Attack</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Academic & Rigor Disclaimer Banner -->
+<div class="bg-surface-container-low px-space-md py-space-sm rounded-lg flex items-start gap-space-sm">
+<span class="material-symbols-outlined text-secondary text-[20px] shrink-0 mt-0.5">school</span>
+<p class="font-caption text-caption text-on-surface-variant leading-relaxed">
+<strong class="font-semibold text-on-surface">Ghi chú học thuật:</strong> Thời gian biểu diễn là mốc giờ thu thập nguyên bản của tập dữ liệu <span class="font-data-mono-md text-caption text-secondary font-medium">CIC-IDS2017</span>. Lưu ý rằng tổng lượng byte tính theo thời điểm bắt đầu luồng (flow start time) không tương đương với thông lượng băng thông tức thời (physical line speed); tuyệt đối không suy luận hiện tượng nghẽn mạng vật lý (congestion) thuần túy từ biến động số lượng flow.
+        </p>
+</div>
+</section>
+<!-- SECTION 1: Master Time Series Explorer (Full Widescreen 16:9 Focal Graph) -->
+<section class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Telemetry Temporal Timeline</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-[12px] font-semibold">120 Giờ Liên tục</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Biến thiên lưu lượng Flow theo giờ (03/07/2017 – 07/07/2017)</h2>
+</div>
+<!-- Protocol Interactive Legend Toggles -->
+<div class="flex items-center gap-space-sm" id="protocol-legend">
+<button class="legend-btn group flex items-center gap-2 px-space-sm py-1 rounded bg-secondary-fixed text-on-secondary-fixed font-data-mono-md text-caption transition-all" data-proto="tcp" type="button">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_box</span>
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<span class="font-semibold">TCP</span>
+<span class="text-on-secondary-fixed-variant text-[12px]">(81,4%)</span>
+</button>
+<button class="legend-btn group flex items-center gap-2 px-space-sm py-1 rounded bg-surface-container text-on-surface font-data-mono-md text-caption transition-all" data-proto="udp" type="button">
+<span class="material-symbols-outlined text-[16px] text-on-tertiary-container">check_box</span>
+<span class="w-3 h-3 rounded-sm bg-on-tertiary-container"></span>
+<span class="font-semibold">UDP</span>
+<span class="text-on-surface-variant text-[12px]">(18,2%)</span>
+</button>
+<button class="legend-btn group flex items-center gap-2 px-space-sm py-1 rounded bg-surface-container text-on-surface font-data-mono-md text-caption transition-all" data-proto="icmp" type="button">
+<span class="material-symbols-outlined text-[16px] text-outline">check_box</span>
+<span class="w-3 h-3 rounded-sm bg-outline"></span>
+<span class="font-semibold">Unknown / ICMP</span>
+<span class="text-on-surface-variant text-[12px]">(0,4%)</span>
+</button>
+</div>
+</div>
+<!-- Precision SVG Time Series Area Chart -->
+<div class="relative w-full h-80 bg-surface-container-low rounded-lg p-space-md flex flex-col justify-between overflow-hidden">
+<!-- Background Grid Lines -->
+<div class="absolute inset-0 p-space-md pointer-events-none flex flex-col justify-between opacity-40">
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-outline-variant"></div>
+<div class="w-full h-px bg-outline-variant"></div>
+</div>
+<!-- Metric Y-Axis Markers -->
+<div class="absolute left-3 top-3 bottom-8 flex flex-col justify-between font-data-mono-md text-[11px] text-outline pointer-events-none">
+<span>120k</span>
+<span>90k</span>
+<span>60k</span>
+<span>30k</span>
+<span>0 flows</span>
+</div>
+<!-- Interactive Vector Graphic Canvas -->
+<div class="relative w-full h-64 pl-12 pr-4 pt-2">
+<svg class="w-full h-full overflow-visible" preserveaspectratio="none" viewbox="0 0 1000 240">
+<defs>
+<lineargradient id="tcpGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0051d5" stop-opacity="0.45"></stop>
+<stop offset="100%" stop-color="#0051d5" stop-opacity="0.02"></stop>
+</lineargradient>
+<lineargradient id="udpGradient" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" stop-color="#0c9488" stop-opacity="0.35"></stop>
+<stop offset="100%" stop-color="#0c9488" stop-opacity="0.01"></stop>
+</lineargradient>
+</defs>
+<!-- UDP Stream Path -->
+<path class="transition-opacity duration-300" d="M 0,220 Q 80,210 160,205 T 320,195 T 480,180 T 640,165 T 760,190 T 880,170 L 1000,215 L 1000,240 L 0,240 Z" fill="url(#udpGradient)" id="udp-path"></path>
+<path class="transition-opacity duration-300" d="M 0,220 Q 80,210 160,205 T 320,195 T 480,180 T 640,165 T 760,190 T 880,170 L 1000,215" fill="none" id="udp-line" stroke="#0c9488" stroke-width="2.5"></path>
+<!-- TCP Stream Area & Line (Peak at Day 3 / 05-07 PortScan and Day 5 DDoS) -->
+<path class="transition-opacity duration-300" d="M 0,200 C 60,190 120,170 180,160 C 230,150 280,140 340,160 C 400,180 430,90 480,20 C 510,50 560,140 620,150 C 700,160 740,110 800,45 C 840,90 920,180 1000,195 L 1000,240 L 0,240 Z" fill="url(#tcpGradient)" id="tcp-path"></path>
+<path class="transition-opacity duration-300" d="M 0,200 C 60,190 120,170 180,160 C 230,150 280,140 340,160 C 400,180 430,90 480,20 C 510,50 560,140 620,150 C 700,160 740,110 800,45 C 840,90 920,180 1000,195" fill="none" id="tcp-line" stroke="#0051d5" stroke-width="3"></path>
+<!-- Unknown/ICMP Minimal Baseline -->
+<path class="transition-opacity duration-300" d="M 0,235 L 200,234 L 400,232 L 600,235 L 800,233 L 1000,235" fill="none" id="icmp-line" stroke="#76777d" stroke-dasharray="4,4" stroke-width="1.5"></path>
+<!-- Interactive Anomaly Point 1 (PortScan Spike 05/07) -->
+<g class="cursor-pointer group">
+<circle cx="480" cy="20" fill="#ba1a1a" r="6" stroke="#ffffff" stroke-width="3"></circle>
+<line stroke="#ba1a1a" stroke-dasharray="3,3" stroke-width="1" x1="480" x2="480" y1="20" y2="240"></line>
+<rect fill="#131b2e" height="24" opacity="0.95" rx="4" width="110" x="425" y="28"></rect>
+<text fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="480" y="44">PortScan: 112k</text>
+</g>
+<!-- Interactive Anomaly Point 2 (DDoS Spike 07/07) -->
+<g class="cursor-pointer group">
+<circle cx="800" cy="45" fill="#ba1a1a" r="6" stroke="#ffffff" stroke-width="3"></circle>
+<line stroke="#ba1a1a" stroke-dasharray="3,3" stroke-width="1" x1="800" x2="800" y1="45" y2="240"></line>
+<rect fill="#131b2e" height="24" opacity="0.95" rx="4" width="110" x="745" y="55"></rect>
+<text fill="#ffffff" font-family="JetBrains Mono" font-size="11" font-weight="600" text-anchor="middle" x="800" y="71">DDoS LOIC: 98k</text>
+</g>
+</svg>
+</div>
+<!-- X-Axis Timeline Markers (03/07 to 07/07) -->
+<div class="w-full pl-12 pr-4 flex justify-between font-data-mono-md text-[12px] text-on-surface-variant pt-2 border-t border-outline-variant/30">
+<div class="text-left font-medium">Thứ 2 (03/07)<br/><span class="text-[10px] text-outline">Benign Baseline</span></div>
+<div class="text-left font-medium">Thứ 3 (04/07)<br/><span class="text-[10px] text-outline">FTP/SSH BruteForce</span></div>
+<div class="text-left font-bold text-secondary">Thứ 4 (05/07)<br/><span class="text-[10px] text-error font-semibold">PortScan Spike (14:00)</span></div>
+<div class="text-left font-medium">Thứ 5 (06/07)<br/><span class="text-[10px] text-outline">Web Attack / Infilt</span></div>
+<div class="text-right font-bold text-secondary">Thứ 6 (07/07)<br/><span class="text-[10px] text-error font-semibold">DDoS LOIC (14:00)</span></div>
+</div>
+</div>
+</section>
+<!-- SECTION 2: Day × Hour Activity Matrix (Heatmap) with Active Pinpointed Cell -->
+<section class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Spatial Activity Matrix</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-data-mono-md text-[12px] font-semibold">Điểm bùng phát nhận dạng</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Ma trận nhiệt độ hoạt động: Ngày × Giờ (Day × Hour)</h2>
+</div>
+<!-- Heatmap Intensity Scale Legend -->
+<div class="flex items-center gap-2 font-caption text-caption text-on-surface-variant">
+<span>Mật độ Flow:</span>
+<span class="text-[11px] font-data-mono-md">Thấp</span>
+<div class="flex items-center gap-0.5">
+<div class="w-4 h-4 rounded-sm bg-surface-container-high" title="&lt; 5.000 flows"></div>
+<div class="w-4 h-4 rounded-sm bg-surface-variant" title="5.000 - 15.000 flows"></div>
+<div class="w-4 h-4 rounded-sm bg-secondary-fixed-dim" title="15.000 - 30.000 flows"></div>
+<div class="w-4 h-4 rounded-sm bg-secondary" title="30.000 - 50.000 flows"></div>
+<div class="w-4 h-4 rounded-sm bg-primary-container" title="&gt; 50.000 flows (Cực đại)"></div>
+</div>
+<span class="text-[11px] font-data-mono-md">Cao</span>
+</div>
+</div>
+<!-- Matrix Interactive Canvas -->
+<div class="relative overflow-x-auto pt-2 pb-6">
+<div class="min-w-[980px] flex flex-col gap-1.5">
+<!-- X-Axis Hours Header -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center pb-1">
+<div class="font-label-caps text-label-caps text-outline text-right pr-2">GIỜ / NGÀY</div>
+<!-- 24 Hours labels -->
+<div class="font-data-mono-md text-[11px] text-center text-outline">00</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">01</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">02</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">03</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">04</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">05</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">06</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">07</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">08</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">09</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">10</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">11</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">12</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">13</div>
+<div class="font-data-mono-md text-[11px] text-center text-secondary font-bold">14</div>
+<div class="font-data-mono-md text-[11px] text-center text-secondary font-bold">15</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">16</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">17</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">18</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">19</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">20</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">21</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">22</div>
+<div class="font-data-mono-md text-[11px] text-center text-outline">23</div>
+</div>
+<!-- Row 1: Thứ 2 (03/07) -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center">
+<div class="font-body-md-medium text-caption text-on-surface pr-2 text-right">T2 (03/07)</div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Row 2: Thứ 3 (04/07) -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center">
+<div class="font-body-md-medium text-caption text-on-surface pr-2 text-right">T3 (04/07)</div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Row 3: Thứ 4 (05/07) - Active Anomaly Highlight Row -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center relative">
+<div class="font-body-md-medium text-caption text-secondary font-bold pr-2 text-right">T4 (05/07)</div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary"></div>
+<!-- ACTIVE HIGHLIGHT CELL: 14:00 - 15:00 -->
+<div class="h-8 rounded bg-primary-container shadow-md relative z-10 cursor-pointer group flex items-center justify-center">
+<span class="w-2 h-2 rounded-full bg-error animate-ping"></span>
+</div>
+<!-- Consecutive Peak 15:00 -->
+<div class="h-8 rounded bg-primary-container"></div>
+<div class="h-8 rounded bg-secondary"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Row 4: Thứ 5 (06/07) -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center">
+<div class="font-body-md-medium text-caption text-on-surface pr-2 text-right">T5 (06/07)</div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+<!-- Row 5: Thứ 6 (07/07) -->
+<div class="grid grid-cols-[120px_repeat(24,minmax(0,1fr))] gap-1 items-center">
+<div class="font-body-md-medium text-caption text-on-surface pr-2 text-right">T6 (07/07)</div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-secondary-fixed-dim"></div>
+<div class="h-8 rounded bg-surface-variant"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-primary-container"></div>
+<div class="h-8 rounded bg-primary-container"></div>
+<div class="h-8 rounded bg-secondary"></div>
+<div class="h-8 rounded bg-secondary-fixed"></div>
+<div class="h-8 rounded bg-surface-container-high"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+<div class="h-8 rounded bg-surface-container"></div>
+</div>
+</div>
+<!-- Persistent Anchor Tooltip Overlay for Wednesday 14:00 Active Point -->
+<div class="mt-4 p-space-md bg-inverse-surface text-inverse-on-surface rounded-xl shadow-xl flex flex-wrap items-center justify-between gap-space-md">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-lg bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">radar</span>
+</div>
+<div>
+<div class="flex items-center gap-space-xs font-label-caps text-label-caps text-tertiary-fixed">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>Ô DỮ LIỆU ĐANG CHỌN FORENSIC TRACE</span>
+</div>
+<p class="font-headline-sm text-headline-sm font-semibold tracking-tight text-on-primary">
+                Ngày 05/07/2017 lúc 14:00 - 15:00
+              </p>
+</div>
+</div>
+<div class="flex flex-wrap items-center gap-space-lg">
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-outline-variant">Tổng Flow</div>
+<div class="font-data-mono-lg text-data-mono-lg font-bold text-on-primary">58.420</div>
+</div>
+<div class="w-px h-8 bg-outline-variant/30"></div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-outline-variant">Attack Flows</div>
+<div class="font-data-mono-lg text-data-mono-lg font-bold text-error-container">41.210</div>
+</div>
+<div class="w-px h-8 bg-outline-variant/30"></div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-outline-variant">Tỷ lệ Attack</div>
+<div class="font-data-mono-lg text-data-mono-lg font-bold text-error-container">70,54%</div>
+</div>
+<div class="w-px h-8 bg-outline-variant/30"></div>
+<div class="text-right">
+<div class="font-label-caps text-label-caps text-outline-variant">Protocol Chính</div>
+<div class="font-body-md-medium text-caption text-tertiary-fixed font-semibold">TCP (PortScan active)</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SECTION 3: Bottom Twin Analytical Cards (Side-by-Side Bento Grid) -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter">
+<!-- Card 1: Protocol Distribution Breakdown -->
+<section class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Protocol Allocation Hierarchy</span>
+<span class="font-caption text-caption text-on-surface-variant font-medium">Tổng 2.830.540 flows</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Phân bố Giao thức mạng</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Thống kê phân bổ tương quan qua toàn bộ 5 ngày thử nghiệm CIC-IDS2017</p>
+</div>
+<!-- Donut & Linear Segmented Display -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-md items-center my-2">
+<!-- Mini Donut SVG Graphic -->
+<div class="relative w-36 h-36 mx-auto flex items-center justify-center shrink-0">
+<svg class="w-full h-full transform -rotate-90" viewbox="0 0 100 100">
+<!-- Background Circle -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#eff4ff" stroke-width="14"></circle>
+<!-- TCP: 81.4% (Circumference ~ 251.2, stroke-dasharray = 204.4, 251.2) -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#0051d5" stroke-dasharray="204.5 251.2" stroke-linecap="round" stroke-width="14"></circle>
+<!-- UDP: 18.2% (stroke-dasharray = 45.7 251.2, offset = -204.5) -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#0c9488" stroke-dasharray="45.7 251.2" stroke-dashoffset="-204.5" stroke-linecap="round" stroke-width="14"></circle>
+<!-- Unknown: 0.4% -->
+<circle cx="50" cy="50" fill="none" r="40" stroke="#76777d" stroke-dasharray="1.0 251.2" stroke-dashoffset="-250.2" stroke-width="14"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-on-surface">81,4%</span>
+<span class="font-label-caps text-[10px] text-outline">TCP DOMINANT</span>
+</div>
+</div>
+<!-- Protocol Specific Stat Tiles -->
+<div class="sm:col-span-2 space-y-space-sm">
+<!-- TCP Breakdown -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-sm bg-secondary"></span>
+<div>
+<div class="font-body-md-medium text-caption text-on-surface font-semibold">Giao thức TCP</div>
+<div class="font-data-mono-md text-[13px] text-outline">2.304.060 flows</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-secondary">81,4%</span>
+</div>
+</div>
+<!-- UDP Breakdown -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-sm bg-on-tertiary-container"></span>
+<div>
+<div class="font-body-md-medium text-caption text-on-surface font-semibold">Giao thức UDP</div>
+<div class="font-data-mono-md text-[13px] text-outline">515.158 flows</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-on-tertiary-container">18,2%</span>
+</div>
+</div>
+<!-- Unknown Breakdown -->
+<div class="p-space-sm rounded-lg bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-space-sm">
+<span class="w-3 h-3 rounded-sm bg-outline"></span>
+<div>
+<div class="font-body-md-medium text-caption text-on-surface font-semibold">Unknown / Khác</div>
+<div class="font-data-mono-md text-[13px] text-outline">11.322 flows</div>
+</div>
+</div>
+<div class="text-right">
+<span class="font-data-mono-lg text-data-mono-lg font-bold text-outline">0,4%</span>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container px-space-md py-space-xs rounded-lg text-on-surface-variant font-caption text-caption flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">info</span>
+<span>Tỷ trọng TCP áp đảo do tập trung lưu lượng Web, FTP, SSH và các chiến dịch PortScan SYN.</span>
+</div>
+</section>
+<!-- Card 2: Directional Byte Asymmetry Comparison (Fwd vs Bwd Bytes) -->
+<section class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-md flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Directional Ratio Analytics</span>
+<span class="px-2 py-0.5 rounded bg-error-container text-on-error-container font-data-mono-md text-[12px] font-semibold">Bất đối xứng bất thường</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface mt-1">Lượng Byte chiều truyền: Forward vs Backward</h3>
+<p class="font-caption text-caption text-on-surface-variant mt-0.5">Tương quan kích thước truyền tải phản ánh rõ rệt bản chất kỹ thuật của các đợt rà quét mạng</p>
+</div>
+<!-- Comparative Dual-Bar Charts -->
+<div class="space-y-space-md my-2">
+<!-- Category 1: PortScan Sessions -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="font-semibold text-on-surface">Phiên PortScan (Rà quét cổng mạng)</span>
+<span class="font-data-mono-md text-[12px] text-error font-medium">Độ lệch Forward : Backward ≈ 1 : 0.08</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm items-center">
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Fwd Bytes (Gói SYN gửi đi)</span>
+<span class="font-semibold text-on-surface">1.480 KB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-secondary rounded-sm" style="width: 88%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Bwd Bytes (RST/ACK phản hồi)</span>
+<span class="font-semibold text-on-surface">118 KB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-surface-tint rounded-sm" style="width: 12%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 2: DDoS Attack Window -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="font-semibold text-on-surface">Đợt tấn công DDoS (LOIC Flooding)</span>
+<span class="font-data-mono-md text-[12px] text-error font-medium">Forward áp đảo gần như tuyệt đối (1 : 0.04)</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm items-center">
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Fwd Bytes (HTTP Requests ồ ạt)</span>
+<span class="font-semibold text-on-surface">17.2 GB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-error rounded-sm" style="width: 96%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Bwd Bytes (Máy chủ kiệt quệ/Drop)</span>
+<span class="font-semibold text-on-surface">0.69 GB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-surface-tint rounded-sm" style="width: 4%;"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Category 3: Benign Office Baseline -->
+<div class="space-y-1.5">
+<div class="flex items-center justify-between font-caption text-caption">
+<span class="font-semibold text-on-surface">Lưu lượng Benign thông thường (Web/FTP)</span>
+<span class="font-data-mono-md text-[12px] text-on-tertiary-container font-medium">Backward lớn hơn do download payload</span>
+</div>
+<div class="grid grid-cols-2 gap-space-sm items-center">
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Fwd Bytes (GET / POST headers)</span>
+<span class="font-semibold text-on-surface">4.2 GB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-secondary-fixed-dim rounded-sm" style="width: 25%;"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between font-data-mono-md text-[11px] text-outline mb-0.5">
+<span>Bwd Bytes (Nội dung tải về)</span>
+<span class="font-semibold text-on-surface">16.8 GB</span>
+</div>
+<div class="w-full h-4 bg-surface-container rounded-sm overflow-hidden">
+<div class="h-full bg-on-tertiary-container rounded-sm" style="width: 82%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container px-space-md py-space-xs rounded-lg text-on-surface-variant font-caption text-caption flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[16px] text-secondary">insights</span>
+<span>Dấu hiệu nhận dạng đặc thù: Gói tin rà quét có Fwd Header nhỏ, phản hồi cụt hoặc không handshake thành công.</span>
+</div>
+</section>
+</div>
+<!-- SECTION 4: Top High-Volume Traffic Windows (Data Table) -->
+<section class="bg-surface-container-lowest p-space-xl rounded-xl shadow-sm space-y-space-md">
+<div class="flex flex-wrap items-center justify-between gap-space-md">
+<div>
+<div class="flex items-center gap-space-sm">
+<span class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Top Telemetry Clusters</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary text-on-secondary font-data-mono-md text-[12px] font-semibold">Triage Window Ranked</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface mt-1">Các khoảng thời gian có lưu lượng Flow cao nhất (Top Traffic Windows)</h2>
+</div>
+<button class="flex items-center gap-space-xs px-space-md py-1.5 rounded-lg bg-surface-container hover:bg-surface-variant text-on-surface font-body-md-medium text-caption transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">filter_alt</span>
+<span>Bộ lọc nâng cao</span>
+</button>
+</div>
+<!-- Tabular Matrix Representation -->
+<div class="overflow-x-auto rounded-lg">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container text-on-surface-variant font-label-caps text-label-caps">
+<th class="py-space-sm px-space-md">Khoảng thời gian</th>
+<th class="py-space-sm px-space-md">Tổng Flow</th>
+<th class="py-space-sm px-space-md">Tổng Bytes (GB)</th>
+<th class="py-space-sm px-space-md">Tỷ lệ TCP / UDP</th>
+<th class="py-space-sm px-space-md">Tỷ lệ Attack</th>
+<th class="py-space-sm px-space-md">Trạng thái hoạt động</th>
+<th class="py-space-sm px-space-md text-right">Chi tiết</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-caption divide-y divide-surface-container-high">
+<!-- Row 1: 05/07 PortScan Peak -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[18px]">emergency</span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">05/07 14:00 – 16:00</span>
+</div>
+<div class="font-caption text-[11px] text-outline pl-6">Thứ Tư, phiên thu thập buổi chiều</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">112.450</span>
+<span class="text-outline text-[12px] ml-1">flows</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono-md text-data-mono-md text-on-surface">
+                4.2 GB
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-20 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 94%;"></div>
+<div class="bg-on-tertiary-container h-full" style="width: 6%;"></div>
+</div>
+<span class="font-data-mono-md text-[12px]">94% / 6%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono-md text-[13px] font-bold text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>84% Attack</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">warning</span>
+                  Đợt PortScan bùng phát
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-variant text-secondary transition-colors" title="Phân tích gói" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: 07/07 DDoS Peak -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-error text-[18px]">dns</span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">07/07 13:00 – 15:00</span>
+</div>
+<div class="font-caption text-[11px] text-outline pl-6">Thứ Sáu, tấn công Distributed DoS</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">98.320</span>
+<span class="text-outline text-[12px] ml-1">flows</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono-md text-data-mono-md text-on-surface font-semibold text-secondary">
+                18.5 GB
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-20 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 88%;"></div>
+<div class="bg-on-tertiary-container h-full" style="width: 12%;"></div>
+</div>
+<span class="font-data-mono-md text-[12px]">88% / 12%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono-md text-[13px] font-bold text-error">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span>92% Attack</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-caps text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">flood</span>
+                  Đợt DDoS LOIC bùng phát
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-variant text-secondary transition-colors" title="Phân tích gói" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: 04/07 Benign Baseline -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-on-tertiary-container text-[18px]">verified_user</span>
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">04/07 09:00 – 11:00</span>
+</div>
+<div class="font-caption text-[11px] text-outline pl-6">Thứ Ba, cao điểm lưu lượng văn phòng</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-data-mono-md text-data-mono-md font-bold text-on-surface">87.600</span>
+<span class="text-outline text-[12px] ml-1">flows</span>
+</td>
+<td class="py-space-md px-space-md font-data-mono-md text-data-mono-md text-on-surface font-semibold">
+                32.1 GB
+              </td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-2">
+<div class="w-20 h-2 bg-surface-container rounded-full overflow-hidden flex">
+<div class="bg-secondary h-full" style="width: 78%;"></div>
+<div class="bg-on-tertiary-container h-full" style="width: 22%;"></div>
+</div>
+<span class="font-data-mono-md text-[12px]">78% / 22%</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<div class="flex items-center gap-1.5 font-data-mono-md text-[13px] font-semibold text-on-tertiary-container">
+<span class="w-2 h-2 rounded-full bg-on-tertiary-container"></span>
+<span>2% Attack</span>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-container-high text-on-surface font-label-caps text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px] text-on-tertiary-container">check_circle</span>
+                  Benign giờ làm việc văn phòng
+                </span>
+</td>
+<td class="py-space-md px-space-md text-right">
+<button class="p-1 rounded hover:bg-surface-variant text-secondary transition-colors" title="Phân tích gói" type="button">
+<span class="material-symbols-outlined text-[20px]">chevron_right</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+</div>
+<script>
+  // Interactive Button Toggles for Controls Bar
+  document.querySelectorAll('.metric-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.metric-btn').forEach(b => {
+        b.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+        if (b.innerText.includes('(Đang chọn)')) {
+          b.innerText = b.innerText.replace(' (Đang chọn)', '');
+        }
+      });
+      btn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+      btn.classList.remove('text-on-surface-variant');
+      if (!btn.innerText.includes('(Đang chọn)')) {
+        btn.innerText = btn.innerText + ' (Đang chọn)';
+      }
+    });
+  });
+
+  document.querySelectorAll('.interval-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.interval-btn').forEach(b => {
+        b.classList.remove('bg-secondary', 'text-on-secondary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+        if (b.innerText.includes('(Đang chọn)')) {
+          b.innerText = b.innerText.replace(' (Đang chọn)', '');
+        }
+      });
+      btn.classList.add('bg-secondary', 'text-on-secondary', 'shadow-sm');
+      btn.classList.remove('text-on-surface-variant');
+      if (!btn.innerText.includes('(Đang chọn)')) {
+        btn.innerText = btn.innerText + ' (Đang chọn)';
+      }
+    });
+  });
+
+  document.querySelectorAll('.toggle-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.toggle-btn').forEach(b => {
+        b.classList.remove('bg-primary-container', 'text-on-primary', 'shadow-sm');
+        b.classList.add('text-on-surface-variant');
+      });
+      btn.classList.add('bg-primary-container', 'text-on-primary', 'shadow-sm');
+      btn.classList.remove('text-on-surface-variant');
+    });
+  });
+
+  // Protocol Legend Interactive Visibility Switcher
+  const protoPaths = {
+    tcp: ['tcp-path', 'tcp-line'],
+    udp: ['udp-path', 'udp-line'],
+    icmp: ['icmp-line']
+  };
+
+  document.querySelectorAll('.legend-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const proto = btn.getAttribute('data-proto');
+      const icon = btn.querySelector('.material-symbols-outlined');
+      const isChecked = icon.innerText === 'check_box';
+      
+      if (isChecked) {
+        icon.innerText = 'check_box_outline_blank';
+        btn.classList.add('opacity-50');
+        protoPaths[proto].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.opacity = '0.08';
+        });
+      } else {
+        icon.innerText = 'check_box';
+        btn.classList.remove('opacity-50');
+        protoPaths[proto].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.style.opacity = '1';
+        });
+      }
+    });
+  });
+</script></main><footer class="w-full bg-surface-container-low py-space-md shadow-[0_-1px_4px_rgba(0,0,0,0.03)]"><div class="w-full px-margin-stage flex flex-wrap items-center justify-between gap-gutter"><div class="flex items-center gap-space-md font-label-caps text-label-caps text-on-surface-variant"><span>FlowLens v2.4 Analytical Workbench</span><span>•</span><span>CIC-IDS2017 Benchmark Engine</span><span>•</span><span>1920x1080 Widescreen Display Ready</span></div><div class="font-caption text-caption text-on-surface-variant">© 2024 FlowLens Security Intelligence. All rights reserved.</div></div></footer></body></html>

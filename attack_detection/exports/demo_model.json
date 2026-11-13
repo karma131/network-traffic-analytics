@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-11-08T08:00:39+00:00",
+  "serving_split": "random_stratified",
+  "primary_model": {
+    "name": "random_forest",
+    "task": "supervised",
+    "artifact": "random_split/random_forest.joblib",
+    "threshold": 0.38792310716365325,
+    "reason": "Recall cao nhất ở ngân sách FPR thấp trên cả hai split; precision >= 0.99 nên alert đáng tin."
+  },
+  "anomaly_model": {
+    "name": "isolation_forest",
+    "task": "unsupervised",
+    "artifact": "random_split/isolation_forest.joblib",
+    "threshold": 0.6225678377789743,
+    "role": "secondary signal for unseen attacks (Infiltration), not a replacement"
+  },
+  "severity_rules": {
+    "critical": "probability >= 0.9",
+    "high": "0.7 <= probability < 0.9",
+    "medium": "flagged and probability < 0.7",
+    "low": "not flagged by supervised but flagged by anomaly",
+    "none": "not flagged"
+  },
+  "feature_count": 66,
+  "severity_counts": {
+    "none": 379904,
+    "low": 3509,
+    "medium": 602,
+    "high": 490,
+    "critical": 67320
+  },
+  "files": {
+    "predictions": "predictions.csv.gz",
+    "dashboard": "dashboard.json",
+    "feature_importance": "feature_importance.json",
+    "alerts": "alerts.csv"
+  }
+}

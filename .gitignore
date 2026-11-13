@@ -5,6 +5,7 @@ data/interim/
 *.parquet
 *.pkl
 *.joblib
+*.csv.gz
 *.csv
 !data/sample/*.csv
 !reports/eda/**/*.csv
@@ -28,6 +29,16 @@ models/**/exports/
 !models/**/*.json
 !models/**/README.md
 
+# ---- Committed ML artifact reports (attack_detection/) ----
+# Chỉ commit báo cáo CSV/JSON; .joblib và *.csv.gz vẫn bị chặn ở trên.
+!attack_detection/*.csv
+!attack_detection/**/*.csv
+!attack_detection/*.json
+!attack_detection/**/*.json
+!attack_detection/**/*.meta.json
+!attack_detection/**/*.py
+!attack_detection/**/*.md
+
 # ---- Python ----
 __pycache__/
 *.py[cod]
@@ -37,6 +48,9 @@ venv/
 
 # ---- Jupyter ----
 .ipynb_checkpoints/
+
+# ---- Temporary review artifacts and logs ----
+/tmp/
 
 # ---- Environment / secrets ----
 .env
