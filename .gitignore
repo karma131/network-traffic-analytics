@@ -49,6 +49,9 @@ venv/
 # ---- Jupyter ----
 .ipynb_checkpoints/
 
+# ---- Temporary review artifacts and logs ----
+/tmp/
+
 # ---- Environment / secrets ----
 .env
 .env.*

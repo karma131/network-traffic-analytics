@@ -1,6 +1,7 @@
 """Read-only local dashboard: python dashboard/server.py --port 8050."""
 from __future__ import annotations
 import argparse
+import csv
 from dataclasses import dataclass
 from functools import lru_cache
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,6 +15,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 WEB = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data/processed/clean_cicids2017.parquet"
+MODEL_PATH = ROOT / "attack_detection"
 COLUMNS = ["timestamp", "source_ip", "destination_ip", "source_port", "destination_port", "protocol", "attack_type", "label_raw", "label_binary", "flow_duration", "total_fwd_packets", "total_backward_packets", "total_length_of_fwd_packets", "total_length_of_bwd_packets", "flow_bytes_s", "flow_packets_s"]
 GRAINS = {"minute": "min", "hour": "h", "day": "D"}
 LOG = logging.getLogger("flowlens")
@@ -24,19 +26,9 @@ def records(frame):
 def read_json(path):
     return json.loads((ROOT / path).read_text(encoding="utf-8"))
 
-def report_tables():
-    tables, header, rows = {}, None, []
-    for line in (ROOT / "model_cicd_2017/exports/evaluation_report.md").read_text(encoding="utf-8").splitlines() + [""]:
-        if line.startswith("| "):
-            parts = [p.strip() for p in line.strip().strip("|").split("|")]
-            if header is None:
-                header = parts
-            elif not all(set(p) <= set("-: ") for p in parts):
-                rows.append(dict(zip(header, parts)))
-        elif header is not None:
-            tables[tuple(header)] = rows
-            header, rows = None, []
-    return tables
+def model_csv(name):
+    with (MODEL_PATH / name).open(encoding="utf-8-sig", newline="") as source:
+        return list(csv.DictReader(source))
 
 @dataclass(frozen=True)
 class Filters:
@@ -92,10 +84,12 @@ class Store:
         self.labels = sorted(df.attack_type.dropna().unique().tolist())
         self.names = dict(zip(df.attack_type, df.label_raw))
         self.lock = threading.Lock()
-        self.models = read_json("model_cicd_2017/registry.json")
+        self.models = read_json(MODEL_PATH / "registry.json")
         self.cleaning = read_json("reports/cleaning_log.json")
         self.quality = read_json("reports/eda/task1/summary.json") if (ROOT / "reports/eda/task1/summary.json").exists() else {}
-        self.tables = report_tables()
+        self.model_metrics = model_csv("metrics_summary.csv")
+        self.model_recall = model_csv("per_attack_recall.csv")
+        self.model_splits = model_csv("split_summary.csv")
         self.bounds = df.groupby("day", observed=True).timestamp.agg(["min", "max"])
         LOG.info("Ready: %s flows", f"{len(df):,}")
 
@@ -161,17 +155,13 @@ class Store:
         return dict(total=len(df), page=page, pages=pages, size=size, items=records(part))
 
     def model_payload(self):
-        recall, confusion = [], []
-        for header, rows in self.tables.items():
-            if header[:3] == ("split", "label_raw", "n_test"):
-                recall = rows
-            if header[:3] == ("split", "model", "protocol"):
-                for split in ("random_stratified", "time_based"):
-                    for model in ("RandomForest", "LogisticRegression", "IsolationForest"):
-                        scope = [r for r in rows if r["split"] == split and r["model"] == model]
-                        if scope:
-                            confusion.append(dict(split=split, model=model, **{k: sum(int(r[k].replace(",", "")) for r in scope) for k in ("tp", "fp", "fn", "tn")}))
-        return dict(models=self.models["models"], generated_at=self.models["generated_at"], per_attack=recall, confusion=confusion)
+        confusion = [dict(split=r["split"], model=r["display_name"],
+                          **{k: int(r[k]) for k in ("tp", "fp", "fn", "tn")})
+                     for r in self.model_metrics]
+        test_rows = {r["split"]: int(r["rows"]) for r in self.model_splits if r["part"] == "test"}
+        return dict(models=self.models["models"], generated_at=self.models["generated_at"],
+                    dataset=self.models["dataset"], test_rows=test_rows,
+                    per_attack=self.model_recall, confusion=confusion)
 
 def create_handler(store):
     class Handler(SimpleHTTPRequestHandler):

@@ -34,7 +34,7 @@ Mở trực tiếp `index.html` bằng `file://` không kết nối được API
 | Lưu lượng | Flow/Packets/Bytes; tổng hợp phút/giờ/ngày; heatmap chọn giờ; protocol và forward/backward bytes |
 | Phân tích tấn công | Chọn nhãn, phân bố theo ngày, top IP/port; bảng flow thật, sắp xếp, phân trang và mở chi tiết |
 | Kết nối IP | Top 10/20/50 cặp có hướng; chọn node/cạnh, kéo nền, zoom; chuyển sang flow của cặp IP |
-| Đánh giá mô hình | Chọn 3 model, so sánh random/time split; recall từng nhãn, confusion matrix và bảng metric |
+| Đánh giá mô hình | Chọn 6 model, so sánh random/time split; recall từng nhãn, confusion matrix và bảng metric |
 | Chất lượng dữ liệu | Pipeline, số liệu trước/sau cleaning và chọn từng vấn đề để xem giải thích |
 
 Các bộ lọc ngày, protocol, nhãn, IP và cửa sổ thời gian áp dụng đồng thời.
@@ -55,18 +55,17 @@ Các ghi chú kỹ thuật được thu gọn; mở “Về dữ liệu” khi c
    Xóa chip cửa sổ để quay lại. Kéo trên biểu đồ cũng tạo bộ lọc thời gian.
 3. **Tấn công:** chọn PortScan, xem 158.930 flow; đổi sang TCP và xem cổng đích.
 4. **Kết nối IP:** đặt lại bộ lọc, chọn node/cạnh, chọn “Xem flow liên quan”.
-5. **Mô hình:** so sánh Random Forest random/time; recall giảm từ 99,83% xuống khoảng 28%.
+5. **Mô hình:** so sánh Random Forest random/time; recall giảm từ 99,65% xuống khoảng 87,29%.
 6. **Chất lượng:** chọn vấn đề timestamp và missing để giải thích nguồn gốc dữ liệu.
 
 ## Nguồn và giới hạn
 
 - `data/processed/clean_cicids2017.parquet`: nguồn mọi số liệu lưu lượng.
-- `model_cicd_2017/registry.json` và `exports/evaluation_report.md`: metric, per-attack recall,
-  confusion counts. Dashboard không train hay chạy inference model.
+- `attack_detection/registry.json` và `attack_detection/evaluation_report.md`: metric, per-attack recall,
+  confusion counts từ `attack_detection/metrics_summary.csv`; recall theo nhãn từ
+  `attack_detection/per_attack_recall.csv`, số mẫu test từ `attack_detection/split_summary.csv`. Dashboard không train hay chạy inference model.
 - `reports/cleaning_log.json`, tùy chọn `reports/eda/task1/summary.json`: chất lượng dữ liệu.
 - `stitch-reference/`: 6 HTML/screenshot gốc và DESIGN.md để đối chiếu thiết kế.
-- `previous-concept.*`, `build_data.py`, `data.js`: bản phác thảo trước khi nhận export Stitch;
-  ứng dụng hiện tại không sử dụng chúng.
 
 Server chỉ lắng nghe `127.0.0.1`, dùng cho demo local. Dữ liệu được nạp vào RAM lúc
 khởi động; thời gian tải và RAM phụ thuộc máy. Thống kê bộ lọc được cache tối đa 12 phạm vi.

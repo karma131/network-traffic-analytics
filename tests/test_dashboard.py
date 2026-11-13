@@ -85,6 +85,23 @@ class DashboardTests(unittest.TestCase):
             with self.subTest(query=query), self.assertRaises(ValueError):
                 Filters.parse(query, self.store.labels)
 
+    def test_model_exports_match_counts_and_recall_for_all_models(self):
+        payload = self.store.model_payload()
+        json.dumps(payload, allow_nan=False)
+        self.assertEqual({m["model_name"] for m in payload["models"]},
+                         {"catboost", "lightgbm", "xgboost", "random_forest",
+                          "logistic_regression", "isolation_forest"})
+        for model in payload["models"]:
+            with self.subTest(model=model["model_name"], split=model["split"]):
+                counts = next(r for r in payload["confusion"]
+                              if r["model"] == model["display_name"] and r["split"] == model["split"])
+                self.assertEqual(sum(counts[k] for k in ("tp", "fp", "fn", "tn")),
+                                 payload["test_rows"][model["split"]])
+                self.assertAlmostEqual(counts["tp"] / (counts["tp"] + counts["fn"]),
+                                       model["metrics"]["recall"])
+                self.assertTrue(any(r["split"] == model["split"] and model["display_name"] in r
+                                    for r in payload["per_attack"]))
+
 
 if __name__ == "__main__":
     unittest.main()

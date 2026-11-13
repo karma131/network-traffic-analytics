@@ -1,0 +1,358 @@
+% !TeX program = xelatex
+% Báo cáo tiến độ Nhóm 5, khoảng 13--15 phút, 13 slide.
+% Biên dịch bằng XeLaTeX. Giữ thư mục figures/ cạnh file .tex.
+% Thay ngày báo cáo và bổ sung thành viên nếu cần.
+% Ghi chú thuyết trình có trong \note{}, không hiện trên slide.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\IfFontExistsTF{TeX Gyre Heros}{\setsansfont{TeX Gyre Heros}}{\setsansfont{Noto Sans}}
+\usepackage{tikz,pgfplots,booktabs,array,tabularx,graphicx}
+\graphicspath{{figures/}{output/slides/figures/}}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\pgfplotsset{compat=1.18}
+\definecolor{navy}{HTML}{063568}
+\definecolor{red}{HTML}{C81932}
+\definecolor{attack}{HTML}{C81932}
+\definecolor{flowblue}{HTML}{0076BA}
+\definecolor{muted}{HTML}{58616B}
+\definecolor{teal}{HTML}{087F8C}
+% Phong cach theo slide tham chieu: nen trang, chu den, thanh tieu de xanh va vien do.
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=white,bg=navy}
+\setbeamercolor{structure}{fg=navy}
+\setbeamercolor{alerted text}{fg=attack}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{navy}\small$\blacktriangleright$}
+\setbeamercolor{itemize/enumerate body}{fg=black}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+% Tieu de phu toan chieu ngang. Duong do can chinh xac theo paperwidth.
+\setbeamertemplate{frametitle}{%
+  \nointerlineskip
+  \begin{beamercolorbox}[wd=\paperwidth,ht=8.5mm,dp=2.5mm,leftskip=8mm]{frametitle}%
+    \insertframetitle
+  \end{beamercolorbox}%
+  % \vskip0.2mm%
+  \noindent\hspace*{-8mm}{\color{attack}\rule{\paperwidth}{.6mm}}%
+  \vskip3mm%
+}
+% Chi hien so trang ben phai va vien do cuoi slide, giong mau.
+\setbeamertemplate{footline}{%
+  \leavevmode
+  \hbox to \paperwidth{\hspace{1mm}{\color{attack}\rule{\dimexpr\paperwidth-2mm\relax}{.25mm}}\hss}%
+  \vskip1.8mm
+  \hbox to \paperwidth{\hfill{\color{navy}\scriptsize\insertframenumber}\hspace{5mm}}%
+  \vskip1.5mm
+}
+\newcommand{\heading}[1]{{\color{black}\bfseries #1}\par\smallskip}
+\newcommand{\takeaway}[1]{\par\vspace{2mm}{\small\bfseries #1}\par}
+\newcommand{\source}[1]{\par\vspace{1mm}{\fontsize{7.5}{9}\selectfont\color{muted}#1}\par}
+\newcommand{\smalltable}{\small\renewcommand{\arraystretch}{1.35}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\pgfplotsset{every axis/.append style={font=\small,tick label style={font=\scriptsize},
+  axis lines*=left,grid style={navy!10},legend style={draw=none,font=\scriptsize},
+  label style={font=\small},tick style={draw=none}}}
+\title{Phân tích lưu lượng và dấu hiệu tấn công mạng}
+\author{Nhóm 5}
+\date{08/11/2026}
+\begin{document}
+
+% 1. 30--45 giây
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\fill[navy] (current page.north west) rectangle ([xshift=3mm]current page.south west);
+\end{tikzpicture}
+\vspace*{3mm}
+{\color{attack}\small\bfseries BÁO CÁO TIẾN ĐỘ\hspace{3mm}NHÓM 5}\par
+\vspace{6mm}
+{\color{navy}\fontsize{28}{33}\selectfont\bfseries Phân tích lưu lượng và\\dấu hiệu tấn công mạng}\par
+\vspace{4mm}
+{\color{gray}\large Trên dữ liệu CIC-IDS2017, kết hợp phân tích chuỗi thời gian\\và trực quan hóa hành vi mạng.}\par
+\vspace{4mm}
+{\color{blue}\normalsize CIC-IDS2017}\par
+\vfill
+{\color{red}\rule{.14\textwidth}{1.2mm}}\par
+\vspace{4mm}
+\begin{columns}[T,onlytextwidth]
+\column{.5\textwidth}{\small\color{gray}Học phần\\[-1mm]\color{navy}\bfseries Quản trị dữ liệu \& trực quan hóa}
+\column{.5\textwidth}\raggedleft{\small\color{gray}Ngày báo cáo\\[-1mm]\color{navy}\bfseries 8/11/2026}
+\end{columns}
+\vspace{5mm}
+\end{frame}
+% 2. 60--75 giây
+\begin{frame}{Bài toán lựa chọn}
+\heading{Người dùng: người phân tích lưu lượng mạng}
+Nhiều bản ghi kết nối khiến việc tìm nguồn gốc một thay đổi trở nên khó khăn.\par
+\vspace{5mm}
+{\smalltable
+\begin{tabularx}{\linewidth}{@{}Y Y@{}}\toprule
+\textbf{Câu hỏi thực tế}&\textbf{Hệ thống hỗ trợ}\\\midrule
+Lưu lượng thay đổi vào lúc nào?&Biểu đồ theo thời gian, chọn ngày và giờ.\\
+Những kết nối nào liên quan?&Lọc theo IP, cổng, giao thức và nhãn.\\
+Hành vi đó có đáng nghi không?&Khám phá đặc trưng và mở chi tiết flow.\\
+Model phát hiện tốt đến đâu?&Đối chiếu phát hiện đúng, bỏ sót và báo nhầm.\\\bottomrule
+\end{tabularx}}
+\takeaway{Mục tiêu: giúp người dùng thu hẹp phạm vi và kiểm tra giả thuyết bằng dữ liệu.}
+\note{Ví dụ xuyên suốt: thấy traffic tăng, chưa thể biết là truyền tải bình thường hay tấn công. Nhóm xây hệ thống để đi từ số tổng tới các kết nối có liên quan.}
+\end{frame}
+
+% 3. 75--90 giây
+\begin{frame}{Dữ liệu đầu vào}
+\begin{itemize}\setlength\itemsep{1.5mm}
+\item CIC-IDS2017 TrafficLabelling, dữ liệu lịch sử qua 5 ngày thu thập.
+\item \textbf{Flow}: bản ghi thống kê trao đổi mạng, không phải một packet.
+\item Có thời gian, hai đầu kết nối, đặc trưng truyền tải và nhãn.
+\end{itemize}
+\vspace{2mm}
+{\footnotesize\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{@{}l l l r Y@{}}\toprule
+\textbf{Thời điểm}&\textbf{IP nguồn}&\textbf{IP đích}&\textbf{Cổng}&\textbf{Nhãn}\\\midrule
+03/07 08:55&8.254.250.126&192.168.10.5&49188&Benign\\
+07/07 13:05&172.16.0.1&192.168.10.50&80&PortScan\\
+07/07 15:56&172.16.0.1&192.168.10.50&80&DDoS\\\bottomrule
+\end{tabularx}}
+\takeaway{Cùng IP và cổng vẫn có thể có hành vi khác nhau; cần xem thêm đặc trưng flow.}
+\note{Chỉ giải thích một dòng. IP cho biết hai đầu, cổng gợi ý dịch vụ. Ngoài bảng còn có duration, packet và byte. Các dòng là ví dụ thật, không đại diện cho phân bố chung.}
+\end{frame}
+
+% 4. 60 giây
+\begin{frame}{Data contract và chuẩn hóa dữ liệu có kiểm soát}
+{\smalltable
+\begin{tabularx}{\linewidth}{@{}Y Y Y@{}}\toprule
+\textbf{Vấn đề đầu vào}&\textbf{Xử lý}&\textbf{Tác dụng}\\\midrule
+Dòng rỗng, bản ghi trùng&Loại bỏ theo quy tắc cleaning&Tránh đếm thừa và sai lệch thống kê.\\
+Tên cột và kiểu dữ liệu&Snake\_case; kiểu số, thời gian, nhãn theo schema&Các module đọc cùng cấu trúc và ý nghĩa.\\
+Timestamp thiếu AM/PM&Hiệu chỉnh từng file; giữ giờ dataset&Phân tích đúng thời điểm và khung thu thập.\\
+Inf, missing và sentinel&Inf thành missing; ghi log giá trị được giữ&Kiểm soát chất lượng và truy lại xử lý.\\\bottomrule
+\end{tabularx}}
+\vspace{3mm}
+\heading{Đầu ra dùng chung}
+\textbf{Data contract}: quy định schema, đơn vị và cách diễn giải dữ liệu.\par
+\textbf{Parquet}: dữ liệu chuẩn; \textbf{data dictionary}: ý nghĩa cột; \textbf{cleaning log}: thay đổi trước/sau xử lý.
+\takeaway{Thống nhất quy ước để database, EDA, ML và dashboard sử dụng dữ liệu nhất quán.}
+\note{Không đọc số lượng lỗi. Giải thích tác động của xử lý tới biểu đồ. Dữ liệu ML có bước loại trùng thêm theo feature và nhãn, nên phạm vi ML khác traffic.}
+\end{frame}
+
+% 5. 90 giây
+\begin{frame}{Kiến trúc: EDA dùng PostgreSQL và dữ liệu cấp flow}
+\centering
+\begin{tikzpicture}[
+  x=1cm,y=1cm,
+  box/.style={draw=navy!55,rounded corners=3pt,fill=navy!4,
+    text width=21mm,minimum height=9mm,align=center,inner sep=1mm,font=\scriptsize\bfseries},
+  outputbox/.style={box,draw=teal,fill=teal!7},
+  arr/.style={-{Stealth[length=1.7mm]},line width=.7pt,navy},
+  hint/.style={font=\tiny,align=center,text=muted}]
+% Tầng 1: pipeline dữ liệu, hoàn toàn theo chiều ngang.
+\node[box] (raw) at (0,0) {8 CSV nguồn};
+\node[box] (prep) at (3.15,0) {Verify / Profile\\Clean + log};
+\node[outputbox] (data) at (6.3,0) {Parquet chuẩn};
+\node[box] (db) at (9.45,0) {PostgreSQL\\9 materialized views};
+\draw[arr] (raw.east)--(prep.west);
+\draw[arr] (prep.east)--(data.west);
+\draw[arr] (data.east)--(db.west);
+% Tầng 2: hai nhánh song song từ Parquet và PostgreSQL.
+\node[box] (ml) at (6.3,-1.48) {ML offline\\Pipeline, split};
+\node[box] (eda) at (9.45,-1.48) {EDA\\SQL + phân tích flow};
+\draw[arr] (data.south)--(ml.north);
+\draw[arr] (db.south)--(eda.north);
+% Tầng 3: artifact ML -> API -> dashboard, không đường nào giao nhau.
+\node[box] (artifact) at (3.15,-3.02) {Registry\\Metric, recall CSV};
+\node[outputbox] (api) at (6.3,-3.02) {Python HTTP API\\Parquet + artifact ML};
+\node[outputbox] (ui) at (9.45,-3.02) {Dashboard\\HTML / CSS / JS};
+\draw[arr] (ml.south)--(api.north);
+\draw[arr] (artifact.east)--(api.west);
+\draw[arr] (api.east)--(ui.west);
+% Artifact là kết quả huấn luyện ML: dùng ký hiệu chú thích thay đường chéo.
+\draw[arr] (ml.west) -| (artifact.north);
+\end{tikzpicture}
+\vspace{1mm}
+\par\begin{minipage}{.94\linewidth}
+{\footnotesize\bfseries EDA dùng PostgreSQL để tổng hợp và Parquet để xem flow chi tiết.\\
+Dashboard đọc dữ liệu Parquet và kết quả ML thông qua API.}\par
+\vspace{1mm}
+
+\end{minipage}
+\note{Đi theo luồng dữ liệu: CSV -> cleaning -> Parquet. PostgreSQL cung cấp các view phục vụ EDA, dữ liệu flow chi tiết vẫn lấy từ Parquet. ML huấn luyện offline và ghi artifact. API đọc Parquet và artifact cho dashboard. Sơ đồ lược giản để không có mũi tên giao nhau.}
+\end{frame}
+
+% 6. 60 giây
+\begin{frame}{Kỹ thuật quản trị dữ liệu và tầng truy vấn EDA}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\heading{Ingestion có kiểm soát}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{Arrow batch}: đọc từng phần, giới hạn bộ nhớ import.
+\item \textbf{SHA-256 + UNIQUE}: chống nạp lại cùng bản ghi.
+\item \textbf{Transaction}: rollback toàn lần import khi batch lỗi.
+\end{itemize}
+\column{.48\textwidth}
+\heading{Query layer cho EDA}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{Time bucketing}: phút, giờ, ngày qua materialized view.
+\item \textbf{Dimension + cube}: protocol, IP, port, giờ kết hợp nhãn.
+\item \textbf{Conservation checks}: tổng flow, packet, byte khớp bảng gốc.
+\end{itemize}
+\end{columns}
+\vspace{2mm}
+{\small\textbf{Luồng thực tế:} SQL view, Python query function, DataFrame, biểu đồ EDA.}
+\takeaway{Tổng hợp giảm dữ liệu phải truyền; đọc flow chi tiết khi cần phân tích sâu.}
+\note{Tách batch xử lý và transaction: không phải mỗi batch commit riêng. View lưu kết quả tính sẵn, chưa có benchmark thì không khẳng định nhanh hơn bao nhiêu lần. Query layer hỗ trợ lọc và giới hạn. Với distinct IP không cộng số distinct của từng giờ. Validator kiểm tra tổng, chưa chứng minh từng bucket hay percentile đúng.}
+\end{frame}
+
+% 7. 60 giây
+\begin{frame}{EDA 1: mất cân bằng lớp cần thang log và metric phù hợp}
+\begin{columns}[c,onlytextwidth]
+\column{.70\textwidth}
+\centering\IfFileExists{figures/f1_1_class_distribution.png}{\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{f1_1_class_distribution.png}}{\fbox{\parbox[c][3.55cm][c]{.88\linewidth}{\centering\footnotesize Thiếu ảnh biểu đồ: \texttt{f1\_1\_class\_distribution.png}\ Bổ sung vào thư mục figures/ trong Prism.}}}
+\column{.28\textwidth}
+{\small
+\heading{Kỹ thuật}
+Bar ngang, trục log để thấy cả lớp hiếm.
+\vspace{3mm}
+\heading{Quan sát}
+Benign áp đảo; các lớp attack chênh lệch lớn.
+\vspace{3mm}
+\heading{Từ đó}
+Dùng recall, FPR và đánh giá từng lớp.
+}
+\end{columns}
+\takeaway{Accuracy cao vẫn có thể đi cùng việc bỏ sót các loại tấn công hiếm.}
+\note{Giải thích log: các khoảng trên trục thể hiện bậc độ lớn, không tăng tuyến tính. Chỉ vào benign và hai lớp hiếm để cho thấy khác biệt. Không đọc hết 15 nhãn. Việc class weighting và metric theo lớp xuất phát từ quan sát dữ liệu này.}
+\end{frame}
+
+% 8. 75--90 giây
+\begin{frame}{EDA 2: lịch thu thập gắn loại tấn công với từng ngày}
+\begin{columns}[c,onlytextwidth]
+\column{.72\textwidth}
+\centering\IfFileExists{figures/f1_3_family_by_day.png}{\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{f1_3_family_by_day.png}}{\fbox{\parbox[c][3.55cm][c]{.88\linewidth}{\centering\footnotesize Thiếu ảnh biểu đồ: \texttt{f1\_3\_family\_by\_day.png}\ Bổ sung vào thư mục figures/ trong Prism.}}}
+\column{.26\textwidth}
+{\small
+\heading{Kỹ thuật}
+Nhóm ngày và họ attack; heatmap với màu theo log.
+\vspace{3mm}
+\heading{Quan sát}
+Các kịch bản tập trung ở những ngày khác nhau.
+\vspace{3mm}
+\heading{Từ đó}
+Cần đánh giá model trên các ngày khác train.
+}
+\end{columns}
+\takeaway{Lịch thu thập ảnh hưởng phân bố nhãn; metadata thời gian không dùng làm feature dự đoán.}
+\note{Hàng là ngày, cột là họ tấn công. Hình này do Task 1 đọc Parquet, không gán sai nguồn PostgreSQL. Task 2 dùng view phút/giờ/ngày khi phân tích xu hướng chi tiết. Không coi timestamp làm lối tắt phân loại. Chênh lệch split chưa đủ chứng minh leakage.}
+\end{frame}
+
+% 9. 75 giây
+\begin{frame}{EDA 3: ngưỡng volume chủ yếu bắt các đợt tấn công ồ ạt}
+\begin{columns}[c,onlytextwidth]
+\column{.72\textwidth}
+\centering\IfFileExists{figures/f2_8_volume_detection.png}{\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{f2_8_volume_detection.png}}{\fbox{\parbox[c][3.55cm][c]{.88\linewidth}{\centering\footnotesize Thiếu ảnh biểu đồ: \texttt{f2\_8\_volume\_detection.png}\ Bổ sung vào thư mục figures/ trong Prism.}}}
+\column{.26\textwidth}
+{\small
+\heading{Kỹ thuật}
+Lấy đỉnh flow/phút của ngày benign làm ngưỡng.
+\vspace{3mm}
+\heading{Quan sát}
+DDoS, Hulk dễ lộ; nhiều loại attack không vượt ngưỡng.
+\vspace{3mm}
+\heading{Từ đó}
+Bổ sung đặc trưng flow, không chỉ đếm volume.
+}
+\end{columns}
+\takeaway{Baseline theo volume phát hiện khoảng 10\% phút có attack trong thử nghiệm EDA.}
+\note{Ngưỡng là 3.768 flow/phút. Các thanh biểu thị tỷ lệ phút có loại attack mà tổng flow vượt ngưỡng, các loại có thể trùng phút. Đây là thử nghiệm khám phá, không phải detector kiểm chứng độc lập. Không so trực tiếp 10 phần trăm theo phút với recall theo flow của ML.}
+\end{frame}
+
+% Bổ sung: 60 giây, nối EDA với feature engineering
+\begin{frame}{EDA 4: trung vị và P95 bộc lộ khác biệt duration}
+\begin{columns}[c,onlytextwidth]
+\column{.72\textwidth}
+\centering\IfFileExists{figures/f2_11_duration_ranges.png}{\includegraphics[width=\linewidth,height=4.2cm,keepaspectratio]{f2_11_duration_ranges.png}}{\fbox{\parbox[c][3.55cm][c]{.88\linewidth}{\centering\footnotesize Thiếu ảnh biểu đồ: \texttt{f2\_11\_duration\_ranges.png}\ Bổ sung vào thư mục figures/ trong Prism.}}}
+\column{.26\textwidth}
+{\small
+\heading{Kỹ thuật}
+Trục log; chấm là median, cuối đường là P95.
+\vspace{3mm}
+\heading{Quan sát}
+PortScan thường ngắn; một số DoS kéo dài gần timeout.
+\vspace{3mm}
+\heading{Từ đó}
+Dùng thống kê robust và feature hành vi cho ML.
+}
+\end{columns}
+\takeaway{Median mô tả mức điển hình, P95 cho thấy đuôi phân bố mà trung bình có thể che khuất.}
+\note{Duration tính bằng microsecond. Các lớp có dải khác nhau nhưng vẫn chồng lấn, không đủ tạo quy tắc tuyệt đối. Dấu vết công cụ và timeout có thể đặc thù testbed. SQL views có median/P95 ở grain thời gian, chưa có percentile theo nhãn nên biểu đồ này đọc Parquet.}
+\end{frame}
+
+% 10. 75--90 giây
+\begin{frame}{Baseline ML: phát hiện tấn công và đánh đổi báo nhầm}
+\begin{columns}[T,onlytextwidth]
+\column{.47\textwidth}
+\heading{Pipeline đặc trưng}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{Median imputation}: điền missing từ dữ liệu train.
+\item \textbf{Log1p}: giảm độ lệch của feature; scaling cho mô hình tuyến tính.
+\item \textbf{Class weighting}: cân bằng đóng góp của các lớp khi fit.
+\end{itemize}
+\column{.49\textwidth}
+\heading{Protocol đánh giá}
+\begin{itemize}\setlength\itemsep{2mm}
+\item \textbf{Group split theo Flow ID}: tách nhóm giữa train và test.
+\item \textbf{Cross-day}: kiểm tra trên các ngày khác train.
+\item \textbf{Validation + gap 5 phút}: chọn ngưỡng theo FPR, cố định trước test.
+\end{itemize}
+\end{columns}
+\vspace{2mm}
+{\small\textbf{Kết quả bước đầu:} RF recall khoảng 87\%, FPR 4,9\%; CatBoost recall 64\%, FPR 1,7\% trên test theo ngày.}
+\takeaway{Thiết kế phép đo quan trọng như lựa chọn model; recall tổng vẫn che điểm mù Bot.}
+\note{Median dùng để điền thiếu, log giảm độ lệch, scaling cân thang đo. Group split hạn chế nhóm flow chung hai tập, chưa loại mọi leakage. Chọn ngưỡng trên validation, không tối ưu theo test. RF còn bỏ sót Bot; cần phân tích từng lớp và cùng ngân sách FPR.}
+\end{frame}
+
+% 11. 60--75 giây
+\begin{frame}{Dashboard hỗ trợ khám phá từ tổng quan đến flow}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\heading{Các màn hình hiện có}
+\begin{itemize}\setlength\itemsep{2.5mm}
+\item Tổng quan và lưu lượng theo thời gian.
+\item Tấn công và kết nối IP.
+\item Đánh giá model và chất lượng dữ liệu.
+\end{itemize}
+\column{.48\textwidth}
+\heading{Một luồng sử dụng}
+\begin{enumerate}\setlength\itemsep{2.5mm}
+\item Chọn ngày/giờ đáng chú ý.
+\item Lọc nhãn, giao thức hoặc IP.
+\item Xem thống kê và mở chi tiết flow.
+\item Xuất báo cáo theo phạm vi đang xem.
+\end{enumerate}
+\end{columns}
+\vspace{3mm}
+\heading{Tiến độ tích hợp}
+\textbf{Brush-and-filter}, bộ lọc liên kết và details-on-demand; \textbf{LRU cache} các phạm vi truy vấn gần đây.
+\takeaway{Tab model có tập đánh giá riêng, độc lập với bộ lọc lưu lượng.}
+\note{Giải thích linked views: chọn thời gian hoặc IP làm các biểu đồ cùng đổi phạm vi. Details-on-demand mở bản ghi khi cần. Backend dùng LRU cache tối đa 12 phạm vi analytics để tái sử dụng kết quả truy vấn. Chưa có benchmark latency. Nếu demo, chỉ chọn một ngày, một IP rồi mở flow.}
+\end{frame}
+
+% 12. 60 giây
+\begin{frame}{Tiến độ hiện tại và công việc tiếp theo}
+{\small
+\renewcommand{\arraystretch}{1.35}
+\color{black}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{25mm}
+  >{\raggedright\arraybackslash}p{\dimexpr(\linewidth-25mm-4\tabcolsep)/2\relax}
+  >{\raggedright\arraybackslash}p{\dimexpr(\linewidth-25mm-4\tabcolsep)/2\relax}@{}}
+\toprule
+\textbf{Hạng mục}&\textbf{Đã triển khai}&\textbf{Tiếp theo}\\\midrule
+Dữ liệu&Pipeline, data contract, log.&Rà soát trường hợp bất thường.\\
+Database&Query layer đã phục vụ EDA.&Đo hiệu năng, kiểm tra bucket.\\
+EDA và ML&Biểu đồ, insight, baseline mới.&Phân tích lớp bỏ sót và validation.\\
+Dashboard&Bộ lọc, chi tiết flow, model.&Kiểm tra UI, export và demo.\\\bottomrule
+\end{tabular}\par}
+\vspace{3mm}
+\heading{Trọng tâm giai đoạn tiếp theo}
+Kiểm chứng kết quả, hoàn thiện tích hợp và diễn giải rõ giới hạn hệ thống.
+\takeaway{Mong nhận góp ý về phạm vi phân tích và cách đánh giá theo thời gian.}
+\note{Kết thúc: nhóm đã có các thành phần và đầu ra cụ thể. Không khẳng định hoàn thành 100 phần trăm. Không tự đặt lịch hoặc phân công chưa được thống nhất. Cảm ơn thầy và mời góp ý.}
+\end{frame}
+\end{document}
