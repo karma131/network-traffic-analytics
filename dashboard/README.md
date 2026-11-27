@@ -1,8 +1,15 @@
-# FlowLens — dashboard local theo thiết kế Stitch
+# FlowLens SOC — console giám sát an ninh mạng (dữ liệu lịch sử)
 
-Giao diện 6 màn hình, dùng bộ màu và bố cục của ZIP prototype. Nội dung minh họa
-trong prototype đã thay bằng Parquet và kết quả đánh giá có sẵn trong repo.
-Không cần PostgreSQL, file model `.joblib`, npm, Tailwind CDN hoặc Internet lúc demo.
+Giao diện tối kiểu SOC, thanh điều hướng bên trái, 7 màn hình. Dữ liệu là CIC-IDS2017 có nhãn,
+phát lại như một luồng cảnh báo; đây không phải giám sát thời gian thực.
+Không cần PostgreSQL, file model `.joblib`, npm hoặc Internet lúc demo.
+
+**Lớp SOC.** `soc.py` gom các flow có nhãn tấn công thành *incident* (cùng nhãn và IP nguồn, nghỉ quá
+15 phút thì tách; 27 incident trên toàn bộ dữ liệu). Mỗi incident có mức độ (Critical/High/Medium/Low),
+chiến thuật và kỹ thuật MITRE ATT&CK, vai trò tài sản và quy trình xử lý đề xuất. Mức độ lấy theo loại
+tấn công, tăng một bậc khi từ 50.000 flow và giảm một bậc khi dưới 10 flow; ATT&CK và quy trình do nhóm gán
+theo luật trong `soc.py`, không phải đầu ra mô hình. Trạng thái, checklist và ghi chú của analyst lưu
+trong `localStorage` của trình duyệt.
 
 ## Khởi động
 
@@ -30,17 +37,18 @@ Mở trực tiếp `index.html` bằng `file://` không kết nối được API
 
 | Màn hình | Tương tác và nội dung |
 |---|---|
-| Tổng quan | KPI, biểu đồ theo thời gian, donut nhãn, top attack và IP đích; chọn nhãn/IP để lọc |
-| Lưu lượng | Flow/Packets/Bytes; tổng hợp phút/giờ/ngày; heatmap chọn giờ; protocol và forward/backward bytes |
-| Phân tích tấn công | Chọn nhãn, phân bố theo ngày, top IP/port; bảng flow thật, sắp xếp, phân trang và mở chi tiết |
-| Kết nối IP | Top 10/20/50 cặp có hướng; chọn node/cạnh, kéo nền, zoom; chuyển sang flow của cặp IP |
-| Đánh giá mô hình | Chọn 6 model, so sánh random/time split; recall từng nhãn, confusion matrix và bảng metric |
-| Chất lượng dữ liệu | Pipeline, số liệu trước/sau cleaning và chọn từng vấn đề để xem giải thích |
+| Command Center | KPI incident theo mức độ, lưu lượng, dòng thời gian incident, luồng cảnh báo phát lại, kill chain ATT&CK, nguồn/đích hàng đầu, tình trạng phát hiện |
+| Alert Queue | Hàng đợi incident: lọc mức độ/trạng thái, sắp xếp, ngăn chi tiết với ATT&CK, biểu đồ theo phút, quy trình, ghi chú; chuyển sang Threat Hunting đúng flow của incident |
+| Network Traffic | Flow/Packets/Bytes; tổng hợp phút/giờ/ngày; heatmap chọn giờ; protocol và forward/backward bytes |
+| Threat Hunting | Chọn nhãn, phân bố theo ngày, top IP/port; bảng flow thật, sắp xếp, phân trang và mở chi tiết |
+| Asset Graph | Top 10/20/50 cặp có hướng; chọn node/cạnh, kéo nền, zoom; chuyển sang flow của cặp IP |
+| Detection Engineering | Chọn 6 model, so sánh random/time split; recall từng nhãn, confusion matrix và bảng metric |
+| Data Health | Pipeline, số liệu trước/sau cleaning và chọn từng vấn đề để xem giải thích |
 
 Các bộ lọc ngày, protocol, nhãn, IP và cửa sổ thời gian áp dụng đồng thời.
 Top IP và số IP duy nhất được tính lại trực tiếp từ flow trong phạm vi đó;
 không cộng các số đếm distinct từ các giờ.
-Tab model và quality độc lập với bộ lọc flow; thanh bộ lọc được vô hiệu hóa và ghi rõ phạm vi.
+Command Center và Alert Queue dùng ngày, cửa sổ thời gian, nhãn và IP (bỏ qua protocol). Tab model và quality độc lập với bộ lọc flow; thanh bộ lọc được vô hiệu hóa và ghi rõ phạm vi.
 
 Nút **Xuất CSV** xuất CSV theo bộ lọc: nhãn ở các trang tổng quan/tấn công,
 timeline theo giờ ở trang lưu lượng, các cặp hiển thị ở trang kết nối IP,
@@ -50,13 +58,14 @@ Các ghi chú kỹ thuật được thu gọn; mở “Về dữ liệu” khi c
 
 ## Kịch bản demo khoảng 5 phút
 
-1. **Tổng quan:** 2.830.540 flow, 19,70% attack. Chọn 05/07 rồi quay về toàn bộ 5 ngày.
-2. **Lưu lượng:** chọn một ô heatmap, quan sát cửa sổ lọc và mở flow chi tiết.
+1. **Command Center:** 27 incident (6 Critical, 12 High), mức đe dọa CRITICAL. Bấm ▶ ở Luồng cảnh báo để phát lại theo thời gian; chọn 05/07 để xem ngày DoS.
+2. **Alert Queue:** mở INC-0006 (DoS Hulk, 231.072 flow), đổi trạng thái sang Đang điều tra, tick quy trình, chọn “Điều tra flow gốc”.
+3. **Network Traffic:** chọn một ô heatmap, quan sát cửa sổ lọc và mở flow chi tiết.
    Xóa chip cửa sổ để quay lại. Kéo trên biểu đồ cũng tạo bộ lọc thời gian.
-3. **Tấn công:** chọn PortScan, xem 158.930 flow; đổi sang TCP và xem cổng đích.
-4. **Kết nối IP:** đặt lại bộ lọc, chọn node/cạnh, chọn “Xem flow liên quan”.
-5. **Mô hình:** so sánh Random Forest random/time; recall giảm từ 99,65% xuống khoảng 87,29%.
-6. **Chất lượng:** chọn vấn đề timestamp và missing để giải thích nguồn gốc dữ liệu.
+4. **Threat Hunting:** chọn PortScan, xem 158.930 flow; đổi sang TCP và xem cổng đích.
+5. **Asset Graph:** đặt lại bộ lọc, chọn node/cạnh, chọn “Xem flow liên quan”.
+6. **Detection Engineering:** so sánh Random Forest random/time; recall giảm từ 99,65% xuống khoảng 87,29%.
+7. **Data Health:** chọn vấn đề timestamp và missing để giải thích nguồn gốc dữ liệu.
 
 ## Nguồn và giới hạn
 

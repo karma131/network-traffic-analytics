@@ -12,6 +12,11 @@ import threading
 from urllib.parse import parse_qs, urlparse
 import pandas as pd
 
+try:
+    from . import soc
+except ImportError:  # started as `python dashboard/server.py`
+    import soc
+
 ROOT = Path(__file__).resolve().parents[1]
 WEB = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data/processed/clean_cicids2017.parquet"
@@ -91,6 +96,8 @@ class Store:
         self.model_recall = model_csv("per_attack_recall.csv")
         self.model_splits = model_csv("split_summary.csv")
         self.bounds = df.groupby("day", observed=True).timestamp.agg(["min", "max"])
+        self.incidents = soc.build_incidents(df, self.names)
+        self.incident_index = {i["id"]: i for i in self.incidents}
         LOG.info("Ready: %s flows", f"{len(df):,}")
 
     def scope(self, f):
@@ -154,6 +161,28 @@ class Store:
         part.insert(0, "record_id", part.index)
         return dict(total=len(df), page=page, pages=pages, size=size, items=records(part))
 
+    def incident_list(self, f):
+        items = [i for i in self.incidents if soc.in_scope(i, f)]
+        counts = {s: sum(i["severity"] == s for i in items) for s in soc.SEVERITIES}
+        return dict(items=items, total=len(items), all_total=len(self.incidents), severity=counts,
+                    gap_minutes=soc.GAP_MINUTES, assets=soc.ASSETS)
+
+    def incident_detail(self, incident_id):
+        incident = self.incident_index.get(incident_id)
+        if incident is None:
+            raise KeyError("Không tìm thấy incident")
+        end = pd.Timestamp(incident["last_seen"]) + pd.Timedelta(seconds=1)
+        f = Filters(start=incident["first_seen"][:10], end=incident["last_seen"][:10], label=incident["label"],
+                    source=incident["source_ip"], after=incident["first_seen"], before=end.isoformat())
+        part = self.scope(f)
+        chart = part.groupby(part.timestamp.dt.floor("min")).agg(flows=("bytes", "size"), bytes=("bytes", "sum"))
+        chart = chart.reindex(pd.date_range(chart.index.min(), chart.index.max(), freq="min"), fill_value=0)
+        chart.index.name = "timestamp"
+        protocols = part.groupby("protocol").size().sort_values(ascending=False)
+        return dict(incident=incident, timeline=records(chart.reset_index()), flow_count=len(part),
+                    protocols=[dict(protocol=int(k), flows=int(v)) for k, v in protocols.items()],
+                    filter=dict(source=f.source, label=f.label, start=f.start, end=f.end, after=f.after, before=f.before))
+
     def model_payload(self):
         confusion = [dict(split=r["split"], model=r["display_name"],
                           **{k: int(r[k]) for k in ("tp", "fp", "fn", "tn")})
@@ -186,11 +215,15 @@ def create_handler(store):
                     with store.lock:
                         if parsed.path == "/api/meta":
                             return self.json(dict(rows=len(store.df), columns=89, labels=store.labels, names=store.names, days=sorted(store.df.day.unique().tolist())))
+                        if parsed.path == "/api/incident":
+                            return self.json(store.incident_detail(query.get("id", [""])[0]))
                         if parsed.path == "/api/models":
                             return self.json(store.model_payload())
                         if parsed.path == "/api/quality":
                             return self.json(dict(cleaning=store.cleaning, profile=store.quality))
                         f = Filters.parse(query, store.labels)
+                        if parsed.path == "/api/incidents":
+                            return self.json(store.incident_list(f))
                         if parsed.path == "/api/analytics":
                             grain = query.get("grain", ["hour"])[0]
                             if grain not in GRAINS:
@@ -218,7 +251,7 @@ def create_handler(store):
                             self.end_headers()
                             return self.wfile.write(body)
                         return self.json({"error": "Endpoint không tồn tại"}, 404)
-                if parsed.path not in {"/", "/index.html", "/app.js", "/styles.css", "/favicon.svg"} and not parsed.path.startswith("/fonts/"):
+                if parsed.path not in {"/", "/index.html", "/app.js", "/styles.css", "/favicon.svg", "/soc.js", "/soc.css"} and not parsed.path.startswith("/fonts/"):
                     return self.send_error(404)
                 return super().do_GET()
             except (ValueError, TypeError, KeyError) as exc:
