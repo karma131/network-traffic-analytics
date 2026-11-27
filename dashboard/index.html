@@ -1,17 +1,44 @@
 <!doctype html>
 <html lang="vi"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="FlowLens — Phân tích tương tác dữ liệu lưu lượng mạng lịch sử CIC-IDS2017.">
-<title>FlowLens · Network Analytics</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=workspace-4"><script defer src="app.js?v=workspace-4"></script>
+<meta name="color-scheme" content="dark">
+<meta name="description" content="FlowLens SOC — Trung tâm giám sát an ninh mạng trên dữ liệu lịch sử CIC-IDS2017.">
+<title>FlowLens SOC</title><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="styles.css?v=soc-1"><link rel="stylesheet" href="soc.css?v=soc-1"><script defer src="app.js?v=soc-1"></script><script defer src="soc.js?v=soc-1"></script>
 </head><body>
 <a class="skip-link" href="#main">Đến nội dung chính</a>
+<div class="shell">
+<aside class="rail" aria-label="Điều hướng chính">
+<a class="brand" href="#overview"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 7v9m0 0-9 8m9-8 9 8M7 9l9 7 9-7"/><circle cx="16" cy="5" r="3"/><circle cx="5" cy="7" r="3"/><circle cx="27" cy="7" r="3"/><circle cx="16" cy="16" r="4"/><circle cx="5" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></svg></span><span>FlowLens<small>SOC CONSOLE</small></span></a>
+<nav class="tabs" aria-label="Màn hình">
+<div class="rail-group">GIÁM SÁT</div>
+<a href="#overview" data-view="overview"><i aria-hidden="true">◎</i>Command Center</a>
+<a href="#incidents" data-view="incidents"><i aria-hidden="true">⚑</i>Alert Queue<b id="rail-open" class="rail-badge" hidden>0</b></a>
+<div class="rail-group">ĐIỀU TRA</div>
+<a href="#attacks" data-view="attacks"><i aria-hidden="true">⌕</i>Threat Hunting</a>
+<a href="#traffic" data-view="traffic"><i aria-hidden="true">≋</i>Network Traffic</a>
+<a href="#network" data-view="network"><i aria-hidden="true">⌘</i>Asset Graph</a>
+<div class="rail-group">HỆ THỐNG</div>
+<a href="#models" data-view="models"><i aria-hidden="true">◈</i>Detection Engineering</a>
+<a href="#quality" data-view="quality"><i aria-hidden="true">▤</i>Data Health</a>
+</nav>
+<div class="rail-foot"><span class="replay-dot"></span><div><strong>Historical replay</strong><small>CIC-IDS2017 · 03–07/07/2017</small></div></div>
+</aside>
+<div class="workspace">
 <header class="app-header">
-<div class="command-bar"><a class="brand" href="#overview"><span class="brand-symbol" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 7v9m0 0-9 8m9-8 9 8M7 9l9 7 9-7"/><circle cx="16" cy="5" r="3"/><circle cx="5" cy="7" r="3"/><circle cx="27" cy="7" r="3"/><circle cx="16" cy="16" r="4"/><circle cx="5" cy="26" r="3"/><circle cx="27" cy="26" r="3"/></svg></span>FlowLens</a><span class="header-separator"></span><span class="dataset-badge">▤ CIC-IDS2017 <span>Network Analytics</span></span><div class="command-actions"><button id="export" class="button primary"><span aria-hidden="true">↓</span> Xuất CSV</button><span class="avatar" aria-label="Không gian nghiên cứu">NA</span></div></div>
-<nav class="tabs" aria-label="Màn hình phân tích"><a href="#overview" data-view="overview">Tổng quan</a><a href="#traffic" data-view="traffic">Lưu lượng</a><a href="#attacks" data-view="attacks">Phân tích tấn công</a><a href="#network" data-view="network">Kết nối IP</a><a href="#models" data-view="models">Đánh giá mô hình</a><a href="#quality" data-view="quality">Chất lượng dữ liệu</a></nav>
-<section class="filter-bar" aria-label="Bộ lọc dữ liệu"><form id="filters"><fieldset id="data-filters"><legend class="sr-only">Lọc dữ liệu flow</legend><div class="filter-input date-input"><span aria-hidden="true">▦</span><input id="start" type="date" value="2017-07-03" min="2017-07-03" max="2017-07-07" aria-label="Ngày bắt đầu"><span>→</span><input id="end" type="date" value="2017-07-07" min="2017-07-03" max="2017-07-07" aria-label="Ngày kết thúc"></div><label class="filter-input"><span>Giao thức:</span><select id="protocol"><option value="all">Tất cả</option><option value="6">TCP</option><option value="17">UDP</option><option value="0">Unknown (0)</option></select></label><label class="filter-input"><span>Nhãn:</span><select id="label"><option value="all">Tất cả</option><option value="benign">Benign</option><option value="attack">Attack · tất cả</option></select></label><label class="filter-input search"><span aria-hidden="true">⌕</span><input id="ip" type="search" placeholder="Tra cứu IP (192.168.10.x)…" aria-label="Tìm IP nguồn hoặc đích" maxlength="64"></label><button class="button soft reset" id="reset" type="button">↻ Đặt lại bộ lọc</button></fieldset></form><div class="filter-state"><div id="chips"></div><span id="scope">Đang kết nối dữ liệu…</span></div></section>
+<div class="command-bar">
+<div class="sensor"><span class="sensor-label">NGUỒN DỮ LIỆU</span><strong>CIC-IDS2017</strong></div>
+<div class="sensor"><span class="sensor-label">GIỜ DATASET</span><strong id="hdr-clock" class="mono">—</strong></div>
+<div id="hdr-threat" class="threat threat-ok"><span>MỨC ĐE DỌA</span><strong>—</strong></div>
+<div id="hdr-sev" class="sev-pills" aria-label="Incident đang mở theo mức độ"></div>
+<div class="command-actions"><button id="export" class="button primary"><span aria-hidden="true">↓</span> Xuất CSV</button><span class="avatar" aria-label="Analyst Tier 1" title="Analyst Tier 1">T1</span></div>
+</div>
+<section class="filter-bar" aria-label="Bộ lọc dữ liệu"><form id="filters"><fieldset id="data-filters"><legend class="sr-only">Lọc dữ liệu</legend><div class="filter-input date-input"><span aria-hidden="true">▦</span><input id="start" type="date" value="2017-07-03" min="2017-07-03" max="2017-07-07" aria-label="Ngày bắt đầu"><span>→</span><input id="end" type="date" value="2017-07-07" min="2017-07-03" max="2017-07-07" aria-label="Ngày kết thúc"></div><label class="filter-input"><span>Giao thức:</span><select id="protocol"><option value="all">Tất cả</option><option value="6">TCP</option><option value="17">UDP</option><option value="0">Unknown (0)</option></select></label><label class="filter-input"><span>Nhãn:</span><select id="label"><option value="all">Tất cả</option><option value="benign">Benign</option><option value="attack">Attack · tất cả</option></select></label><label class="filter-input search"><span aria-hidden="true">⌕</span><input id="ip" type="search" placeholder="Tra cứu IP (192.168.10.x)…" aria-label="Tìm IP nguồn hoặc đích" maxlength="64"></label><button class="button soft reset" id="reset" type="button">↻ Đặt lại bộ lọc</button></fieldset></form><div class="filter-state"><div id="chips"></div><span id="scope">Đang kết nối dữ liệu…</span></div></section>
 </header>
-<main id="main" tabindex="-1"><div class="loading-state"><span class="spinner"></span><h1>Đang chuẩn bị không gian phân tích</h1><p>Đọc dữ liệu CIC-IDS2017…</p></div></main>
-<footer><span>FlowLens <b>·</b> Network Analytics</span><span>CIC-IDS2017 · Dữ liệu lịch sử</span></footer>
+<main id="main" tabindex="-1"><div class="loading-state"><span class="spinner"></span><h1>Đang chuẩn bị trung tâm giám sát</h1><p>Đọc dữ liệu CIC-IDS2017…</p></div></main>
+<footer><span>FlowLens <b>·</b> SOC Console</span><span>CIC-IDS2017 · Dữ liệu lịch sử có nhãn · Không phải giám sát thời gian thực</span></footer>
+</div>
+</div>
 <div id="tooltip" role="tooltip" hidden></div><div id="toast" role="status" hidden></div>
+<aside id="drawer" class="drawer" hidden aria-label="Chi tiết incident"><div class="drawer-scrim"></div><div id="drawer-panel" class="drawer-panel"></div></aside>
 <dialog id="detail-dialog" aria-labelledby="detail-title"><div class="dialog-header"><div><div class="eyebrow">FLOW INSPECTOR</div><h2 id="detail-title">Chi tiết flow</h2></div><button class="icon-button" id="close-detail" aria-label="Đóng chi tiết">×</button></div><div id="detail-content"></div></dialog>
 </body></html>

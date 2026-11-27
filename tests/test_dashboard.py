@@ -6,6 +6,7 @@ import unittest
 
 import pandas as pd
 
+from dashboard import soc
 from dashboard.server import COLUMNS, Filters, Store
 
 
@@ -101,6 +102,45 @@ class DashboardTests(unittest.TestCase):
                                        model["metrics"]["recall"])
                 self.assertTrue(any(r["split"] == model["split"] and model["display_name"] in r
                                     for r in payload["per_attack"]))
+
+    def test_incidents_split_on_idle_gap_and_score_severity(self):
+        data = self.store.incident_list(Filters())
+        self.assertEqual(data["total"], 2)
+        first, second = data["items"]
+        self.assertEqual((first["id"], second["id"]), ("INC-0001", "INC-0002"))
+        self.assertEqual((first["flows"], second["flows"]), (1, 1))
+        self.assertEqual(first["technique"], "T1046")
+        self.assertEqual(first["target_ip"], "192.168.10.50")
+        self.assertEqual(first["target_role"], "Web server (Ubuntu 16.04)")
+        # Base PortScan severity is medium; a single flow is noise, so it drops to low.
+        self.assertEqual(first["severity"], "low")
+        self.assertEqual(sum(data["severity"].values()), 2)
+        json.dumps(data, allow_nan=False)
+
+    def test_severity_rules_escalate_volume_and_keep_rare_critical(self):
+        self.assertEqual(soc.severity_for("HEARTBLEED", 11), "critical")
+        self.assertEqual(soc.severity_for("DOS_HULK", 231_072), "critical")
+        self.assertEqual(soc.severity_for("PORTSCAN", 158_930), "high")
+        self.assertEqual(soc.severity_for("DDOS", 3), "medium")
+        self.assertEqual(soc.severity_for("PORTSCAN", 365), "medium")
+        self.assertEqual(set(soc.RULES), {k for k in soc.PLAYBOOKS})
+
+    def test_incident_filters_follow_dates_window_label_and_ip(self):
+        self.assertEqual(self.store.incident_list(Filters(start="2017-07-03", end="2017-07-06"))["total"], 0)
+        self.assertEqual(self.store.incident_list(Filters(label="benign"))["total"], 0)
+        self.assertEqual(self.store.incident_list(Filters(label="PORTSCAN"))["total"], 2)
+        self.assertEqual(self.store.incident_list(Filters(ip="192.168.10.50"))["total"], 2)
+        self.assertEqual(self.store.incident_list(Filters(ip="10.9.9.9"))["total"], 0)
+        window = Filters(after="2017-07-07T13:50:00", before="2017-07-07T14:30:00")
+        self.assertEqual([i["id"] for i in self.store.incident_list(window)["items"]], ["INC-0002"])
+
+    def test_incident_detail_counts_match_flow_scope(self):
+        detail = self.store.incident_detail("INC-0001")
+        self.assertEqual(detail["flow_count"], 1)
+        self.assertEqual(sum(r["flows"] for r in detail["timeline"]), 1)
+        self.assertEqual(detail["protocols"], [{"protocol": 6, "flows": 1}])
+        with self.assertRaises(KeyError):
+            self.store.incident_detail("INC-9999")
 
 
 if __name__ == "__main__":
