@@ -1,6 +1,6 @@
 # FlowLens SOC — console giám sát an ninh mạng (dữ liệu lịch sử)
 
-Giao diện tối kiểu SOC, thanh điều hướng bên trái, 7 màn hình. Dữ liệu là CIC-IDS2017 có nhãn,
+Giao diện sáng nền trắng kiểu SOC, thanh điều hướng bên trái, 7 màn hình. Dữ liệu là CIC-IDS2017 có nhãn,
 phát lại như một luồng cảnh báo; đây không phải giám sát thời gian thực.
 Không cần PostgreSQL, file model `.joblib`, npm hoặc Internet lúc demo.
 

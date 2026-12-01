@@ -3,10 +3,10 @@
 'use strict';
 
 const SEV = {
-  critical: {label: 'Critical', color: '#ff4d6d', rank: 0},
-  high: {label: 'High', color: '#ff8a3d', rank: 1},
-  medium: {label: 'Medium', color: '#f5c542', rank: 2},
-  low: {label: 'Low', color: '#4cc3ff', rank: 3},
+  critical: {label: 'Critical', color: '#be123c', rank: 0},
+  high: {label: 'High', color: '#c2410c', rank: 1},
+  medium: {label: 'Medium', color: '#a16207', rank: 2},
+  low: {label: 'Low', color: '#0369a1', rank: 3},
 };
 const STATUS = {new: 'Mới', investigating: 'Đang điều tra', escalated: 'Đã nâng cấp', resolved: 'Đã xử lý', false_positive: 'Báo động giả'};
 const OPEN_STATUS = new Set(['new', 'investigating', 'escalated']);
@@ -91,7 +91,7 @@ function gantt(items) {
   };
   let svg = '';
   days.forEach((d, di) => {
-    svg += `<rect x="${L + di * dayW}" y="${T - 6}" width="${dayW}" height="${labels.length * row + 6}" fill="${di % 2 ? 'transparent' : '#ffffff06'}"/><text x="${L + di * dayW + dayW / 2}" y="${T - 12}" text-anchor="middle">${date(d)}</text>`;
+    svg += `<rect x="${L + di * dayW}" y="${T - 6}" width="${dayW}" height="${labels.length * row + 6}" fill="${di % 2 ? 'transparent' : '#2563eb06'}"/><text x="${L + di * dayW + dayW / 2}" y="${T - 12}" text-anchor="middle">${date(d)}</text>`;
     const s = span(d);
     if (s) for (let h = 0; h <= (s[1] - s[0]) / 3600000; h += 3) { const px = L + di * dayW + h * 3600000 / (s[1] - s[0]) * dayW; svg += `<line x1="${px}" x2="${px}" y1="${T - 6}" y2="${T + labels.length * row}" style="stroke:var(--line)" stroke-dasharray="2 4"/>`; }
   });
