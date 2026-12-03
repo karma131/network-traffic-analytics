@@ -1,6 +1,6 @@
 # Sườn báo cáo LaTeX
 
-`main.tex` chứa trang bìa, mục lục đã chốt, các đề mục trống và bảng phân công 7 thành viên. Chưa có nội dung báo cáo.
+`main.tex` chứa trang bìa, mục lục đã chốt, các đề mục trống và bảng phân công 7 thành viên. Phần 5 (Trực quan hóa dữ liệu) đã có nội dung; các phần còn lại chưa có nội dung báo cáo.
 
 ## Biên dịch
 

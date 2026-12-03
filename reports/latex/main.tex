@@ -13,7 +13,11 @@
 \usepackage{titlesec}
 \usepackage{fancyhdr}
 \usepackage{tocloft}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
 \usepackage{hyperref}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
 
 % ---------- Thông tin báo cáo ----------
 \newcommand{\tenhocphan}{Quản trị dữ liệu và trực quan hóa}
@@ -58,6 +62,9 @@
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.7em}{}
 \titlespacing*{\section}{0pt}{18pt}{10pt}
 \titlespacing*{\subsection}{0pt}{12pt}{6pt}
+% Đề mục \paragraph chạy liền vào đoạn văn; khoảng cách phía trên bằng khoảng cách giữa hai đoạn thường.
+\titleformat{\paragraph}[runin]{\normalfont\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{0pt}{0.6em}
 \renewcommand{\cfttoctitlefont}{\large\bfseries\color{headingblue}}
 \renewcommand{\cftaftertoctitle}{\hfill}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
@@ -127,6 +134,7 @@
 \subsection{Khảo sát dữ liệu}
 % Nội dung mục 2.2
 \subsection{Tiền xử lý dữ liệu}
+\label{sec:tien-xu-ly}
 % Nội dung mục 2.3
 \clearpage
 
@@ -136,6 +144,7 @@
 \subsection{Thiết kế cơ sở dữ liệu}
 % Nội dung mục 3.2
 \subsection{Lưu trữ và truy vấn dữ liệu}
+\label{sec:luu-tru}
 % Nội dung mục 3.3
 \subsection{Kiểm tra chất lượng và tính toàn vẹn}
 % Nội dung mục 3.4
@@ -147,18 +156,212 @@
 \subsection{Phương pháp mô hình hóa}
 % Nội dung mục 4.2
 \subsection{Thực nghiệm và đánh giá}
+\label{sec:thuc-nghiem}
 % Nội dung mục 4.3
 \clearpage
 
+% Ảnh chụp màn hình có viền mảnh để tách khỏi nền trang.
+\newcommand{\anhchup}[2][\linewidth]{\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.4pt}%
+  \fbox{\includegraphics[width=\dimexpr#1-0.8pt\relax]{#2}}}
+
 \section{Trực quan hóa dữ liệu}
+\label{sec:truc-quan}
+FlowLens là dashboard của nhóm, một ứng dụng web chạy cục bộ trên toàn bộ 2,830,540 flow đã làm sạch. Người phân tích dùng nó để đi từ tổng quan lưu lượng xuống từng flow, và từ một cảnh báo quay về dữ liệu gốc.
+
 \subsection{Yêu cầu và thiết kế}
-% Nội dung mục 5.1
+\label{sec:yeu-cau}
+Người dùng mục tiêu là quản trị viên mạng hoặc analyst tuyến đầu của một trung tâm vận hành an ninh (Security Operations Center, SOC). Họ có hàng triệu bản ghi flow và cần trả lời ba việc theo thứ tự: lưu lượng thay đổi thế nào theo thời gian, hoạt động nào đáng nghi, và những flow nào chứng minh điều đó. Đường tổng lưu lượng chỉ trả lời được việc đầu tiên, vì một máy truyền tệp lớn và một đợt quét cổng đều làm đường này nhô lên. Từ đó nhóm đặt ra năm yêu cầu (Bảng~\ref{tab:yeu-cau}).
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}\setstretch{1.05}
+\caption{Năm yêu cầu đặt ra cho dashboard}\label{tab:yeu-cau}
+\begin{tabularx}{\textwidth}{|c|Y|}
+\hline
+\textbf{Mã} & \textbf{Yêu cầu} \\ \hline
+Y1 & Đi từ tổng quan xuống từng flow bằng vài thao tác \\ \hline
+Y2 & Mọi số tổng hợp khớp với dữ liệu gốc \\ \hline
+Y3 & Giao diện ngăn các cách đọc sai đã gặp trong dữ liệu, ví dụ coi 172.16.0.1 là máy tấn công \\ \hline
+Y4 & Chạy bằng một lệnh, không cần PostgreSQL, Internet hay tệp mô hình \\ \hline
+Y5 & Ghi rõ phạm vi của từng số liệu \\ \hline
+\end{tabularx}
+\end{table}
+
+Dashboard có bảy màn hình, xếp trên thanh điều hướng thành ba nhóm là giám sát, điều tra và hệ thống. Mỗi màn hình trả lời một câu hỏi của người dùng (Bảng~\ref{tab:man-hinh}).
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}\setstretch{1.05}
+\caption{Các màn hình và câu hỏi mà mỗi màn hình trả lời}\label{tab:man-hinh}
+\begin{tabularx}{\textwidth}{|p{3.6cm}|Y|}
+\hline
+\textbf{Màn hình} & \textbf{Câu hỏi của người dùng} \\ \hline
+Command Center & Có bao nhiêu incident, mức nghiêm trọng ra sao, xảy ra khi nào và nhắm vào đâu? \\ \hline
+Alert Queue & Incident nào cần xử lý trước, bằng chứng của nó là gì? \\ \hline
+Threat Hunting & Flow nào thuộc một loại tấn công, IP và cổng nào liên quan? \\ \hline
+Network Traffic & Lưu lượng đổi theo thời gian thế nào, giờ nào nổi bật? \\ \hline
+Asset Graph & Ai giao tiếp với ai, cặp nào chủ yếu là tấn công? \\ \hline
+Detection Engineering & Mô hình phát hiện tốt đến đâu, bỏ sót ở đâu? \\ \hline
+Data Health & Dữ liệu đã qua những bước xử lý nào, còn lỗi gì? \\ \hline
+\end{tabularx}
+\end{table}
+
+Dạng biểu đồ được chọn theo câu hỏi. Diễn biến theo thời gian dùng đường vẽ riêng từng ngày, một đường cho tổng flow và một đường cho flow tấn công. Phân bố theo ngày và giờ dùng heatmap một màu, vì người xem cần tìm ô nổi bật hơn là đọc giá trị chính xác. IP, cổng và nhãn dùng thanh ngang xếp hạng, và danh sách nhãn giữ cả lớp rất hiếm như Heartbleed (11 flow) kèm số đếm. Quan hệ giữa các IP dùng sơ đồ nút và cạnh, còn incident dùng dòng thời gian dạng Gantt. Không biểu đồ nào dùng hai trục y hay biểu đồ tròn. Benign màu xanh lam, Attack màu đỏ, và 15 nhãn gộp thành bảy nhóm màu cố định, giữ nguyên khi lọc. Ở các thanh xếp hạng, nút lọc và bảng, màu luôn đi kèm nhãn chữ.
+
+Nhiều cách đọc sai xuất hiện ngay trong dữ liệu này, nên nhóm viết chúng thành quy tắc cho giao diện (Bảng~\ref{tab:quy-tac}). Các quy tắc lấy từ đặc tả trực quan hóa của nhóm; bảng chỉ liệt kê những quy tắc đã cài vào giao diện.
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}\setstretch{1.05}
+\caption{Các cách đọc sai đã gặp trong dữ liệu và cách dashboard xử lý}\label{tab:quy-tac}
+\begin{tabularx}{\textwidth}{|p{0.4cm}|Y|Y|}
+\hline
+& \textbf{Tình huống dễ hiểu sai} & \textbf{Cách xử lý trên giao diện} \\ \hline
+1 & Địa chỉ 172.16.0.1 chiếm gần hết flow tấn công nên trông như máy tấn công & Hiển thị vai trò Firewall/NAT cạnh địa chỉ, kèm ghi chú ở thẻ nguồn tấn công, Threat Hunting và Asset Graph \\ \hline
+2 & Giờ đầu và cuối mỗi ngày chỉ có một phần thời gian quan sát nên trông như lưu lượng thấp & Ô heatmap ngoài giờ quan sát bị làm xám và vô hiệu hóa; ghi chú không so các giờ này với giờ đủ 60 phút \\ \hline
+3 & Cộng số IP duy nhất của từng giờ sẽ đếm lặp một IP nhiều lần & Top IP và số IP duy nhất được tính lại từ các flow trong phạm vi lọc \\ \hline
+4 & Trung bình tốc độ bị vài flow cực ngắn kéo lên: DoS Hulk có trung bình 182,510 gói/s, trung vị chỉ 0.16 & Không hiển thị trung bình tốc độ; tốc độ chỉ xuất hiện trong chi tiết từng flow \\ \hline
+5 & Bộ lọc ngày hoặc nhãn không áp dụng được cho kết quả đã tính sẵn & Thanh lọc bị vô hiệu hóa ở Detection Engineering và Data Health kèm dòng ghi phạm vi; bộ lọc giao thức bị vô hiệu hóa ở Command Center và Alert Queue \\ \hline
+\end{tabularx}
+\end{table}
+
 \subsection{Xây dựng dashboard}
-% Nội dung mục 5.2
+\label{sec:xay-dung}
+Hình~\ref{fig:kien-truc} đặt FlowLens trong kiến trúc chung của hệ thống. Tám tệp CSV của CIC-IDS2017 được tiền xử lý thành tệp Parquet gồm 2,830,540 flow, rồi nạp vào PostgreSQL dưới dạng flow gốc và chín bảng tổng hợp. Từ Parquet, nhóm huấn luyện các mô hình phát hiện tấn công trên 66 đặc trưng và thực hiện phân tích khám phá; lớp API backend lo truy vấn, lọc và phân trang. Dashboard kết hợp ba nguồn: dữ liệu truy vấn từ API, kết quả đánh giá của các mô hình, và các chỉ số, biểu đồ được chọn từ phân tích khám phá. Mỗi thành phần có một vai trò riêng: PostgreSQL phục vụ lưu trữ và truy vấn, phân tích khám phá định hướng việc trực quan hóa, còn mô hình bổ sung khả năng phát hiện tấn công.
+
+
+Bản demo khác thiết kế ở đúng một điểm: API backend đọc thẳng tệp Parquet chứ không truy vấn PostgreSQL. API backend là một máy chủ Python dùng \texttt{http.server} và pandas; giao diện viết bằng HTML, CSS và JavaScript thuần, biểu đồ vẽ bằng SVG, không tải thư viện hay phông chữ nào từ Internet. Khi khởi động, máy chủ đọc 16 trong 89 cột của tệp Parquet vào bộ nhớ và gom các flow tấn công thành incident. Mỗi lần người dùng đổi bộ lọc (ngày, giao thức, nhãn, IP, cửa sổ thời gian), giao diện gọi một trong chín điểm API; máy chủ lọc DataFrame, tổng hợp lại từ chính các flow trong phạm vi đó rồi trả JSON. Kết quả tổng hợp được lưu đệm cho 12 tổ hợp bộ lọc gần nhất, còn bảng flow được phân trang và sắp xếp ở phía máy chủ. Máy chủ chỉ lắng nghe địa chỉ 127.0.0.1 và khởi động bằng lệnh \texttt{python dashboard/server.py}. Vì đọc thẳng tệp Parquet, dashboard chưa dùng chín bảng tổng hợp (materialized view) ở mục~\ref{sec:luu-tru}; nhóm chọn vậy để demo chạy được khi không có cơ sở dữ liệu, đổi lại phải nạp cả tập dữ liệu vào RAM. Màn hình Data Health đọc thêm nhật ký làm sạch \texttt{cleaning\_log.json}. Kết quả mô hình lấy từ các tệp đã lưu của lần chạy ngày 08/11/2026; dashboard không huấn luyện lại và không chạy suy luận.
+
+\begin{figure}[htbp]
+\centering\setstretch{1}
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\footnotesize, inner sep=4pt, text width=2.9cm, minimum height=1.1cm},
+  lbl/.style={font=\scriptsize, fill=white, inner sep=1pt},
+  >={Stealth[length=2mm]}]
+\node[box] (csv) {8 tệp CSV\\CIC-IDS2017};
+\node[box, right=7mm of csv] (pre) {Tiền xử lý\\làm sạch và chuẩn hóa};
+\node[box, right=7mm of pre] (pq) {Parquet\\2,830,540 flow};
+\node[box, right=7mm of pq] (pg) {PostgreSQL\\flow gốc và 9 bảng tổng hợp};
+\node[box, below=15mm of pre] (md) {Mô hình phát hiện tấn công\\66 đặc trưng, 6 mô hình};
+\node[box, below=15mm of pq] (eda) {Phân tích khám phá\\phân bố, thời gian, đặc thù};
+\node[box, below=15mm of pg] (api) {API backend\\truy vấn, lọc và phân trang};
+\node[box, text width=10.4cm, fill=black!8, below=15mm of eda] (db) {\textbf{Dashboard FlowLens}\\giám sát lưu lượng, điều tra incident và hiển thị kết quả mô hình};
+\draw[->] (csv) -- (pre);
+\draw[->] (pre) -- (pq);
+\draw[->] (pq) -- (pg);
+\draw[->] (pq.south) -- ++(0,-5mm) -| (md.north);
+\draw[->] (pq.south) -- (eda.north);
+\draw[->] (pq.south) -- ++(0,-5mm) -| ([xshift=-6mm]api.north);
+\draw[->, dashed] ([xshift=6mm]pg.south) -- ([xshift=6mm]api.north);
+\draw[->] (md.south) -- (md.south |- db.north) node[lbl, pos=0.5] {kết quả đánh giá};
+\draw[->] (eda.south) -- (db.north) node[lbl, pos=0.5] {đặc tả biểu đồ, chỉ số};
+\draw[->] (api.south) -- (api.south |- db.north) node[lbl, pos=0.5] {dữ liệu truy vấn};
+\end{tikzpicture}
+\caption{Kiến trúc hệ thống và vị trí của FlowLens. Nét đứt là đường từ PostgreSQL tới API trong thiết kế; bản demo đọc thẳng Parquet (nét liền)}\label{fig:kien-truc}
+\end{figure}
+
+
+Lớp incident nằm trong tệp \texttt{soc.py} riêng để kiểm thử được, gồm bốn quy tắc. Thứ nhất, một incident là tập các flow tấn công có cùng nhãn và cùng IP nguồn; khi nguồn im lặng quá 15 phút, incident kết thúc và flow tiếp theo mở incident mới. Thứ hai, mức độ (Critical, High, Medium, Low) lấy theo loại tấn công, tăng một bậc khi incident có từ 50,000 flow và giảm một bậc khi có dưới 10 flow, trừ các loại thuộc mức Critical. Thứ ba, mỗi loại tấn công được gán một chiến thuật và một kỹ thuật MITRE ATT\&CK, ví dụ PortScan thuộc Discovery với kỹ thuật T1046. Thứ tư, mỗi loại có bốn bước xử lý đề xuất, còn vai trò của 12 địa chỉ đã biết lấy từ mô tả testbed của CIC-IDS2017. Mức độ, ánh xạ ATT\&CK và quy trình xử lý là luật do nhóm tự viết, chưa được đội vận hành thật kiểm chứng. Trạng thái xử lý, danh sách việc đã làm và ghi chú của analyst lưu trong \texttt{localStorage} của trình duyệt.
+
+Các bộ lọc nằm trên một thanh chung và áp dụng đồng thời. Cửa sổ thời gian đặt bằng cách kéo chuột trên đường lưu lượng hoặc nhấp một ô heatmap; nhấp vào tên IP, nhãn, giao thức hoặc ngày ở các thanh xếp hạng cũng thêm bộ lọc, và mỗi bộ lọc đang bật hiện thành một thẻ để bỏ riêng từng cái. Nút Xuất CSV xuất bảng tổng hợp theo phạm vi đang lọc chứ không phải toàn bộ 2,830,540 flow.
+
 \subsection{Minh họa các chức năng}
-% Nội dung mục 5.3
+\label{sec:minh-hoa}
+Một lần điều tra điển hình đi qua ba màn hình đầu: Command Center, Alert Queue rồi Threat Hunting. Phần này theo trình tự đó với incident INC-0006 làm ví dụ, sau đó giới thiệu bốn màn hình còn lại. Ảnh chụp lấy từ dashboard chạy trên toàn bộ 5 ngày. Giao diện hiển thị số theo quy ước Việt Nam, dấu chấm ngăn hàng nghìn và dấu phẩy thập phân, ngược với văn bản báo cáo.
+
+\paragraph{Command Center.} Màn hình mở đầu (Hình~\ref{fig:cc}) có sáu thẻ số: 27 incident đang mở, gồm 6 Critical, 12 High, 8 Medium và 1 Low, cùng 557,645 flow tấn công (19.70\% trong 2,830,540 flow) và 11 tài sản bị nhắm. Thanh trên cùng hiển thị mức đe dọa tổng hợp CRITICAL, vì còn ít nhất một incident Critical chưa xử lý. Biểu đồ lưu lượng vẽ riêng từng ngày; đỉnh cao nhất nằm ở ngày 05/07, trùng thời điểm đợt DoS Hulk. Luồng cảnh báo bên phải phát lại 27 incident theo thứ tự thời gian.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_overview.png}
+\caption{Command Center trên toàn bộ 5 ngày}\label{fig:cc}
+\end{figure}
+
+Phía dưới là bảng kill chain gom incident theo sáu chiến thuật của MITRE ATT\&CK, trong đó Impact và Command and Control mỗi nơi có 8 incident. Hai thẻ nguồn và đích cho thấy 16 trong 27 incident có nguồn là 172.16.0.1, tức firewall của testbed, nên địa chỉ máy tấn công thật bị che sau NAT. Địa chỉ 192.168.10.50, máy chủ web của testbed, nằm trong 15 incident với 555,629 flow.
+
+\paragraph{Alert Queue.} Hàng đợi xếp incident theo mức độ rồi theo thời gian, lọc được theo mức độ và trạng thái. Chọn một dòng sẽ mở ngăn chi tiết (Hình~\ref{fig:drawer}). INC-0006 là đợt DoS Hulk gồm 231,072 flow kéo dài 24 phút, từ 10:43 đến 11:07 ngày 05/07, nhắm vào 192.168.10.50 qua cổng 80. DoS Hulk có mức nền High, và việc vượt 50,000 flow nâng incident này lên Critical. Ngăn chi tiết còn có kỹ thuật T1499.002 của chiến thuật Impact, số flow theo phút, bốn bước xử lý đề xuất và ô ghi chú ở phần cuộn xuống. Analyst đổi trạng thái giữa Mới, Đang điều tra, Đã nâng cấp, Đã xử lý và Báo động giả; số incident đang mở trên thanh điều hướng và mức đe dọa tổng hợp được tính lại theo.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_drawer.png}
+\caption{Ngăn chi tiết của incident INC-0006 (DoS Hulk) trên Alert Queue}\label{fig:drawer}
+\end{figure}
+
+\paragraph{Threat Hunting.} Nút Điều tra flow gốc chuyển sang màn hình này (Hình~\ref{fig:hunt}) với bộ lọc đúng nhãn, IP nguồn và cửa sổ thời gian của incident. Kết quả là 231,072 flow, bằng số flow của incident. Từ đây người dùng chọn từng loại trong 14 loại tấn công, xem phân bố theo ngày, top IP, cổng đích và bảng flow; mở một dòng sẽ hiện đầy đủ thuộc tính của flow, kèm lưu ý rằng nhãn lấy từ bộ dữ liệu chứ chưa phải dự đoán của mô hình. Như vậy từ Command Center tới một bản ghi flow chỉ cần ba lần nhấp: mở incident, chọn Điều tra flow gốc, chọn một dòng.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_hunting.png}
+\caption{Threat Hunting sau khi chuyển từ INC-0006, còn đúng 231,072 flow}\label{fig:hunt}
+\end{figure}
+
+\paragraph{Network Traffic.} Màn hình này (Hình~\ref{fig:traffic}) xem lưu lượng theo Flow, Packets hoặc Bytes, gộp theo phút, giờ hoặc ngày, và tách riêng Benign hoặc Attack. Trong heatmap ngày $\times$ giờ, ô sáng nhất là 10 giờ ngày 05/07; các ô ngoài giờ có quan sát bị làm xám. Kéo chuột trên đường lưu lượng hoặc nhấp một ô heatmap sẽ lọc cả trang theo khoảng đó, và bảng flow ở cuối trang chỉ còn các flow trong khoảng.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_traffic.png}
+\caption{Network Traffic: đường lưu lượng theo giờ và heatmap ngày $\times$ giờ}\label{fig:traffic}
+\end{figure}
+
+\paragraph{Asset Graph.} Sơ đồ (Hình~\ref{fig:graph}) vẽ các cặp IP có hướng. Độ dày cạnh theo số flow, màu cạnh theo tỷ lệ flow tấn công: xanh lam khi bằng 0, cam dưới 75\%, đỏ trên 75\%. Với top 20 cặp, sơ đồ có 16 IP và bao phủ 57.23\% số flow. Cạnh đỏ đậm nối 172.16.0.1 với 192.168.10.50, cặp có 555,763 flow mà 99.98\% là flow tấn công. Người dùng chọn hiển thị 10, 20 hoặc 50 cặp, phóng to, kéo nền, và từ một nút hoặc một cạnh chuyển sang danh sách flow của cặp đó.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_network.png}
+\caption{Asset Graph, top 20 cặp IP}\label{fig:graph}
+\end{figure}
+
+\paragraph{Detection Engineering.} Màn hình này (Hình~\ref{fig:models}) đọc kết quả đã lưu của sáu mô hình. Người dùng chọn một mô hình và xem hai cách chia dữ liệu cạnh nhau. Với Random Forest, Recall giảm từ 99.65\% ở cách chia ngẫu nhiên xuống 87.29\% ở cách chia theo thời gian, Precision giảm từ 99.46\% xuống 77.96\%, còn FPR tăng từ 0.10\% lên 4.86\%. Đây là sự đánh đổi đã nêu ở mục~\ref{sec:thuc-nghiem}, nay hiện ra ngay khi đổi cách chia. Bên dưới là ma trận nhầm lẫn, Recall theo từng loại tấn công và bảng so sánh sáu mô hình.
+
+\begin{figure}[htbp]
+\centering
+\anhchup[0.92\linewidth]{assets/soc_models.png}
+\caption{Detection Engineering, Random Forest trên hai cách chia dữ liệu}\label{fig:models}
+\end{figure}
+
+\paragraph{Data Health.} Màn hình này tóm tắt quy trình làm sạch với số liệu trước và sau: 288,602 dòng rỗng và 203 bản sao bị loại, 4,376 ô vô cực chuyển thành giá trị rỗng, còn lại 2,830,540 flow, 89 cột và 5,726 ô thiếu. Bốn nhóm vấn đề được giải thích riêng; cách xử lý nằm ở mục~\ref{sec:tien-xu-ly}.
+
 \subsection{Đánh giá hệ thống}
-% Nội dung mục 5.4
+\label{sec:danh-gia}
+Nhóm đánh giá dashboard theo hai hướng: số liệu hiển thị có đúng không, và có đáp ứng năm yêu cầu ở mục~\ref{sec:yeu-cau} không. Báo cáo không có khảo sát người dùng, nên khả năng sử dụng chỉ được xét qua kịch bản điều tra ở mục~\ref{sec:minh-hoa}.
+
+\paragraph{Tính đúng của số liệu.} Các phép kiểm tra trong Bảng~\ref{tab:kiem-tra} chạy trên dashboard với toàn bộ dữ liệu và đều đạt. Ngoài ra, 12 ca kiểm thử tự động trên dữ liệu mẫu (đếm, bộ lọc, phân trang, gom incident, chấm mức độ) và một bài kiểm tra hiển thị 6 mô hình $\times$ 3 chế độ chia dữ liệu cũng đạt.
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}\setstretch{1.05}
+\caption{Các phép kiểm tra tính nhất quán của số liệu}\label{tab:kiem-tra}
+\begin{tabularx}{\textwidth}{|Y|Y|}
+\hline
+\textbf{Phép kiểm tra} & \textbf{Kết quả} \\ \hline
+Tổng flow, flow lành tính và flow tấn công & 2,830,540; 2,272,895 và 557,645, trùng các giá trị dùng để kiểm định chín materialized view \\ \hline
+Tổng của đường lưu lượng theo phút, giờ và ngày & Cả ba chu kỳ cộng ra 2,830,540 flow, 557,645 flow tấn công và 47,307,220,587 byte, bằng tổng chung. Tổng theo nhãn, giao thức, ngày và heatmap cũng bằng 2,830,540 \\ \hline
+Số flow của 27 incident, và số flow ở Threat Hunting sau khi chọn Điều tra flow gốc & Tổng 27 incident là 557,645, bằng số flow tấn công; số flow ở Threat Hunting khớp với từng incident \\ \hline
+Ma trận nhầm lẫn và Recall của sáu mô hình & Với mỗi mô hình và mỗi cách chia, tổng bốn ô bằng số dòng kiểm tra và Recall bằng TP/(TP+FN) \\ \hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Mức đáp ứng yêu cầu.} Bảng~\ref{tab:dap-ung} đối chiếu từng yêu cầu ở Bảng~\ref{tab:yeu-cau} với kết quả thực tế. Chỉ Y3 đạt một phần.
+
+\begin{table}[htbp]
+\centering\small\renewcommand{\arraystretch}{1.3}\setstretch{1.05}
+\caption{Mức đáp ứng các yêu cầu}\label{tab:dap-ung}
+\begin{tabularx}{\textwidth}{|c|p{1.9cm}|Y|}
+\hline
+\textbf{Mã} & \textbf{Mức đạt} & \textbf{Nhận xét} \\ \hline
+Y1 & Đạt & Ba lần nhấp từ Command Center tới một bản ghi flow; số flow của incident khớp số flow ở Threat Hunting trên cả 27 incident \\ \hline
+Y2 & Đạt & Các phép kiểm tra ở Bảng~\ref{tab:kiem-tra}. Chúng chỉ kiểm cách tính của chính dashboard, chưa đối chiếu trực tiếp với PostgreSQL vì dashboard không đọc cơ sở dữ liệu \\ \hline
+Y3 & Một phần & Đã xử lý năm tình huống ở Bảng~\ref{tab:quy-tac}. Giao diện chưa cảnh báo rằng khoảng 112,000 flow tấn công đang mang nhãn BENIGN (khoảng 4.9\% số flow lành tính), nên số 557,645 flow tấn công trên giao diện thấp hơn thực tế. Giao diện còn gọi nhãn này là ground truth. Đặc tả của nhóm có ghi chú về giới hạn nhãn nhưng chưa được cài vào giao diện \\ \hline
+Y4 & Đạt & Chạy bằng một lệnh, chỉ cần pandas và pyarrow. Điều kiện là đã có tệp Parquet 348.2 MB và đủ RAM để nạp toàn bộ dữ liệu \\ \hline
+Y5 & Đạt & Thanh lọc luôn ghi phạm vi, dạng ``2,830,540 / 2,830,540 flows'' hoặc ``27 / 27 incident''. Detection Engineering ghi ``Phạm vi theo tập đánh giá'', Data Health ghi ``Toàn bộ 5 ngày'' \\ \hline
+\end{tabularx}
+\end{table}
+
+\paragraph{Hạn chế.}
+\begin{itemize}
+  \item Incident được dựng từ nhãn gốc chứ không từ dự đoán của mô hình. Lớp Bot chiếm 8 trong 27 incident, trong khi không mô hình nào phát hiện được lớp này khi kiểm tra trên những ngày chưa huấn luyện (mục~\ref{sec:thuc-nghiem}). Nếu nguồn cảnh báo đổi sang mô hình, 8 incident đó sẽ biến mất khỏi hàng đợi.
+  \item Mức độ nghiêm trọng, ánh xạ ATT\&CK, quy trình xử lý, ngưỡng 15 phút và ngưỡng 50,000 flow là lựa chọn của nhóm, chưa được đội vận hành hay dữ liệu khác kiểm chứng.
+  \item Đường lưu lượng dùng thang tuyến tính nên đợt tấn công nhỏ gần như không thấy. Ngày 04/07 có 13,835 flow tấn công (brute-force FTP và SSH) nhưng đường tấn công hầu như phẳng cạnh đỉnh ngày 05/07 (Hình~\ref{fig:traffic}). Muốn thấy chúng phải lọc theo nhãn ở Threat Hunting.
+  \item Hai mã hóa màu dùng chung một bộ màu. Đỏ, cam và vàng vừa chỉ mức độ Critical, High, Medium, vừa chỉ Attack, DoS và PortScan; DDoS và Web attack dùng hai sắc xanh lục gần nhau. Người xem phải dựa vào nhãn chữ.
+  \item Máy chủ xử lý các truy vấn dữ liệu tuần tự qua một khóa chung, nên chỉ phù hợp với một người dùng cục bộ chứ không phục vụ nhiều người cùng lúc.
+  \item Trạng thái xử lý và ghi chú chỉ lưu trong trình duyệt, không có tài khoản hay nhật ký dùng chung. Dữ liệu là dữ liệu lịch sử năm 2017 được phát lại, không phải thời gian thực. Asset Graph chỉ hiển thị các cặp IP đứng đầu, top 20 cặp mới bao phủ 57.23\% số flow.
+\end{itemize}
 \clearpage
 
 \section{Kết luận và hướng phát triển}
