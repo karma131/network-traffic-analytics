@@ -293,3 +293,4 @@ textarea:focus{outline:2px solid #2563eb;outline-offset:1px}
 #tooltip b{color:var(--ink)}
 .status-btn.active{color:var(--ink)}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline-color:var(--blue)}
+.graph-node text{fill:#1e293b;stroke:#f1f5f9;stroke-width:3px}.graph-node.selected text{fill:var(--blue)}
