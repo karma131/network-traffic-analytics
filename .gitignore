@@ -8,7 +8,6 @@ data/interim/
 *.csv.gz
 *.csv
 !data/sample/*.csv
-!reports/eda/**/*.csv
 
 # ---- Large model artifacts ----
 models/*.pkl
@@ -51,6 +50,25 @@ venv/
 
 # ---- Temporary review artifacts and logs ----
 /tmp/
+
+# ---- Generated slides, reports and analysis exports ----
+/output/
+/reports/latex/
+/reports/progress_slides.html
+/reports/progress_slides.tex
+/reports/report_latex_skeleton.zip
+/reports/charts/
+/reports/eda/*/figures/
+/reports/eda/*/tables/
+/reports/eda/task2/summary.json
+/reports/eda/task4/label_impact.json
+*.pdf
+*.ppt
+*.pptx
+*.docx
+*.tex
+*.sty
+*.zip
 
 # ---- Environment / secrets ----
 .env

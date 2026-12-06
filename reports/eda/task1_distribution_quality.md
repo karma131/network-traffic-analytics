@@ -20,7 +20,7 @@
 
 ## 1. Phân bố nhãn
 
-![Phân bố 15 lớp](task1/figures/f1_1_class_distribution.png)
+**Phân bố 15 lớp:** `task1/figures/f1_1_class_distribution.png`
 
 | Nhóm | Số flow | Tỷ lệ |
 |---|---:|---:|
@@ -37,9 +37,9 @@ Tỷ lệ chênh lệch giữa lớp lớn nhất và nhỏ nhất là **206.627
 
 ## 2. Phân bố theo ngày — mỗi ngày một kịch bản
 
-![Benign/Attack theo ngày](task1/figures/f1_2_binary_by_day.png)
+**Benign/Attack theo ngày:** `task1/figures/f1_2_binary_by_day.png`
 
-![Ngày × họ tấn công](task1/figures/f1_3_family_by_day.png)
+**Ngày × họ tấn công:** `task1/figures/f1_3_family_by_day.png`
 
 | Ngày | Số flow | % attack | Họ tấn công |
 |---|---:|---:|---|
@@ -57,7 +57,7 @@ Lượng flow benign khá ổn định qua các ngày (414K–530K mỗi ngày).
 
 ## 3. Phân bố feature
 
-![Histogram Benign vs Attack](task1/figures/f1_4_feature_histograms.png)
+**Histogram Benign vs Attack:** `task1/figures/f1_4_feature_histograms.png`
 
 - **Lệch phải và đuôi dài:** trung vị skewness của 69 feature (không tính 8 cột constant) là **5,7**; một số cột vượt 200 (`total_fwd_packets` 244, `total_length_of_fwd_packets` 806).
 - **Đa đỉnh:** phân bố thường có nhiều đỉnh rời rạc, nhất là ở attack. Các đỉnh nhọn trong `packet_length_mean`, `flow_bytes_s`, `init_win_bytes_forward` tương ứng với các công cụ tấn công sinh ra flow giống hệt nhau. Đây là tín hiệu tốt cho tree-based model.
@@ -74,7 +74,7 @@ Lượng flow benign khá ổn định qua các ngày (414K–530K mỗi ngày).
 | `flow_packets_s` | 122 | 25 | |
 | `init_win_bytes_forward` | 118 | 274 | Window size đặc trưng của công cụ tấn công |
 
-![Boxplot theo họ tấn công](task1/figures/f1_5_box_by_family.png)
+**Boxplot theo họ tấn công:** `task1/figures/f1_5_box_by_family.png`
 
 Mỗi họ tấn công có "vân tay" riêng:
 - **PortScan:** 1 packet chiều đi, duration khoảng 50 µs, packets/s rất cao (~4×10⁴), phân bố cực hẹp.
@@ -84,7 +84,7 @@ Mỗi họ tấn công có "vân tay" riêng:
 
 ## 4. Chất lượng dữ liệu
 
-![Vấn đề chất lượng](task1/figures/f1_6_quality_issues.png)
+**Vấn đề chất lượng:** `task1/figures/f1_6_quality_issues.png`
 
 | Vấn đề | Số dòng | % | Khuyến nghị xử lý |
 |---|---:|---:|---|
@@ -101,7 +101,7 @@ Mỗi họ tấn công có "vân tay" riêng:
 
 ## 5. Tương quan và feature thừa
 
-![Tương quan Spearman](task1/figures/f1_7_correlation_heatmap.png)
+**Tương quan Spearman:** `task1/figures/f1_7_correlation_heatmap.png`
 
 Tính trên mẫu ngẫu nhiên đều 300.000 flow (seed 42), dùng Spearman vì dữ liệu lệch nặng. Các feature được sắp theo cụm (hierarchical, average linkage trên 1 − |ρ|).
 

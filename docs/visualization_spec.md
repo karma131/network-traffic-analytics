@@ -3,7 +3,7 @@
 > **Owner:** Vũ (TV5 — EDA & Visualization)
 > **Người dùng:** người dựng Dashboard, Integration & Evaluation
 > **Dựa trên:** `docs/data_contract.md` (nguồn dữ liệu), `reports/eda/task1_distribution_quality.md`, `reports/eda/task2_trend_flow_protocol_anomaly.md` (lý do của từng quy tắc)
-> **Hình mẫu:** `reports/eda/task1/figures/`, `reports/eda/task2/figures/` — tạo lại bằng `eda/distribution_quality.py`, `eda/trend_flow_anomaly.py`
+> **Hình mẫu:** Chạy `python eda/distribution_quality.py` và `python eda/trend_flow_anomaly.py` để tạo hình và bảng EDA cục bộ.
 
 Tài liệu này quy định **vẽ gì, lấy dữ liệu ở đâu và đọc thế nào cho đúng**. Mỗi biểu đồ có một mã (`P2.1` = trang 2, biểu đồ 1).
 

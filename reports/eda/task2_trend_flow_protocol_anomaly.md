@@ -18,9 +18,9 @@
 
 ## 1. Xu hướng theo thời gian
 
-![Traffic theo phút](task2/figures/f2_1_minute_timeline.png)
+**Traffic theo phút:** `task2/figures/f2_1_minute_timeline.png`
 
-![Heatmap ngày × giờ](task2/figures/f2_2_hour_heatmaps.png)
+**Heatmap ngày × giờ:** `task2/figures/f2_2_hour_heatmaps.png`
 
 Heatmap chỉ gồm các giờ đủ 60 phút (09h–16h). Giờ 08h và 17h chỉ có vài phút dữ liệu nên so sánh trực tiếp sẽ sai; nếu hiển thị thì cần chia cho `active_minutes`.
 
@@ -44,7 +44,7 @@ Flow, packet và byte đều tăng khoảng 8–14 lần, trong khi số IP ngu�
 
 ## 2. Nhãn tấn công so với lịch của UNB
 
-![So sánh với lịch UNB](task2/figures/f2_3_attack_windows.png)
+**So sánh với lịch UNB:** `task2/figures/f2_3_attack_windows.png`
 
 Đối chiếu từng lớp với [lịch công bố của UNB](https://www.unb.ca/cic/datasets/ids-2017.html), nới ±2 phút vì lịch này không chính xác đến từng phút ([Engelen et al., 2021](https://lirias.kuleuven.be/retrieve/713070)).
 
@@ -59,7 +59,7 @@ Flow, packet và byte đều tăng khoảng 8–14 lần, trong khi số IP ngu�
 
 ## 3. Đặc trưng flow theo lớp
 
-![Dấu vân tay từng lớp](task2/figures/f2_4_class_fingerprints.png)
+**Dấu vân tay từng lớp:** `task2/figures/f2_4_class_fingerprints.png`
 
 Biểu đồ đặt trung vị thời lượng cạnh trung vị kích thước gói. Hai feature này được chọn vì không tương quan nhiều với nhau, còn `flow_packets_s` gần như là nghịch đảo của `flow_duration` (Task 1, ρ = −0,98).
 
@@ -83,7 +83,7 @@ Bảng đầy đủ: `tables/class_medians_vs_view_means.csv`.
 
 ### Cột cờ TCP không đáng tin
 
-![Tỷ lệ cờ TCP theo lớp](task2/figures/f2_5_tcp_flags.png)
+**Tỷ lệ cờ TCP theo lớp:** `task2/figures/f2_5_tcp_flags.png`
 
 - **PortScan: 100% PSH, 0% SYN/FIN/RST.** UNB ghi nhận các kiểu quét Nmap như `sS` (SYN), `sF` (FIN), `sX` (Xmas), `sN` (Null), `sA` (ACK). Các kiểu này gửi những tổ hợp cờ khác nhau nên không thể cho ra đúng một mẫu PSH.
 - **Gói UDP cũng không khớp:** UNB có kiểu quét `sU` (UDP), nhưng cả bộ dữ liệu chỉ có đúng 1 flow attack dùng UDP.
@@ -96,9 +96,9 @@ Khuyến nghị: **coi các cột cờ là feature số thuần túy, không di�
 
 ## 4. Giao thức và cổng
 
-![Giao thức](task2/figures/f2_6_protocol.png)
+**Giao thức:** `task2/figures/f2_6_protocol.png`
 
-![Top cổng đích](task2/figures/f2_7_top_ports.png)
+**Top cổng đích:** `task2/figures/f2_7_top_ports.png`
 
 - **Tấn công gần như chỉ qua TCP:** 557.638/557.645 flow attack là TCP. UDP chiếm 35,3% số flow nhưng chỉ 0,7% dung lượng.
 - **Dịch vụ tập trung mạnh:** 3 cổng (DNS 53, HTTP 80, HTTPS 443) chiếm 73,6% số flow, trên tổng cộng 53.805 cổng đích.
@@ -109,7 +109,7 @@ Khuyến nghị: **coi các cột cờ là feature số thuần túy, không di�
 
 ## 5. Địa chỉ IP
 
-![Top IP nguồn và đích](task2/figures/f2_9_top_ips.png)
+**Top IP nguồn và đích:** `task2/figures/f2_9_top_ips.png`
 
 - `172.16.0.1` phát ra 555.640 flow attack (99,64%), còn `192.168.10.50` nhận 555.629 flow attack (99,64%).
 - Theo UNB, `172.16.0.1` là **địa chỉ nội bộ của firewall**, còn `192.168.10.50` là web server nạn nhân. Mọi đòn từ ngoài vào đều đi qua NAT nên mang cùng một IP nguồn.
@@ -121,7 +121,7 @@ Khuyến nghị: **coi các cột cờ là feature số thuần túy, không di�
 
 ## 6. Lỗi nhãn — khoảng 112.000 flow
 
-![Bằng chứng lỗi nhãn](task2/figures/f2_10_label_suspects.png)
+**Bằng chứng lỗi nhãn:** `task2/figures/f2_10_label_suspects.png`
 
 Theo Engelen et al. (2021), nhãn của CIC-IDS2017 được gán **chỉ dựa vào IP nguồn/đích và khung thời gian**, không xét nội dung flow, và flow bị đảo chiều có thể bị gán nhầm thành benign. Dữ liệu của nhóm cho thấy hai kiểu sai lệch.
 
@@ -181,7 +181,7 @@ CICFlowMeter kết thúc flow ngay ở gói FIN đầu tiên, làm phần còn l
 
 Thử một cách đơn giản nhất mà Dashboard có thể làm: **cảnh báo khi số flow trong một phút vượt mức cao nhất của Thứ 2** (ngày không có tấn công), tức 3.768 flow/phút.
 
-![Tỷ lệ phát hiện theo lớp](task2/figures/f2_8_volume_detection.png)
+**Tỷ lệ phát hiện theo lớp:** `task2/figures/f2_8_volume_detection.png`
 
 - **Bắt được 52/520 phút có tấn công (10%),** chỉ 7/1.447 phút báo động thừa.
 - **Chỉ các đòn ồ ạt lộ ra:** DDoS 19/21 phút, DoS Hulk 18/21, PortScan 10/27. Toàn bộ FTP/SSH-Patator, Web attack, Slowloris, Slowhttptest, Heartbleed và GoldenEye đều 0.

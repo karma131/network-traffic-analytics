@@ -3,6 +3,7 @@
 > **Owner:** Vũ (TV5 — EDA & Visualization)
 > **Dữ liệu:** CIC-IDS2017 TrafficLabelling, 2.830.540 flow, 03–07/07/2017
 > **Chi tiết:** [Task 1](task1_distribution_quality.md) · [Task 2](task2_trend_flow_protocol_anomaly.md) · [Visualization spec](../../docs/visualization_spec.md)
+> Các hình EDA được tạo cục bộ bằng lệnh trong tài liệu Task 1 và Task 2.
 
 ## Kết luận chính
 
@@ -30,7 +31,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 
 **Hàm ý:** accuracy không có ý nghĩa, cần dùng recall và F1 theo lớp.
 
-![Phân bố 15 lớp](task1/figures/f1_1_class_distribution.png)
+**Phân bố 15 lớp:** `task1/figures/f1_1_class_distribution.png`
 
 ### 2. Mỗi ngày là một kịch bản tấn công riêng
 
@@ -39,7 +40,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 
 **Hàm ý:** `capture_day` và `timestamp` gần như mã hóa luôn nhãn, nên không được dùng làm feature.
 
-![Ngày × họ tấn công](task1/figures/f1_3_family_by_day.png)
+**Ngày × họ tấn công:** `task1/figures/f1_3_family_by_day.png`
 
 ### 3. Feature lệch mạnh, thưa và trùng lặp
 
@@ -48,7 +49,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 
 **Hàm ý:** biểu đồ cần thang log hoặc symlog; mô hình tuyến tính cần biến đổi log.
 
-![Tương quan Spearman](task1/figures/f1_7_correlation_heatmap.png)
+**Tương quan Spearman:** `task1/figures/f1_7_correlation_heatmap.png`
 
 ## Về hành vi traffic
 
@@ -57,7 +58,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 - Giờ trưa giảm mạnh: 230–400 flow/phút từ Thứ 3 đến Thứ 6, so với khoảng 600–1.500 ở các giờ khác.
 - Một cặp máy (`192.168.10.15 → 13.107.4.50:80`) truyền khoảng 3,1 GB mỗi ngày, chiếm 32,8% dung lượng cả tuần. Đây là lý do cột 09h nổi bật ở biểu đồ dung lượng, không phải tấn công.
 
-![Heatmap ngày × giờ](task2/figures/f2_2_hour_heatmaps.png)
+**Heatmap ngày × giờ:** `task2/figures/f2_2_hour_heatmaps.png`
 
 ### 5. Traffic và tấn công tập trung vào rất ít dịch vụ
 
@@ -65,14 +66,14 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 - Gần như toàn bộ tấn công đi qua TCP (557.638/557.645). UDP chiếm 35,3% số flow nhưng chỉ 0,7% dung lượng.
 - 61,9% flow tới cổng 80 là attack, trong khi DNS và HTTPS gần như sạch.
 
-![Top cổng đích](task2/figures/f2_7_top_ports.png)
+**Top cổng đích:** `task2/figures/f2_7_top_ports.png`
 
 ### 6. Mỗi loại tấn công có hình dạng flow riêng
 
 - PortScan cực ngắn (trung vị 47 µs). DoS giữ kết nối lâu, sát mốc timeout 120 s. Benign có dải rất rộng.
 - Một phần dấu hiệu này đến từ công cụ tấn công và cách tạo flow, không hẳn là bản chất của đòn tấn công, nên có thể không tổng quát ra mạng thật.
 
-![Thời lượng flow theo lớp](task2/figures/f2_11_duration_ranges.png)
+**Thời lượng flow theo lớp:** `task2/figures/f2_11_duration_ranges.png`
 
 ## Về phát hiện tấn công
 
@@ -83,7 +84,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 
 **Hàm ý:** IP không được dùng làm feature; "Top Attacker" trên dashboard thực chất là firewall.
 
-![Top IP](task2/figures/f2_9_top_ips.png)
+**Top IP:** `task2/figures/f2_9_top_ips.png`
 
 ### 8. Theo dõi lưu lượng chỉ thấy các đòn ồ ạt
 
@@ -92,7 +93,7 @@ Pipeline của nhóm chính xác: 9 view khớp 100% với bảng gốc. Dữ li
 
 **Hàm ý:** cần dùng đặc trưng flow, không thể chỉ dựa vào lưu lượng.
 
-![Phát hiện theo lưu lượng](task2/figures/f2_8_volume_detection.png)
+**Phát hiện theo lưu lượng:** `task2/figures/f2_8_volume_detection.png`
 
 ## Về độ tin cậy
 
@@ -107,7 +108,7 @@ Nhãn gốc được gán theo IP và khung giờ, không xét nội dung flow.
 
 Tổng cộng khoảng 4,9% số benign, tương đương 20% số attack hiện tại. EDA phát hiện được chuyện này từ chính dữ liệu: flow từ `192.168.10.8` tăng từ 3.855 lên 69.664 trong một giờ, với hơn 1.100 cổng đích, nhưng gần như toàn bộ vẫn là BENIGN.
 
-![Bằng chứng lỗi nhãn](task2/figures/f2_10_label_suspects.png)
+**Bằng chứng lỗi nhãn:** `task2/figures/f2_10_label_suspects.png`
 
 ### 10. Lỗi nhãn không làm hỏng mô hình, nhưng che mất điểm mù của nó
 
