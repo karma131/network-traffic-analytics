@@ -8,9 +8,12 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
 from pathlib import Path
+import sys
 import threading
 from urllib.parse import parse_qs, urlparse
 import pandas as pd
+from sqlalchemy import text
+from sqlalchemy.exc import SQLAlchemyError
 
 try:
     from . import soc
@@ -18,12 +21,33 @@ except ImportError:  # started as `python dashboard/server.py`
     import soc
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+from database.query_library import get_engine
 WEB = Path(__file__).resolve().parent
 DATA_PATH = ROOT / "data/processed/clean_cicids2017.parquet"
 MODEL_PATH = ROOT / "attack_detection"
 COLUMNS = ["timestamp", "source_ip", "destination_ip", "source_port", "destination_port", "protocol", "attack_type", "label_raw", "label_binary", "flow_duration", "total_fwd_packets", "total_backward_packets", "total_length_of_fwd_packets", "total_length_of_bwd_packets", "flow_bytes_s", "flow_packets_s"]
 GRAINS = {"minute": "min", "hour": "h", "day": "D"}
 LOG = logging.getLogger("flowlens")
+
+def read_postgres_flows():
+    engine = get_engine()
+    try:
+        if engine.dialect.name != "postgresql":
+            raise RuntimeError("DATABASE_URL phải trỏ đến PostgreSQL.")
+        query = text(f"SELECT {', '.join(COLUMNS)} FROM public.traffic_flows ORDER BY flow_record_id")
+        with engine.connect() as connection:
+            chunks = pd.read_sql_query(query, connection.execution_options(yield_per=100_000),
+                                       chunksize=100_000)
+            df = pd.concat(chunks, ignore_index=True)
+    except SQLAlchemyError as exc:
+        raise RuntimeError("Không đọc được public.traffic_flows. Kiểm tra PostgreSQL, DATABASE_URL và quyền SELECT.") from exc
+    finally:
+        engine.dispose()
+    if df.empty:
+        raise RuntimeError("public.traffic_flows chưa có dữ liệu. Chạy database/import_data.py trước.")
+    return df
 
 def records(frame):
     return json.loads(frame.to_json(orient="records", date_format="iso", date_unit="s"))
@@ -75,8 +99,8 @@ class Filters:
 
 class Store:
     def __init__(self, path=DATA_PATH):
-        LOG.info("Loading %s", path)
-        df = pd.read_parquet(path, columns=COLUMNS)
+        LOG.info("Loading %s", "PostgreSQL · public.traffic_flows" if path is None else path)
+        df = read_postgres_flows() if path is None else pd.read_parquet(path, columns=COLUMNS)
         df["timestamp"] = pd.to_datetime(df.timestamp)
         df = df.sort_values("timestamp", kind="stable").reset_index(drop=True)
         for col in ("source_ip", "destination_ip", "attack_type", "label_raw"):
@@ -268,11 +292,16 @@ def create_handler(store):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--port", type=int, default=8050)
+    parser.add_argument("--source", choices=["postgres", "parquet"], default="postgres",
+                        help="Nguồn flow của dashboard. Mặc định: PostgreSQL từ DATABASE_URL.")
     args = parser.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
-    if not DATA_PATH.exists():
+    if args.source == "parquet" and not DATA_PATH.exists():
         parser.error("Thiếu Parquet; tải bằng preprocessing/download_data.py --source processed")
-    store = Store()
+    try:
+        store = Store(None if args.source == "postgres" else DATA_PATH)
+    except RuntimeError as exc:
+        parser.error(str(exc))
     server = ThreadingHTTPServer(("127.0.0.1", args.port), create_handler(store))
     LOG.info("FlowLens: http://127.0.0.1:%d", args.port)
     try:

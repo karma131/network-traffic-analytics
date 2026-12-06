@@ -2,7 +2,7 @@
 
 Giao diện sáng nền trắng kiểu SOC, thanh điều hướng bên trái, 7 màn hình. Dữ liệu là CIC-IDS2017 có nhãn,
 phát lại như một luồng cảnh báo; đây không phải giám sát thời gian thực.
-Không cần PostgreSQL, file model `.joblib`, npm hoặc Internet lúc demo.
+FlowLens mặc định đọc flow từ PostgreSQL. Kết quả đánh giá mô hình được đọc từ artifact đã lưu.
 
 **Lớp SOC.** `soc.py` gom các flow có nhãn tấn công thành *incident* (cùng nhãn và IP nguồn, nghỉ quá
 15 phút thì tách; 27 incident trên toàn bộ dữ liệu). Mỗi incident có mức độ (Critical/High/Medium/Low),
@@ -14,6 +14,11 @@ trong `localStorage` của trình duyệt.
 ## Khởi động
 
 Chạy từ thư mục gốc repo bằng PowerShell:
+
+Thiết lập `DATABASE_URL` trong `.env` và nạp dữ liệu vào `public.traffic_flows`
+theo [hướng dẫn Task 5–8](../docs/project_guide_task_01_12.md). Server đọc 16 cột
+từ bảng khi khởi động, sau đó lọc và tổng hợp bằng Python. Khởi động lại server
+để đọc dữ liệu mới sau một lần import.
 
 ```powershell
 & .\.venv\Scripts\python.exe -X utf8 dashboard/server.py
@@ -28,6 +33,12 @@ Nếu chưa có môi trường hoặc dữ liệu:
 python -m venv .venv
 & .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 & .\.venv\Scripts\python.exe preprocessing/download_data.py --source processed
+```
+
+Có thể chạy bằng tệp Parquet trực tiếp để demo offline:
+
+```powershell
+& .\.venv\Scripts\python.exe -X utf8 dashboard/server.py --source parquet
 ```
 
 Linux/macOS: thay `.venv\Scripts\python.exe` bằng `.venv/bin/python`.

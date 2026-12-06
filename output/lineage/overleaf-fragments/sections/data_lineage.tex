@@ -1,0 +1,56 @@
+\subsection{Truy vết nguồn dữ liệu trên dashboard}
+\label{sec:data-lineage}
+
+Nhóm bổ sung màn hình Data Lineage để liên kết các chỉ số hiển thị với nguồn dữ liệu,
+công thức và các bước tổng hợp. Chức năng bao gồm ba KPI: tổng flow, flow tấn công,
+tỷ lệ flow tấn công; và biểu đồ lưu lượng theo giờ. Đây là phần mở rộng của FlowLens,
+nâng số màn hình từ bảy lên tám, không thay đổi dữ liệu đã làm sạch, nhãn nguồn hoặc
+kết quả huấn luyện mô hình.
+
+\paragraph{Danh mục chỉ số và phạm vi tính toán.}
+Metadata lưu tên chỉ số, đơn vị, cột sử dụng, công thức, quy tắc tổng hợp, vị trí trong
+mã nguồn và các bộ lọc áp dụng. Gọi F là tập flow sau lọc, N là số bản ghi của F và
+A là tổng label\_binary trên F. Tỷ lệ tấn công là 100A/N khi N lớn hơn 0;
+tập rỗng trả giá trị thiếu và giao diện hiển thị ``Không có dữ liệu''. Khi tổng hợp nhiều
+nhóm, tỷ lệ được tính lại từ tổng A và tổng N, không lấy trung bình đơn giản các
+tỷ lệ. Biểu đồ theo giờ nhóm timestamp trước khi đếm flow và cộng nhãn, giữ giờ thu
+thập của dataset và tách các ngày quan sát.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{assets/data_lineage.png}
+  \caption{Truy vết tỷ lệ flow tấn công từ CSV, Parquet và phạm vi lọc đến hai phép đếm N, A và chỉ số hiển thị.}
+  \label{fig:data-lineage}
+\end{figure}
+
+\paragraph{Mã hóa trực quan và tương tác.}
+Sơ đồ đặt các giai đoạn theo chiều ngang. Màu kết hợp ký tự phân biệt nguồn, tập dữ
+liệu, xử lý, tổng hợp và đầu ra. Mũi tên biểu diễn quan hệ phụ thuộc, viền kép đánh dấu
+node được chọn và đường màu xanh thể hiện phạm vi đang truy vết. Người dùng chọn
+chỉ số, nhấp một node để xem mô tả, cột nguồn và công thức; chuyển giữa truy ngược
+nguồn và xem các chỉ số phụ thuộc. Trạng thái chọn không chỉ dựa vào màu, phù hợp
+với nguyên tắc visual encoding của học phần.
+
+\paragraph{Triển khai và phân công.}
+Đỗ Văn Nam phụ trách danh mục chỉ số, quy tắc tổng hợp và API cung cấp metadata,
+giá trị theo bộ lọc. Nguyễn Hoàng Vũ phụ trách bố cục, mã hóa loại node, chú giải và
+trạng thái làm nổi bật quan hệ. Nguyễn Ngọc Ánh phụ trách giao diện Data Lineage,
+tương tác chọn chỉ số/node, kết nối bộ lọc và xuất metadata JSON. API sử dụng lại
+phép tổng hợp của dashboard, nên số liệu lineage có cùng phạm vi với các biểu đồ
+hiện có. Tệp xuất kèm công thức, bộ lọc và mã phiên bản tính từ các tệp nguồn liên quan.
+
+\paragraph{Kết quả và giới hạn.}
+Trên toàn bộ dữ liệu, màn hình hiển thị N = 2.830.540, A = 557.645 và tỷ lệ
+19,70\%. Khi lọc Attack, tỷ lệ trong phạm vi lọc là 100\%. Bộ kiểm tra gồm
+19 ca unit/HTTP của dashboard và lineage đã đạt; kiểm tra trình duyệt đã thực hiện
+trên cả bốn đầu ra, hướng truy vết, bộ lọc, tập rỗng, xuất JSON và bố cục tablet.
+Các kết quả này kiểm chứng tính nhất quán chức năng, không chứng minh nhãn nguồn
+hoàn toàn chính xác.
+
+Lineage hiện được khai báo ở cấp tệp, bước xử lý và chỉ số cho bốn đầu ra, chưa tự
+phân tích SQL/Python hoặc truy từng bản ghi về CSV. Sơ đồ phản ánh nguồn Parquet
+của dashboard đang chạy. SQL tương đương chỉ mô tả phép tính để đối chiếu, không
+được trình bày như kết nối PostgreSQL đã triển khai. Khi công thức hoặc pipeline
+thay đổi, danh mục metadata cũng cần được cập nhật. Phần này vận dụng Metadata
+Repository và data lineage trong bài OLTP/OLAP, cùng các nguyên tắc mã hóa trực
+quan của học phần.

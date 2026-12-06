@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "checks": [
+    "default values",
+    "upstream/downstream",
+    "all four metrics",
+    "filtered denominator",
+    "empty scope",
+    "JSON export",
+    "tablet layout",
+    "existing traffic screen"
+  ],
+  "pageErrors": []
+}

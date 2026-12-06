@@ -1,0 +1,263 @@
+{
+  "schema_version": 1,
+  "revision": "c7b9f3dc184f",
+  "mode": "declared",
+  "runtime_source": "Parquet",
+  "description": "Metadata khai báo theo mã nguồn, không phải công cụ tự phân tích SQL hoặc truy vết từng bản ghi.",
+  "metrics": [
+    {
+      "id": "total_flows",
+      "title": "Tổng flow",
+      "unit": "flow",
+      "kind": "kpi",
+      "formula": "N = số bản ghi sau khi áp dụng bộ lọc",
+      "sql": "SELECT COUNT(*) AS flows FROM scoped_flows;",
+      "columns": [
+        "timestamp",
+        "protocol",
+        "label_binary",
+        "attack_type",
+        "source_ip",
+        "destination_ip"
+      ],
+      "rule": "Cộng được giữa các nhóm không giao nhau. Một flow xuất hiện ở nhiều nhóm thì không cộng các nhóm đó.",
+      "caveat": "Đếm bản ghi flow, không phải số gói tin hoặc số kết nối TCP.",
+      "output": "analytics.totals.flows",
+      "screen": "Threat Hunting",
+      "terminal": "kpi_total"
+    },
+    {
+      "id": "attack_flows",
+      "title": "Flow tấn công",
+      "unit": "flow",
+      "kind": "kpi",
+      "formula": "A = SUM(label_binary) trên dữ liệu đã lọc, với nhãn 0/1",
+      "sql": "SELECT COALESCE(SUM(label_binary), 0) AS attacks FROM scoped_flows;",
+      "columns": [
+        "label_binary"
+      ],
+      "rule": "Cộng được giữa các nhóm flow không giao nhau. Tập rỗng trả 0.",
+      "caveat": "Dùng nhãn nguồn CIC-IDS2017; không phải dự đoán của mô hình.",
+      "output": "analytics.totals.attacks",
+      "screen": "Threat Hunting",
+      "terminal": "kpi_attack"
+    },
+    {
+      "id": "attack_ratio",
+      "title": "Tỷ lệ flow tấn công",
+      "unit": "%",
+      "kind": "kpi",
+      "formula": "R = 100 × A / N; không có dữ liệu khi N = 0",
+      "sql": "SELECT 100.0 * SUM(label_binary) / NULLIF(COUNT(*), 0) AS attack_pct FROM scoped_flows;",
+      "columns": [
+        "label_binary"
+      ],
+      "rule": "Tính lại từ tổng A và N sau khi lọc. Không cộng tỷ lệ, không lấy trung bình đơn giản tỷ lệ các nhóm.",
+      "caveat": "Nếu lọc nhãn Attack, tỷ lệ 100% là tỷ lệ trong phạm vi lọc, không phải chất lượng mô hình.",
+      "output": "100 * analytics.totals.attacks / analytics.totals.flows",
+      "screen": "Threat Hunting",
+      "terminal": "kpi_ratio"
+    },
+    {
+      "id": "hourly_flows",
+      "title": "Lưu lượng theo giờ",
+      "unit": "flow/giờ",
+      "kind": "chart",
+      "formula": "Nhóm timestamp theo giờ, đếm số flow và cộng label_binary trong từng nhóm",
+      "sql": "SELECT date_trunc('hour', timestamp) AS bucket, COUNT(*) AS flows, SUM(label_binary) AS attacks FROM scoped_flows GROUP BY 1 ORDER BY 1;",
+      "columns": [
+        "timestamp",
+        "label_binary"
+      ],
+      "rule": "Tổng số flow các giờ bằng N trong phạm vi lọc. Chỉ bổ sung giờ trống trong cửa sổ quan sát của từng ngày.",
+      "caveat": "Giữ giờ dataset, tách các ngày. Giờ đầu/cuối có thể không đủ 60 phút; không coi là các giờ quan sát đầy đủ.",
+      "output": "analytics.timeline (grain=hour)",
+      "screen": "Network Traffic",
+      "terminal": "chart_hourly"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "raw_csv",
+      "title": "CSV CIC-IDS2017",
+      "kind": "source",
+      "stage": 0,
+      "description": "8 CSV TrafficLabelling. Lineage khai báo cấp tập dữ liệu, không truy từng bản ghi raw.",
+      "columns": [],
+      "references": [
+        "reports/dataset_scope.md"
+      ]
+    },
+    {
+      "id": "cleaning",
+      "title": "Làm sạch R1–R10",
+      "kind": "process",
+      "stage": 1,
+      "description": "Loại dòng rỗng, bản sao; chuẩn hóa nhãn, thời gian; chuyển Infinity thành NaN. Giữ các sentinel theo quy tắc của dự án.",
+      "columns": [],
+      "references": [
+        "preprocessing/clean_cicids2017.py",
+        "reports/cleaning_log.json"
+      ]
+    },
+    {
+      "id": "parquet",
+      "title": "Parquet đã xử lý",
+      "kind": "dataset",
+      "stage": 2,
+      "description": "Nguồn dữ liệu thực tế của máy chủ dashboard. PostgreSQL là nhánh lưu trữ/truy vấn riêng.",
+      "columns": [],
+      "references": [
+        "data/processed/clean_cicids2017.parquet"
+      ]
+    },
+    {
+      "id": "filtered_flows",
+      "title": "Flow sau bộ lọc",
+      "kind": "process",
+      "stage": 3,
+      "description": "Store nạp 16 cột từ Parquet; Store.scope áp dụng đồng thời các điều kiện lọc trước tổng hợp.",
+      "columns": [
+        "timestamp",
+        "protocol",
+        "attack_type",
+        "label_binary",
+        "source_ip",
+        "destination_ip"
+      ],
+      "references": [
+        "dashboard/server.py:Store.__init__",
+        "dashboard/server.py:Store.scope"
+      ]
+    },
+    {
+      "id": "count_flows",
+      "title": "Đếm tổng flow N",
+      "kind": "aggregate",
+      "stage": 4,
+      "description": "len(df) trên tập flow đã lọc; không lấy số dòng toàn bộ khi có bộ lọc.",
+      "columns": [],
+      "references": [
+        "dashboard/server.py:Store.analytics"
+      ]
+    },
+    {
+      "id": "sum_attacks",
+      "title": "Tổng nhãn Attack A",
+      "kind": "aggregate",
+      "stage": 4,
+      "description": "Cộng label_binary (0/1) sau khi lọc. Không gọi mô hình hay sửa nhãn nguồn.",
+      "columns": [
+        "label_binary"
+      ],
+      "references": [
+        "dashboard/server.py:Store.analytics"
+      ]
+    },
+    {
+      "id": "kpi_ratio",
+      "title": "Tỷ lệ flow tấn công",
+      "kind": "output",
+      "stage": 5,
+      "description": "R = 100 × A / N; không có dữ liệu khi N = 0",
+      "columns": [
+        "label_binary"
+      ],
+      "references": [
+        "dashboard/app.js:kpis"
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "source": "raw_csv",
+      "target": "cleaning",
+      "relation": "data"
+    },
+    {
+      "source": "cleaning",
+      "target": "parquet",
+      "relation": "data"
+    },
+    {
+      "source": "parquet",
+      "target": "filtered_flows",
+      "relation": "data"
+    },
+    {
+      "source": "filtered_flows",
+      "target": "count_flows",
+      "relation": "data"
+    },
+    {
+      "source": "filtered_flows",
+      "target": "sum_attacks",
+      "relation": "data"
+    },
+    {
+      "source": "count_flows",
+      "target": "kpi_ratio",
+      "relation": "data"
+    },
+    {
+      "source": "sum_attacks",
+      "target": "kpi_ratio",
+      "relation": "data"
+    }
+  ],
+  "filter_rules": [
+    {
+      "key": "start/end",
+      "rule": "Ngày bắt đầu đến hết ngày kết thúc, theo giờ dataset."
+    },
+    {
+      "key": "protocol",
+      "rule": "Giao thức bằng giá trị đã chọn; all giữ mọi giao thức."
+    },
+    {
+      "key": "label",
+      "rule": "Benign/Attack dùng label_binary; loại cụ thể dùng attack_type."
+    },
+    {
+      "key": "ip",
+      "rule": "Chuỗi tìm kiếm xuất hiện trong IP nguồn hoặc IP đích."
+    },
+    {
+      "key": "source/destination",
+      "rule": "Khớp chính xác IP nguồn/đích khi điều tra incident."
+    },
+    {
+      "key": "after/before",
+      "rule": "Cửa sổ nửa mở: timestamp >= after và timestamp < before."
+    }
+  ],
+  "metric_id": "attack_ratio",
+  "focus": "kpi_ratio",
+  "direction": "downstream",
+  "highlighted": [
+    "kpi_ratio"
+  ],
+  "affected_metrics": [
+    "attack_ratio"
+  ],
+  "filters": {
+    "start": "2017-07-03",
+    "end": "2017-07-07",
+    "protocol": "all",
+    "label": "all",
+    "ip": "",
+    "source": "",
+    "destination": "",
+    "after": "",
+    "before": ""
+  },
+  "values": {
+    "total_flows": 2830540,
+    "attack_flows": 557645,
+    "attack_ratio": 19.701011114486988,
+    "hourly_flows": {
+      "flows": 2830540,
+      "buckets": 50
+    }
+  }
+}

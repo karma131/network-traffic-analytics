@@ -1,0 +1,67 @@
+% Reconstructed editable theme; the original theme was not supplied.
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{beamerthemehust}[2026/12/01 Reconstructed HUST theme]
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\RequirePackage{booktabs,array,makecell,tabularx}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\RequirePackage{colortbl}
+\definecolor{hustnavy}{HTML}{083B6B}
+\definecolor{hustred}{HTML}{CC0033}
+\definecolor{hustredbg}{HTML}{FCE9ED}
+\definecolor{hustgray}{HTML}{E9EDF2}
+\definecolor{hustblue}{HTML}{0076BA}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{structure}{fg=hustred}
+\setbeamercolor{frametitle}{fg=white,bg=hustnavy}
+\setbeamercolor{block title}{fg=hustnavy,bg=hustgray}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamercolor{alerted text}{fg=hustred}
+\setbeamerfont{frametitle}{size=\large,series=\bfseries}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{itemize item}{\color{hustred}\scriptsize$\blacktriangleright$}
+\setbeamertemplate{itemize subitem}{\color{hustred}\tiny$\blacktriangleright$}
+\setbeamersize{text margin left=6mm,text margin right=6mm}
+\setbeamertemplate{frametitle}{%
+\nointerlineskip\begin{beamercolorbox}[wd=\paperwidth,ht=6.5mm,dp=1.5mm,leftskip=6mm]{frametitle}\insertframetitle\end{beamercolorbox}\vspace{3mm}}
+\setbeamercolor{footer left}{fg=white,bg=hustred!50!black}
+\setbeamercolor{footer right}{fg=white,bg=hustred}
+\setbeamertemplate{footline}{\leavevmode\hbox{%
+\begin{beamercolorbox}[wd=.78\paperwidth,ht=3mm,dp=1mm,leftskip=3mm]{footer left}\fontsize{4.5}{5}\selectfont Nhóm 5 -- Quản trị dữ liệu và trực quan hóa\end{beamercolorbox}%
+\begin{beamercolorbox}[wd=.22\paperwidth,ht=3mm,dp=1mm,rightskip=3mm plus1fil]{footer right}\hfill\fontsize{5}{6}\selectfont\insertframenumber/\inserttotalframenumber\end{beamercolorbox}}}
+\renewcommand\theadfont{\bfseries\color{hustnavy}}
+\newcommand{\pt}[2]{\item \textbf{#1}: #2}
+\newcommand{\best}[1]{\textbf{\color{hustnavy}#1}}
+\newcommand{\smallnote}[1]{\par\vspace{1mm}{\scriptsize\color{black!65}#1\par}}
+\newcommand{\bottomnote}[1]{\par\vfill{\scriptsize\color{black!65}#1\par}}
+\newcommand{\coverframe}[4]{%
+{\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{figures/cover-background.png}}%
+\begin{frame}[plain]\vspace{21mm}%
+\begin{minipage}{.85\textwidth}
+{\color{hustnavy}\fontsize{13}{17}\selectfont\bfseries #1\par}
+\vspace{2mm}{\color{hustnavy}\normalsize\bfseries #2\par}
+\vspace{4mm}{\small #3\par}
+\vspace{2mm}{\footnotesize #4\par}
+\end{minipage}\end{frame}}}
+\newcommand{\closingframe}[2]{%
+{\setbeamertemplate{background}{\includegraphics[width=\paperwidth,height=\paperheight]{figures/cover-background.png}}%
+\begin{frame}[plain]\vfill
+{\color{hustnavy}\LARGE\bfseries #1\par}\vspace{7mm}
+{\color{hustred}\large #2\par}\vfill\end{frame}}}
+\newcommand{\archdiagram}[2]{%
+\begin{tikzpicture}[box/.style={draw=hustnavy,rounded corners=2pt,fill=white,align=center,text width=2.65cm,minimum height=1cm,font=\small},arr/.style={-{Latex},thick,hustnavy}]
+\node[box] (raw) at (0,0) {8 tệp CSV thô\\{\scriptsize CIC-IDS2017}};
+\node[box,draw=hustred] (clean) at (3.35,0) {Tiền xử lý\\{\scriptsize 10 quy tắc làm sạch}};
+\node[box,draw=hustred] (parquet) at (6.7,0) {Parquet\\{\scriptsize 2,830,540 flow}};
+\node[box,draw=hustred] (db) at (10.05,0) {PostgreSQL\\{\scriptsize 9 bảng tổng hợp}};
+\node[box,draw=hustred,text width=5.8cm] (ml) at (1.7,-1.7) {Mô hình phát hiện tấn công\\{\scriptsize 66 đặc trưng, 6 mô hình, đọc Parquet}};
+\node[box,text width=5.8cm] (eda) at (8.35,-1.7) {Phân tích khám phá\\{\scriptsize Phân bố, thời gian, giao thức}};
+\draw[arr] (raw)--(clean);\draw[arr] (clean)--(parquet);\draw[arr] (parquet)--(db);\draw[arr] (db)--(db.south |- eda.north);
+\node[above=1mm of clean.north,anchor=south west,font=\tiny] {Tầng 1};
+\node[above=1mm of db.north,anchor=south west,font=\tiny] {Tầng 2};
+\node[above=1mm of eda.north,anchor=south west,font=\tiny] {Tầng 3};
+\node[above=1mm of ml.north,anchor=south west,font=\tiny] {Tầng 4};
+\node[fill=hustnavy,text=white,rounded corners,align=center,text width=12.7cm,minimum height=.55cm,font=\scriptsize\bfseries] at (5.02,-3) {#1};
+\end{tikzpicture}\par\smallnote{#2}}

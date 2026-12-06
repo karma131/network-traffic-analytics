@@ -206,16 +206,17 @@ models/
 
 ## Dashboard local — FlowLens
 
-Giao diện 6 màn hình theo prototype Stitch: tổng quan, lưu lượng, phân tích
-tấn công, kết nối IP, đánh giá mô hình và chất lượng dữ liệu.
+Dashboard có 7 màn hình, gồm tổng quan, hàng đợi cảnh báo, phân tích tấn công,
+lưu lượng, kết nối IP, đánh giá mô hình và chất lượng dữ liệu.
 
 ```powershell
 & .\.venv\Scripts\python.exe -X utf8 dashboard/server.py
 ```
 
-Mở [http://127.0.0.1:8050](http://127.0.0.1:8050). Cần có processed Parquet;
-không cần PostgreSQL hay model `.joblib` để demo. Hỗ trợ bộ lọc liên kết,
-chọn cửa sổ thời gian, khám phá IP, chi tiết flow, xuất CSV.
+Mở [http://127.0.0.1:8050](http://127.0.0.1:8050). Dashboard mặc định đọc
+`public.traffic_flows` từ PostgreSQL qua `DATABASE_URL` rồi lọc và tổng hợp
+bằng Python. Dùng `--source parquet` để mở bằng tệp đã làm sạch khi demo offline.
+Dashboard hỗ trợ bộ lọc liên kết, khám phá IP, chi tiết flow và xuất CSV.
 Hướng dẫn và kịch bản demo: [dashboard/README.md](dashboard/README.md).
 
 ## Status

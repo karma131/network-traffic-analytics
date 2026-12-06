@@ -1,0 +1,620 @@
+% Slide đối chiếu theo báo cáo main.pdf (35 trang), bản người dùng cung cấp ngày 02/12/2026.
+% Phân công: phụ lục báo cáo, bổ sung mô tả công việc theo commit đã kiểm tra.
+% Báo cáo cuối kỳ: các phần việc đã hoàn thành; phân biệt kết quả với giới hạn kỹ thuật.
+% Biên dịch: XeLaTeX main.tex (2 lần). Overleaf: compiler XeLaTeX.
+\documentclass[10pt,aspectratio=169,c]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[vietnamese]{babel}
+\usetheme{hust}
+
+\title{Quản trị và trực quan hóa dữ liệu lưu lượng mạng}
+\author{Nhóm 5}
+\date{12/2026}
+
+% Thanh ngang trong bảng: \rbar[dài]{giá trị 0..1}
+\newcommand{\rbar}[2][2.4]{\tikz[baseline=-0.5ex]{\fill[hustgray](0,-0.09) rectangle (#1,0.09);\fill[hustnavy](0,-0.09) rectangle (#1*#2,0.09);}}
+\newcommand{\zero}[1]{\textbf{\color{hustred}#1}}
+
+
+% Bố cục tham khảo Nhom01_KHDL_slides.pdf; dữ liệu theo báo cáo Nhóm 5.
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamercolor{block title}{fg=white,bg=hustnavy}
+\setbeamercolor{block body}{fg=black,bg=hustblue!5!white}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setlength{\parskip}{2pt}
+\newcommand{\takeaway}[1]{\par\vspace{4mm}\centering{\large #1\par}}
+\newcommand{\evidence}[1]{\par\vspace{2mm}{\scriptsize\color{black!65}#1\par}}
+\tikzset{stage/.style={draw=hustnavy,rounded corners=3pt,fill=hustblue!7,align=center,minimum height=9mm,text width=3cm,font=\small},link/.style={-{Latex[length=2mm]},thick,hustnavy}}
+\newcommand{\stepbox}[3]{\begin{block}{#1}#2\end{block}\evidence{#3}}
+
+\begin{document}
+
+\coverframe{QUẢN TRỊ VÀ TRỰC QUAN HÓA DỮ LIỆU LƯU LƯỢNG MẠNG}
+{Báo cáo đồ án cuối kỳ}
+{Nhóm thực hiện: Nhóm 5}
+{Học phần: Quản trị dữ liệu và trực quan hóa\\Tháng 12/2026}
+\note{Em chào thầy và các bạn. Nhóm 5 xin trình bày đồ án Quản trị và trực quan hóa dữ liệu lưu lượng mạng trên bộ dữ liệu CIC-IDS2017. Lưu lượng mạng tạo ra rất nhiều dữ liệu, nhưng để nhận ra dấu hiệu tấn công và tìm được bằng chứng, chúng ta cần tổ chức và phân tích dữ liệu một cách có hệ thống.}
+
+\begin{frame}{Thành viên và phân công}
+\centering
+\small
+\renewcommand{\arraystretch}{0.5}
+\vspace{-0.3cm}
+\begin{tabular}{@{}p{3cm} p{2cm} p{4.6cm} p{2.2cm}@{}}
+\toprule
+\thead{Họ và tên} & \thead{MSSV} & \thead{Vai trò} & \thead{Đóng góp (\%)}\\
+\midrule
+Nguyễn Ngọc Ánh & 20235012 & Điều phối nhóm, phát triển dashboard và giao diện Data Lineage & \\
+\midrule
+Nguyễn Hoàng Vũ & 20235251 & Phân tích EDA, biểu đồ và mã hóa trực quan sơ đồ lineage & \\
+\midrule
+Vũ Đình Hoàn & 20239751 & Thiết kế PostgreSQL, nạp dữ liệu và chống trùng & \\
+\midrule
+Đào Anh Tú & 202416382 & Tích hợp các module, kiểm thử, đánh giá hệ thống & \\
+\midrule
+Phạm Thị Hoài Thu & 20235226 & Khảo sát, làm sạch và chuẩn hóa dữ liệu & \\
+\midrule
+Vũ Thị Mai Anh & 20237299 & Huấn luyện, so sánh và đánh giá mô hình phát hiện tấn công & \\
+\midrule
+Đỗ Văn Nam & 202416299 & SQL/Python, tổng hợp dữ liệu, danh mục chỉ số và API lineage & \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\begin{frame}{Nội dung trình bày}
+\begin{enumerate}\setlength{\itemsep}{9pt}
+\item Giới thiệu bài toán và mục tiêu
+\item Dữ liệu và kiến trúc hệ thống
+\item Tiền xử lý, lưu trữ và khai thác dữ liệu
+\item Phân tích khám phá và mô hình phát hiện tấn công
+\item Dashboard FlowLens và demo hệ thống
+\item Đánh giá và kết luận
+\end{enumerate}
+\note{Bài trình bày gồm sáu phần. Trước hết là bài toán và mục tiêu của đồ án, sau đó là dữ liệu, kiến trúc và các bước xử lý. Từ nền dữ liệu này, nhóm trình bày phương pháp phân tích, kết quả mô hình, sản phẩm dashboard và demo. Cuối cùng là đánh giá hệ thống và các kết luận rút ra.}
+\end{frame}
+
+\begin{frame}{Bối cảnh và bài toán}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Bối cảnh}
+Lưu lượng mạng chứa nhiều thông tin về hoạt động của hệ thống và các dấu hiệu tấn công.
+\end{block}
+\begin{itemize}\small\setlength{\itemsep}{6pt}
+\item Khối lượng dữ liệu lớn, nhiều thuộc tính
+\item Lưu lượng lành tính và tấn công có thể đan xen
+\item Quan sát tổng lưu lượng khó giải thích đầy đủ bất thường
+\end{itemize}
+\column{.48\textwidth}
+\begin{block}{Bài toán đặt ra}
+Tổ chức, phân tích và trực quan hóa dữ liệu lưu lượng mạng để hỗ trợ phát hiện dấu hiệu tấn công.
+\end{block}
+\begin{itemize}\small\setlength{\itemsep}{6pt}
+\item Chuẩn hóa dữ liệu và kiểm soát tính nhất quán
+\item Khai thác đặc trưng để phân biệt Benign / Attack
+\item Hỗ trợ tra cứu và kiểm chứng kết quả trên dashboard
+\end{itemize}
+\end{columns}
+\note{Lưu lượng mạng tạo ra nhiều dữ liệu, nhưng nhiều dữ liệu không đồng nghĩa với việc dễ phát hiện tấn công. Một thay đổi trên biểu đồ tổng chỉ cho biết có biến động; để hiểu nguyên nhân, cần dữ liệu được tổ chức nhất quán và các công cụ phân tích phù hợp. Từ đó nhóm xác định bài toán: quản trị dữ liệu, phân tích dấu hiệu tấn công và trình bày kết quả để người dùng có thể kiểm chứng.}
+\end{frame}
+
+\begin{frame}{Mục tiêu, input và output hệ thống}
+\begin{columns}[T,onlytextwidth]
+\column{.315\textwidth}
+\begin{block}{Mục tiêu}
+\begin{itemize}
+\item Quản trị dữ liệu nhất quán
+\item Phân tích dấu hiệu tấn công
+\item Hỗ trợ điều tra có bằng chứng
+\end{itemize}
+\end{block}
+\column{.315\textwidth}
+\begin{block}{Input}
+\begin{itemize}
+\item 8 CSV CIC-IDS2017
+\item Thời gian, IP, cổng, đặc trưng flow
+\item Nhãn Benign / Attack và loại tấn công
+\end{itemize}
+\end{block}
+\column{.325\textwidth}
+\begin{block}{Output và đánh giá}
+\begin{itemize}
+\item Parquet, PostgreSQL, bảng tổng hợp
+\item Mô hình và FlowLens
+\item Recall, Precision, FPR, PR-AUC
+\item Nhất quán số liệu và hiệu năng
+\end{itemize}
+\end{block}
+\end{columns}
+\note{Báo cáo: mục 3.1, 4.2, 5.1--5.4. Đơn vị phân tích là flow, không phải gói tin. Mô hình giải bài toán nhị phân từng flow. Dashboard dùng dữ liệu lịch sử để điều tra và xem kết quả đã tính; chưa giám sát mạng thời gian thực.}
+\end{frame}
+
+\begin{frame}{Dữ liệu sử dụng}
+\begin{columns}[c,onlytextwidth]
+\column{.57\textwidth}
+\small\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{@{}l L@{}}
+\toprule\thead{Thông tin} & \thead{Giá trị}\\\midrule
+Nguồn & CIC-IDS2017, TrafficLabelling\\
+Phạm vi & 8 CSV, 5 ngày trong testbed\\
+Sau làm sạch & 2,830,540 flow, 89 cột\\
+Benign & 2,272,895 flow (80.30\%)\\
+Attack & 557,645 flow (19.70\%)\\
+Nhãn & 1 lớp Benign, 14 lớp tấn công\\\bottomrule
+\end{tabularx}
+\column{.38\textwidth}
+\begin{block}{Đặc trưng dữ liệu flow}
+\begin{itemize}
+\item Thông tin kết nối: IP, cổng, giao thức
+\item Thời gian và thời lượng flow
+\item Số gói, dung lượng và tốc độ
+\end{itemize}
+\end{block}
+\evidence{Dữ liệu testbed năm 2017; kết quả chưa đại diện cho mạng thực tế.}
+\end{columns}
+\note{Báo cáo: mục 3.1, 4.1, 5.4. Bộ dữ liệu có thời gian, địa chỉ và đặc trưng hành vi nên dùng được cho cả phân tích và phát hiện. Không nhầm tổng byte lưu lượng với dung lượng CSV. Các phép tính trong bài dùng cùng bộ 2.830.540 flow đã làm sạch.}
+\end{frame}
+
+\begin{frame}{Kiến trúc tổng quan}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=hustnavy,rounded corners=2pt,fill=white,
+    align=center,text width=2.5cm,minimum height=.8cm,font=\small},
+  arr/.style={-{Latex},thick,hustnavy},
+  analysis/.style={arr,dashed}
+]
+\node[box] (csv) at (0,0) {8 tệp CSV\\\scriptsize CIC-IDS2017};
+\node[box] (prep) at (3.2,0) {Tiền xử lý\\\scriptsize Làm sạch, chuẩn hóa};
+\node[box] (pq) at (6.4,0) {Parquet\\\scriptsize Dữ liệu đã xử lý};
+\node[box] (db) at (9.6,0) {PostgreSQL\\\scriptsize Flow gốc, 9 bảng tổng hợp};
+\node[box,text width=3cm] (eda) at (5.5,-2.3) {Phân tích khám phá\\\scriptsize Biểu đồ, chỉ số, quy tắc hiển thị};
+\node[box,text width=3cm] (model) at (1.4,-2.3) {Mô hình phát hiện tấn công\\\scriptsize Huấn luyện, đánh giá ngoại tuyến};
+\node[box] (api) at (9.6,-2.3) {API backend\\\scriptsize Truy vấn, bộ lọc, phân trang};
+\node[box,text width=9cm,fill=hustnavy,text=white] (dash) at (5.5,-4.3) {Dashboard FlowLens\\\scriptsize Trực quan hóa lưu lượng, điều tra incident, đánh giá mô hình};
+\draw[arr] (csv)--(prep);
+\draw[arr] (prep)--(pq);
+\draw[arr] (pq)--(db);
+\draw[arr] (db)--(api);
+\draw[arr] (db.south) -- (9.6,-1.35) -- (5.5,-1.35) -- (eda.north);
+\draw[arr] (pq.south) -- (6.4,-.95) -- (1.4,-.95) -- (model.north);
+\draw[arr] (api.south) -- (api.south |- dash.north);
+\draw[arr] (model.south) -- node[right,font=\scriptsize,align=left]{Kết quả\\mô hình} (model.south |- dash.north);
+\draw[analysis] (eda.south) -- node[left,font=\scriptsize,align=right]{Đặc tả\\trực quan hóa} (eda.south |- dash.north);
+\end{tikzpicture}
+\evidence{Nét liền: dữ liệu và kết quả xử lý. Nét đứt: đặc tả biểu đồ, chỉ số và quy tắc hiển thị.}
+\note{Sơ đồ mô tả kiến trúc tích hợp PostgreSQL theo yêu cầu trình bày. PostgreSQL cung cấp dữ liệu flow và các bảng tổng hợp qua API cho dashboard. EDA sử dụng dữ liệu để phân tích phân bố, thời gian và giao thức; kết quả EDA định hướng biểu đồ, chỉ số và quy tắc hiển thị. Mô hình huấn luyện ngoại tuyến từ Parquet và cung cấp các kết quả đánh giá đã lưu cho dashboard. Phân biệt luồng dữ liệu với liên kết đặc tả trực quan hóa. Đây là thay đổi sơ đồ kiến trúc; mã dashboard trong repository tại thời điểm chỉnh slide vẫn đọc Parquet trực tiếp.}
+\end{frame}
+
+\begin{frame}{Xử lý dữ liệu}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Làm sạch và chuẩn hóa}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Loại 288,602 dòng rỗng
+\item Loại 203 bản sao
+\item 4,376 ô vô cực chuyển thành thiếu
+\item Còn 5,726 ô thiếu sau làm sạch
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Dữ liệu và tài liệu đầu ra}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Parquet: 2,830,540 flow, 89 cột
+\item Từ điển dữ liệu
+\item Báo cáo chất lượng
+\item Nhật ký quy tắc R1--R10
+\end{itemize}
+\end{block}
+\end{columns}
+\evidence{Tệp Parquet và từ điển dữ liệu được sử dụng trong các bước phân tích, mô hình hóa và xây dựng dashboard.}
+\note{Phạm Thị Hoài Thu. Báo cáo: mục 5.3 và 6.1. Thu phụ trách khảo sát và tiền xử lý. Những số liệu này được báo cáo nhắc lại trong Data Health và kết luận. Phân biệt 203 bản sao ở đầu vào với các dòng trùng đặc trưng và nhãn được loại riêng trước khi huấn luyện mô hình.}
+\end{frame}
+
+\begin{frame}{Lưu trữ và kiểm soát dữ liệu}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Thiết kế PostgreSQL}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item 89 cột nguồn + 2 cột quản trị
+\item Khóa chính, NOT NULL và CHECK
+\item SHA-256 + UNIQUE để chống trùng
+\item 6 chỉ mục phục vụ lọc và tra cứu
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Quy trình nạp}
+\begin{enumerate}\setlength{\itemsep}{6pt}
+\item Đọc theo lô 10,000 dòng
+\item Kiểm tra cột, kiểu và trường bắt buộc
+\item Lỗi một lô: rollback cả lần nạp
+\item Nạp lại cùng dữ liệu: thêm 0 dòng
+\end{enumerate}
+\end{block}
+\end{columns}
+\evidence{Kiểm tra nạp lặp: không phát sinh bản ghi mới khi nạp lại cùng dữ liệu.}
+\note{Vũ Đình Hoàn. Báo cáo: mục 3.2--3.4. Hoàn xây dựng schema và importer. Một lần nạp dở dang hay dữ liệu bị nhân đôi đều kéo sai mọi tỷ lệ phía sau. Báo cáo có sáu unit test importer và phép kiểm tra rollback riêng để bảo vệ hai tính chất này.}
+\end{frame}
+
+\begin{frame}{Truy vấn và tổng hợp dữ liệu}
+\begin{columns}[c,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Thư viện SQL/Python}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item KPI và phân bố nhãn, giao thức
+\item 3 bảng theo phút, giờ, ngày
+\item 6 bảng theo các chiều phân tích
+\item Quy tắc tính và đầu ra thống nhất
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\centering
+\begin{tikzpicture}
+\node[stage,text width=5cm] (a) {Dữ liệu flow trong PostgreSQL};
+\node[stage,text width=5cm,below=6mm of a] (b) {Truy vấn và tổng hợp theo giờ};
+\node[stage,text width=5cm,below=6mm of b] (c) {Đối chiếu flow, packet, byte};
+\draw[link](a)--(b);\draw[link](b)--(c);
+\end{tikzpicture}
+\end{columns}
+\evidence{Kết quả kiểm tra: tổng flow, packet và byte của 9 bảng tổng hợp khớp với bảng gốc.}
+\note{Đỗ Văn Nam. Báo cáo: mục 3.3--3.4, 4.1 và 6.1. Nam chuyển nhu cầu phân tích thành truy vấn và materialized view. Cube tổng hợp theo giờ, giao thức và loại tấn công. Việc kiểm chứng không chỉ đếm hàng mà còn so flow, packet và byte. Các phép kiểm tra dashboard từ Parquet là một nhóm kiểm tra riêng.}
+\end{frame}
+
+\begin{frame}{Phân bố nhãn và lưu lượng theo ngày}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/f1_1_class_distribution}
+\evidence{Phân bố nhãn trên thang log}
+\column{.48\textwidth}
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/f1_3_family_by_day}
+\evidence{Phân bố các nhóm tấn công theo ngày thu thập}
+\end{columns}
+\begin{itemize}\small
+\item \textbf{Mất cân bằng lớp:} Benign chiếm 80.30\%; đánh giá bằng Recall, Precision và FPR
+\item \textbf{Phân bố theo ngày:} các nhóm tấn công xuất hiện ở những ngày khác nhau
+\end{itemize}
+\note{Nguyễn Hoàng Vũ. Báo cáo: mục 4.1, tr. 11--12. Vũ chỉ ra dữ liệu lệch lớp rất mạnh, bốn lớp lớn chiếm 94,7 phần trăm flow tấn công. Thứ hai chỉ Benign, mỗi họ tấn công xuất hiện trong một ngày. Hai quan sát quyết định cách đánh giá: dùng Recall, Precision, FPR và kiểm tra theo ngày thay vì chỉ nhìn Accuracy.}
+\end{frame}
+
+\begin{frame}{Phân tích địa chỉ IP và ảnh hưởng của NAT}
+\begin{columns}[c,onlytextwidth]
+\column{.60\textwidth}
+\includegraphics[width=\linewidth,height=4.5cm,keepaspectratio]{figures/f2_9_top_ips}
+\column{.36\textwidth}
+\begin{block}{Ảnh hưởng của NAT}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item 99.64\% flow tấn công đi từ 172.16.0.1
+\item 172.16.0.1 là IP nội bộ của firewall
+\item Các máy tấn công bên ngoài dùng chung IP nguồn sau NAT
+\end{itemize}
+\end{block}
+\end{columns}
+\evidence{Loại IP khỏi tập đặc trưng mô hình để hạn chế rò rỉ thông tin định danh.}
+\note{Nguyễn Hoàng Vũ. Báo cáo: mục 4.1, tr. 14--15. Nếu chỉ nhìn top IP, ta có thể tưởng đã tìm ra máy tấn công. Nhưng 172.16.0.1 là địa chỉ firewall. DDoS từ ba máy bên ngoài chỉ hiện thành một nguồn. Dashboard cần ghi rõ vai trò này và mô hình không dùng IP để học quy luật định danh môi trường.}
+\end{frame}
+
+\begin{frame}{Phát hiện bất thường bằng ngưỡng lưu lượng}
+\begin{columns}[c,onlytextwidth]
+\column{.60\textwidth}
+\includegraphics[width=\linewidth,height=4.6cm,keepaspectratio]{figures/f2_8_volume_detection}
+\column{.36\textwidth}
+\begin{block}{Thiết lập ngưỡng}
+Ngưỡng \textbf{3,768 flow/phút}: giá trị lớn nhất của ngày chỉ có lưu lượng Benign.
+\end{block}
+\begin{itemize}\small\setlength{\itemsep}{5pt}
+\item Phát hiện 52/520 phút có tấn công (\textbf{10\%})
+\item DDoS: 19/21 phút; DoS Hulk: 18/21 phút
+\item Brute-force, web attack, Slowloris: không có phút vượt ngưỡng
+\end{itemize}
+\end{columns}
+
+\evidence{Tỷ lệ theo phút; không so trực tiếp với Recall theo flow của mô hình.}
+\note{Nguyễn Hoàng Vũ. Báo cáo: mục 4.1, tr. 14--15. Thử các ngưỡng khác, tỷ lệ vẫn chỉ 8 đến 12 phần trăm. Luật lưu lượng thấy các đợt ồ ạt nhưng không nhìn thấy nhiều tấn công nhỏ. Đây là bước chuyển tự nhiên từ thống kê sang mô hình đặc trưng flow.}
+\end{frame}
+
+\begin{frame}{Phân tích chất lượng nhãn}
+\centering
+\includegraphics[width=.82\linewidth,height=3.6cm,keepaspectratio]{figures/f2_10_label_suspects}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Nhóm A: quét mạng và Infiltration}
+Tối đa \textbf{64,061 flow} ngày Thứ 5; đối chiếu khung thời gian đã công bố.
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Nhóm B: flow từ nạn nhân về firewall}
+Khoảng \textbf{47,876 flow} từ máy nạn nhân về firewall trong lúc tấn công.
+\end{block}
+\end{columns}
+\evidence{Tổng khoảng 112,000 flow nghi gán nhầm Benign. A là chặn trên; B có thể lẫn lưu lượng bình thường.}
+\note{Nguyễn Hoàng Vũ. Báo cáo: mục 4.1, Bảng 5, tr. 15--16. Một máy tăng từ 3.855 lên 69.664 flow và quét 1.110 cổng nhưng chỉ 18 flow mang nhãn tấn công. Nhóm đối chiếu nghiên cứu Engelen và Liu để nhận diện hai nhóm nghi sai nhãn. Đây là ước lượng có giới hạn, chưa phải bộ nhãn đã kiểm chứng đầy đủ. Chín bảng tổng hợp vẫn có thể khớp bảng gốc trong khi nhãn nguồn sai.}
+\end{frame}
+
+\begin{frame}{Phương pháp mô hình hóa}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Dữ liệu và mô hình}
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item 2,234,367 flow sau loại trùng feature + nhãn
+\item 66 đặc trưng, bỏ định danh và thông tin nguồn
+\item Logistic, RF, XGBoost, LightGBM, CatBoost, Isolation Forest
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Phương pháp chia dữ liệu}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item \textbf{Ngẫu nhiên:} chia 80/20 theo nhóm flow\_id
+\item \textbf{Theo ngày:} train Thứ 2--4, test Thứ 5--6
+\item Chọn ngưỡng trên validation, cố định trước test
+\end{itemize}
+\end{block}
+\end{columns}
+
+\note{Vũ Thị Mai Anh. Báo cáo: mục 4.2--4.3. Mai Anh huấn luyện và so sánh mô hình. Loại trùng feature và nhãn bỏ 596.173 dòng, tránh cùng mẫu xuất hiện cả train và test. Chia nhóm flow_id ngăn các mảnh cùng kết nối lọt hai phía. Train giới hạn 600 nghìn dòng. Validation lấy 20 phần trăm cuối mỗi ngày train, cách 5 phút; thử FPR 2, 1, 0,5 và 0,1 phần trăm. Mục tiêu Recall validation ít nhất 70 phần trăm không được bảo đảm trên test và một số mô hình không đạt mục tiêu khi chia theo ngày.}
+\end{frame}
+
+\begin{frame}{So sánh mô hình: chia ngẫu nhiên và chia theo ngày}
+\centering
+\begin{tikzpicture}[x=.105cm,y=.69cm,font=\scriptsize]
+\foreach \v in {0,20,40,60,80,100}{\draw[black!12](\v,-.45)--(\v,4.7);\node[below] at (\v,-.48){\v};}
+\foreach \name/\a/\b/\y in {Logistic/70.31/61.41/4,Random Forest/99.65/87.29/3,XGBoost/99.86/74.58/2,LightGBM/99.86/72.09/1,CatBoost/99.85/64.29/0}{
+\node[anchor=east] at (-2,\y+.11){\name};
+\fill[hustnavy!30] (0,\y+.08) rectangle (\a,\y+.30);
+\fill[hustred] (0,\y-.18) rectangle (\b,\y+.04);
+\node[anchor=west] at (\a+.7,\y+.19){\a};
+\node[anchor=west] at (\b+.7,\y-.07){\b};}
+\node at (50,-1.05){Recall (\%)};
+\fill[hustnavy!30](10,5.1)rectangle(13,5.35);\node[anchor=west] at (14,5.22){Ngẫu nhiên};
+\fill[hustred](50,5.1)rectangle(53,5.35);\node[anchor=west] at (54,5.22){Theo ngày};
+\end{tikzpicture}
+\begin{itemize}\small
+\item \textbf{RF:} Recall 87.29\%, FPR 4.86\% khi chia theo ngày
+\item \textbf{CatBoost:} Recall 64.29\%, FPR 1.71\%; tỷ lệ báo nhầm thấp hơn RF
+\end{itemize}
+\note{Báo cáo: Bảng 7, tr. 18. Kết quả gần 100 phần trăm khi chia ngẫu nhiên giảm rõ khi gặp ngày mới. Đồ thị tập trung năm mô hình có giám sát. Isolation Forest đạt Recall 1,25 phần trăm ngẫu nhiên và 0,21 phần trăm theo ngày, FPR tương ứng 0,93 và 4,25 phần trăm. Mức sàn Dummy có Recall 0. Các kết quả chưa phải căn cứ đủ để triển khai trong mạng thật.}
+\end{frame}
+
+\begin{frame}{Recall theo loại tấn công}
+\small\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{L r r r r}
+\toprule\thead{Loại tấn công} & \thead{Số flow test} & \thead{RF (\%)} & \thead{XGBoost (\%)} & \thead{CatBoost (\%)}\\\midrule
+DDoS & 128,016 & 88.1 & 75.1 & 64.8\\
+PortScan & 1,958 & 86.4 & 71.0 & 41.0\\
+Web Brute Force & 1,470 & 96.5 & 96.9 & 96.9\\
+\rowcolor{hustredbg}\textbf{Bot} & 1,441 & \zero{0.0} & \zero{0.0} & \zero{0.0}\\
+Web XSS & 652 & 98.5 & 98.0 & 98.9\\
+Infiltration & 36 & 86.1 & 2.8 & 5.6\\
+SQL Injection & 21 & 85.7 & 100.0 & 100.0\\\bottomrule
+\end{tabularx}
+\begin{itemize}\small
+\item \textbf{Bot:} Recall gần 0\% khi chia theo ngày
+\item \textbf{Lớp hiếm:} Infiltration và SQL Injection có số mẫu test nhỏ
+\end{itemize}
+\note{Báo cáo: Bảng 8, tr. 19. Ba mô hình trong bảng không phát hiện flow Bot khi kiểm tra theo ngày. Logistic và LightGBM đạt khoảng 0,1 phần trăm, nên nhận xét toàn nhóm là gần 0 chứ không tuyệt đối tất cả bằng 0. DDoS có 128.016 flow và chi phối Recall tổng. Báo cáo dẫn nghiên cứu rằng nhiều flow Bot là kết nối bị từ chối, không chứa hoạt động độc hại.}
+\end{frame}
+
+\begin{frame}{Thử nghiệm ảnh hưởng của lỗi nhãn}
+\small\renewcommand{\arraystretch}{1.5}
+\begin{tabularx}{\linewidth}{L r r}
+\toprule\thead{Kịch bản} & \thead{Recall (\%)} & \thead{F1 (\%)}\\\midrule
+Train và chấm theo nhãn gốc & 99.75 & 99.63\\
+Cùng mô hình, chấm theo nhãn nhóm sửa & \zero{83.32} & 90.79\\
+Train và chấm theo nhãn nhóm sửa & 99.09 & 99.03\\\bottomrule
+\end{tabularx}
+\vspace{3mm}
+\begin{itemize}\small
+\item Huấn luyện lại: phát hiện nhóm A 94.1\%, nhóm B 98.2\%
+\item Số flow Benign bị báo nhầm tăng từ 131 lên 613
+\end{itemize}
+\evidence{RF, mẫu 1 triệu flow, 64 feature, một seed; nhãn nhóm tự gán. Đây là thử nghiệm riêng.}
+\note{Báo cáo: Bảng 9, tr. 19--20. Độ đo cao chỉ có nghĩa khi nhãn đáng tin. Thí nghiệm này cho thấy cùng mô hình giảm Recall từ 99,75 xuống 83,32 phần trăm nếu thay nhãn chấm. Nhãn tự sửa theo IP và khung giờ còn hạn chế; không coi đây là kết quả mô hình chính thức hay phép đo chính xác Recall thực tế.}
+\end{frame}
+
+\begin{frame}{Cài đặt dashboard FlowLens}
+\begin{columns}[c,onlytextwidth]
+\column{.46\textwidth}
+\begin{block}{Cách triển khai}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Python + pandas, đọc 16 cột Parquet
+\item 9 API lọc và tổng hợp
+\item HTML/CSS/JavaScript, biểu đồ SVG
+\item Chạy cục bộ, không cần Internet
+\end{itemize}
+\end{block}
+\column{.50\textwidth}
+\centering
+\begin{tikzpicture}
+\node[stage,text width=4.8cm] (src) {Parquet + kết quả mô hình + log};
+\node[stage,text width=4.8cm,below=7mm of src] (api) {Máy chủ Python\\lọc, tổng hợp, lưu đệm};
+\node[stage,text width=4.8cm,below=7mm of api] (web) {Trình duyệt: 7 màn hình\\giám sát, điều tra, đánh giá};
+\draw[link](src)--(api);\draw[link](api)--node[right,font=\scriptsize]{JSON}(web);
+\end{tikzpicture}
+\end{columns}
+\evidence{Mô hình chạy ngoại tuyến; dashboard hiển thị kết quả đã lưu và nhãn bộ dữ liệu.}
+\note{Nguyễn Ngọc Ánh. Báo cáo: mục 5.1--5.2. Ánh xây dựng dashboard nền, kết nối dữ liệu và kết quả mô hình, hoàn thiện giao diện cùng kiểm thử. Các bộ lọc tác động đồng thời; bảng flow có phân trang. Dashboard hiện tự tổng hợp từ Parquet, chưa nối PostgreSQL. Trạng thái SOC lưu tại trình duyệt và không có tài khoản dùng chung.}
+\end{frame}
+
+\begin{frame}{Gom nhóm incident và phân mức cảnh báo}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Quy tắc gom nhóm và phân mức}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Cùng nhãn tấn công và IP nguồn
+\item Khoảng cách giữa các flow trên 15 phút: tách incident mới
+\item Từ 50,000 flow: tăng một mức
+\item Dưới 10 flow: giảm một mức, trừ loại Critical
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Hỗ trợ xử lý}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Ánh xạ kỹ thuật MITRE ATT\&CK
+\item Trạng thái, ghi chú, quy trình đề xuất
+\item 27 incident từ 557,645 flow tấn công
+\item 6 Critical, 12 High, 8 Medium, 1 Low
+\end{itemize}
+\end{block}
+\end{columns}
+\evidence{Incident dựng từ nhãn gốc; quy tắc do nhóm đặt, chưa được vận hành thực tế kiểm chứng.}
+\note{Đào Anh Tú. Báo cáo: mục 5.2--5.3. Tú phát triển lớp SOC trên dashboard: logic incident, mức độ, ATT&CK, Command Center và Alert Queue. Luật giúp ưu tiên điều tra trong demo nhưng chưa phải quy trình SOC đã kiểm chứng. Tám incident Bot hiện diện nhờ nhãn gốc, không phải bằng chứng mô hình đã phát hiện Bot.}
+\end{frame}
+
+\begin{frame}{Demo: Command Center}
+\centering
+\includegraphics[width=.94\linewidth,height=5.5cm,keepaspectratio]{figures/dashboard-current-overview}
+\evidence{Command Center: 27 incident, 6 Critical, 557,645 flow tấn công theo nhãn nguồn.}
+\note{Ảnh chụp trực tiếp giao diện FlowLens hiện tại, ngày 03/12/2026, chạy với toàn bộ Parquet CIC-IDS2017. Giao diện sáng của phiên bản đang dùng, không phải ảnh thiết kế. Bắt đầu từ Command Center để nhận biết sự cố cần ưu tiên. Nhãn nguồn là nhãn lịch sử, không phải dự đoán trực tuyến.}
+\end{frame}
+
+\begin{frame}{Demo: chi tiết incident và Threat Hunting}
+\begin{columns}[c,onlytextwidth]
+\column{.29\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=5.25cm,keepaspectratio]{figures/dashboard-current-incident-detail}
+\column{.68\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.9cm,keepaspectratio]{figures/dashboard-current-hunting}
+\evidence{Threat Hunting: lọc theo nhãn, IP nguồn và thời gian của incident.}
+\end{columns}
+\evidence{INC-0006: số flow trong incident và kết quả lọc đều bằng 231,072.}
+\note{Ảnh chụp trực tiếp dashboard hiện tại ngày 03/12/2026. Bên trái là ngăn chi tiết INC-0006; bên phải là Threat Hunting sau khi bấm Điều tra flow gốc. Sự cố nhắm vào 192.168.10.50, từ 10:43 đến 11:07 ngày 05/07/2017. Bộ lọc giữ nhãn DoS Hulk, nguồn 172.16.0.1 và cửa sổ thời gian, trả đúng 231.072 flow. Mở thêm một dòng sẽ xem các thuộc tính flow. Trạng thái và dữ liệu không bị chỉnh sửa trong quá trình chụp.}
+\end{frame}
+
+\begin{frame}{Demo: Network Traffic và Asset Graph}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/dashboard-current-traffic}
+\evidence{Network Traffic: lưu lượng theo phút, giờ, ngày.}
+\column{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/dashboard-current-network}
+\evidence{Asset Graph: quan hệ giao tiếp giữa các IP trong phạm vi lọc.}
+\end{columns}
+\begin{itemize}\small
+\item INC-0006: DoS Hulk từ 172.16.0.1 đến 192.168.10.50
+\item 172.16.0.1 là Firewall/NAT của testbed, không phải địa chỉ máy tấn công
+\end{itemize}
+\note{Ảnh chụp trực tiếp FlowLens hiện tại ngày 03/12/2026, sau khi chuyển từ incident INC-0006 sang Threat Hunting. Tiếp tục cùng phạm vi lọc sang Network Traffic để xem diễn biến và Asset Graph để xem quan hệ nguồn đích. Trong demo trực tiếp, có thể đổi chu kỳ sang phút, chọn khoảng thời gian hoặc nhấp vào cạnh để quay lại các flow. Độ dày cạnh biểu thị số flow, màu cạnh biểu thị tỷ lệ attack theo nhãn nguồn; không suy ra danh tính attacker từ IP firewall. Từ đây người nghe thấy được thời điểm, nguồn và đích của cùng đợt tấn công, thay vì chỉ nhìn số lượng cảnh báo.}
+\end{frame}
+
+\begin{frame}{Demo: Detection Engineering và Data Health}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/dashboard-current-models}
+\evidence{Detection Engineering: Random Forest, so sánh hai cách chia dữ liệu.}
+\column{.49\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=4.25cm,keepaspectratio]{figures/dashboard-current-quality}
+\evidence{Data Health: quy trình làm sạch và số liệu trước/sau xử lý.}
+\end{columns}
+\begin{itemize}\small
+\item Recall RF: 99.65\% ngẫu nhiên $\rightarrow$ 87.29\% theo ngày
+\item Hai màn hình sử dụng kết quả tổng hợp, độc lập với bộ lọc incident
+\end{itemize}
+\note{Ảnh chụp trực tiếp dashboard hiện tại ngày 03/12/2026. Sau khi điều tra sự cố, đặt lại bộ lọc và chuyển sang hai màn hình hệ thống. Chọn Random Forest để xem Recall và báo nhầm cạnh nhau giữa random split với time split; đây là kết quả đánh giá đã lưu, không phải chạy suy luận cho INC-0006. Data Health cho biết dữ liệu đã làm sạch ra sao, còn giá trị thiếu nào và quy ước xử lý. Hai màn hình độc lập với bộ lọc flow: không khẳng định Recall 87,29 phần trăm áp dụng riêng cho incident đang điều tra. Khi demo trực tiếp có thể mở Recall từng nhãn để thấy điểm mù Bot và chọn một vấn đề dữ liệu để đọc giải thích. Kết quả nhìn rõ trên giao diện, nhưng độ tin cậy vẫn phụ thuộc vào cách chia dữ liệu và nhãn nguồn. Đó là lý do nhóm đánh giá cả mô hình lẫn chất lượng dữ liệu.}
+\end{frame}
+
+\begin{frame}{Truy vết nguồn dữ liệu: Data Lineage}
+\centering
+\includegraphics[width=.98\linewidth,height=3.55cm,keepaspectratio]{figures/data_lineage}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Chức năng}
+\begin{itemize}\small
+\item Truy vết 3 KPI và lưu lượng theo giờ
+\item Xem nguồn, công thức và bộ lọc
+\item Chọn node để xem quan hệ phụ thuộc
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Phần việc bổ sung}
+\begin{itemize}\small
+\item Nam: danh mục chỉ số và API lineage
+\item Vũ: mã hóa trực quan và bố cục sơ đồ
+\item Ánh: giao diện tương tác, xuất JSON
+\end{itemize}
+\end{block}
+\end{columns}
+\note{Chức năng mới dùng metadata khai báo theo mã nguồn, bao gồm tổng flow, flow Attack, tỷ lệ Attack và lưu lượng theo giờ. Chọn tỷ lệ Attack để thấy hai phép đếm N và A. Giá trị toàn bộ dữ liệu là 19,70 phần trăm, khi lọc Attack là 100 phần trăm trong phạm vi đó. Nhấp node để xem cột, công thức và mã nguồn; chuyển hướng để xem chỉ số phụ thuộc. Nguồn chạy là Parquet, không phải PostgreSQL. Đây là lineage cấp tệp, bước xử lý và chỉ số, chưa tự phân tích toàn bộ mã nguồn. Metadata xuất JSON kèm phạm vi lọc và mã phiên bản nguồn. Phần bổ sung vận dụng Metadata Repository, visual encoding và trực quan hóa quan hệ của học phần.}
+\end{frame}
+
+\begin{frame}{Kiểm thử và đánh giá hệ thống}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Kiểm chứng số liệu}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Tổng số flow theo nhãn và thời gian khớp dữ liệu nguồn
+\item Tổng 27 incident: 557,645 flow
+\item Kết quả lọc flow khớp số liệu của từng incident
+\item 12 test mẫu và kiểm tra hiển thị mô hình đạt
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{4 yêu cầu đạt, 1 đạt một phần}
+\begin{itemize}\setlength{\itemsep}{6pt}
+\item Đạt: truy vết flow, nhất quán số liệu, chạy cục bộ và phạm vi bộ lọc
+\item Đạt một phần: cảnh báo các trường hợp dễ diễn giải sai
+\item Giới hạn Y3: cảnh báo lỗi nhãn trên giao diện
+\item Đánh giá sử dụng bằng kịch bản điều tra
+\end{itemize}
+\end{block}
+\end{columns}
+\evidence{Phạm vi kiểm chứng: dashboard từ Parquet; bảng tổng hợp PostgreSQL được kiểm tra riêng.}
+\note{Báo cáo: mục 5.4, Bảng 13--14. Bảng 13 ghi nhận các phép kiểm tra nhất quán đều đạt. Bảng 14 ghi Y1, Y2, Y4 và Y5 đạt, Y3 một phần. Đúng cách tính không đồng nghĩa nhãn nguồn đúng. Giao diện còn gọi nhãn nguồn là ground truth và chưa cảnh báo đầy đủ các nghi vấn nhãn. Đây là giới hạn đã được báo cáo nêu.}
+\end{frame}
+
+\begin{frame}{Hiệu năng dashboard}
+\small\renewcommand{\arraystretch}{1.45}
+\begin{tabularx}{\linewidth}{L p{5.2cm}}
+\toprule\thead{Thao tác} & \thead{Kết quả đo API}\\\midrule
+Khởi động và dựng 27 incident & Khoảng 4 giây\\
+Lọc ngày và giao thức (15 lần) & Trung vị 0.38 giây; max 0.74 giây\\
+Toàn bộ 5 ngày: lần đầu / có cache & Khoảng 1.9 giây / dưới 0.01 giây\\
+Lọc Benign (2,272,895 flow) & Khoảng 2.3 giây\\
+RAM khi chạy / RAM đỉnh & Khoảng 0.5 GB / 1.2 GB\\\bottomrule
+\end{tabularx}
+\begin{itemize}\small
+\item Core i5-8250U, RAM 20 GB, Windows 10, Python 3.12; một người dùng
+\item Chưa gồm vẽ trình duyệt; đa số phép đo chỉ chạy một lần
+\end{itemize}
+\note{Báo cáo: mục 5.4, Bảng 15. Các phép đo này là tham khảo cho demo cục bộ. Máy chủ dùng khóa chung, xử lý dữ liệu tuần tự, chưa phù hợp nhiều người đồng thời. Chỉ phép lọc ngày và giao thức chạy 15 lần; không dùng số đo một lần để khẳng định ổn định hiệu năng.}
+\end{frame}
+
+\begin{frame}{Kết luận}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\begin{block}{Kết quả đạt được}
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Xây dựng pipeline xử lý 2.83 triệu flow
+\item Xây dựng và kiểm chứng 9 bảng tổng hợp
+\item Phân tích ảnh hưởng của NAT, thời gian và lỗi nhãn
+\item So sánh 6 mô hình trên 2 cách chia
+\item Phát triển FlowLens với 8 màn hình, 27 incident
+\end{itemize}
+\end{block}
+\column{.47\textwidth}
+\begin{block}{Giới hạn của kết quả}
+\begin{itemize}\setlength{\itemsep}{5pt}
+\item Nhãn nguồn có sai lệch; Bot gần như bị bỏ sót
+\item Phạm vi kiểm định: CIC-IDS2017 trong testbed
+\item Dashboard xử lý cục bộ, dữ liệu lịch sử
+\item Đánh giá sử dụng theo kịch bản điều tra
+\end{itemize}
+\end{block}
+\end{columns}
+
+\note{Báo cáo: mục 6. Nhóm đã nối việc quản trị dữ liệu với phân tích, mô hình và hành trình điều tra. Bài học chính là không dừng ở điểm số cao: cần kiểm tra dữ liệu, đánh giá trên ngày chưa gặp và chỉ rõ bằng chứng cùng giới hạn. Các phần việc của đồ án đã hoàn thành. Dữ liệu testbed, điểm mù Bot và phạm vi chạy cục bộ là giới hạn của sản phẩm được đánh giá, không phải danh sách công việc còn chờ thực hiện.}
+\end{frame}
+
+\closingframe{Cảm ơn thầy và các bạn đã lắng nghe}{Nhóm 5 -- Quản trị dữ liệu và trực quan hóa}
+\note{Nhóm xin cảm ơn thầy và các bạn. Nhóm sẵn sàng trao đổi về phương pháp kiểm chứng dữ liệu, đánh giá theo ngày và khả năng mở rộng hệ thống.}
+
+\end{document}

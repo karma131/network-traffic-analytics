@@ -1,0 +1,61 @@
+% Slide đối chiếu theo báo cáo main.pdf (35 trang), bản người dùng cung cấp ngày 02/12/2026.
+% Phân công: phụ lục báo cáo, bổ sung mô tả công việc theo commit đã kiểm tra.
+% Báo cáo cuối kỳ: các phần việc đã hoàn thành; phân biệt kết quả với giới hạn kỹ thuật.
+% Biên dịch: XeLaTeX main.tex (2 lần). Overleaf: compiler XeLaTeX.
+\documentclass[10pt,aspectratio=169,c]{beamer}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T5]{fontenc}
+  \usepackage[utf8]{inputenc}
+\else
+  \usepackage{fontspec}
+  \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+  \setmainfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\fi
+\usepackage[vietnamese]{babel}
+\usetheme{hust}
+
+\title{Quản trị và trực quan hóa dữ liệu lưu lượng mạng}
+\author{Nhóm 5}
+\date{12/2026}
+
+% Thanh ngang trong bảng: \rbar[dài]{giá trị 0..1}
+\newcommand{\rbar}[2][2.4]{\tikz[baseline=-0.5ex]{\fill[hustgray](0,-0.09) rectangle (#1,0.09);\fill[hustnavy](0,-0.09) rectangle (#1*#2,0.09);}}
+\newcommand{\zero}[1]{\textbf{\color{hustred}#1}}
+
+
+% Bố cục tham khảo Nhom01_KHDL_slides.pdf; dữ liệu theo báo cáo Nhóm 5.
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\setbeamercolor{block title}{fg=white,bg=hustnavy}
+\setbeamercolor{block body}{fg=black,bg=hustblue!5!white}
+\setbeamerfont{block title}{size=\normalsize,series=\bfseries}
+\setbeamerfont{block body}{size=\small}
+\setlength{\parskip}{2pt}
+\newcommand{\takeaway}[1]{\par\vspace{4mm}\centering{\large #1\par}}
+\newcommand{\evidence}[1]{\par\vspace{2mm}{\scriptsize\color{black!65}#1\par}}
+\tikzset{stage/.style={draw=hustnavy,rounded corners=3pt,fill=hustblue!7,align=center,minimum height=9mm,text width=3cm,font=\small},link/.style={-{Latex[length=2mm]},thick,hustnavy}}
+\newcommand{\stepbox}[3]{\begin{block}{#1}#2\end{block}\evidence{#3}}
+
+\begin{document}\setcounter{framenumber}{23}\begin{frame}{Truy vết nguồn dữ liệu: Data Lineage}
+\centering
+\includegraphics[width=.98\linewidth,height=3.55cm,keepaspectratio]{figures/data_lineage}
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\begin{block}{Chức năng}
+\begin{itemize}\small
+\item Truy vết 3 KPI và lưu lượng theo giờ
+\item Xem nguồn, công thức và bộ lọc
+\item Chọn node để xem quan hệ phụ thuộc
+\end{itemize}
+\end{block}
+\column{.48\textwidth}
+\begin{block}{Phần việc bổ sung}
+\begin{itemize}\small
+\item Nam: danh mục chỉ số và API lineage
+\item Vũ: mã hóa trực quan và bố cục sơ đồ
+\item Ánh: giao diện tương tác, xuất JSON
+\end{itemize}
+\end{block}
+\end{columns}
+\note{Chức năng mới dùng metadata khai báo theo mã nguồn, bao gồm tổng flow, flow Attack, tỷ lệ Attack và lưu lượng theo giờ. Chọn tỷ lệ Attack để thấy hai phép đếm N và A. Giá trị toàn bộ dữ liệu là 19,70 phần trăm, khi lọc Attack là 100 phần trăm trong phạm vi đó. Nhấp node để xem cột, công thức và mã nguồn; chuyển hướng để xem chỉ số phụ thuộc. Nguồn chạy là Parquet, không phải PostgreSQL. Đây là lineage cấp tệp, bước xử lý và chỉ số, chưa tự phân tích toàn bộ mã nguồn. Metadata xuất JSON kèm phạm vi lọc và mã phiên bản nguồn. Phần bổ sung vận dụng Metadata Repository, visual encoding và trực quan hóa quan hệ của học phần.}
+\end{frame}\end{document}
